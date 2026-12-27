@@ -10,8 +10,8 @@ Dipindah dari CLAUDE.md (2026-12-27). Deploy dan kontrak container: `README.md` 
 | `/produk/bima-insight` | Bima Insight | hidup (W2-01) |
 | `/produk/odoo` | Implementasi Odoo + Odoo Care | hidup (W2-01) |
 | `/produk/web-apps` | Paket web & custom apps | hidup (W2-01) |
-| `/pricing` | Rate card lengkap (default + custom "mulai dari") | hidup (W2-02); tombol unduh PDF belum (W2-11) |
-| `/studi-kasus` | KOMDIGI e-Telekomunikasi + retail | belum (W2-03) — tertahan menunggu fakta proyek dari owner |
+| `/pricing` | Daftar paket tanpa angka harga (G-64) | hidup (W2-02); PDF rate card (W2-11) perlu ditinjau ulang owner |
+| `/work` | Work: sepuluh proyek (company profile + tambahan owner) + logo klien | hidup (G-67, G-58) |
 | `/tentang` | Sejarah BCT, cara kerja, tiga mesin | hidup (W2-04) |
 | `/insight` | Blog/artikel pendek (MDX) | belum (W2-06) |
 | `/privasi` | Kebijakan privasi: form kontak, Turnstile (bila aktif), analitik Umami, jalur pertanyaan data (form + WA, **tanpa alamat email**) | hidup (G-48); copy `content/copy/privasi.ts` |
@@ -25,7 +25,7 @@ Aturan rute dan aset SEO: `.claude/rules/rute-seo.md`.
 - **W2 — Semua halaman:** produk ×3, pricing, studi kasus, tentang, kontak (form → `/api/lead` → email SMTP primer + webhook opsional (G-41) + link WA; **bukan** `mailto:` — ADR 2026-08-24 melarang alamat email terbit ke HTML), insight (MDX list + detail).
 - **W3 — Poles & rilis:** SEO (metadata per halaman, sitemap.xml, robots, OG image), Umami, aksesibilitas, uji mobile, deploy VPS (Traefik) + domain.
 
-**Definition of Done situs:** live di domain sendiri · semua halaman konten nyata · form & tombol WA teruji · Lighthouse mobile ≥ 90 semua kategori · rate card PDF bisa diunduh · analytics mencatat.
+**Definition of Done situs:** live di domain sendiri · semua halaman konten nyata · form & tombol WA teruji · Lighthouse mobile ≥ 90 semua kategori · rate card PDF (W2-11, ditinjau ulang sejak G-64) · analytics mencatat.
 
 ## Deploy dan rollback
 

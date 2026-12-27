@@ -4,6 +4,13 @@ Tanggal 2026-09-26 · checklist G-37..G-40 · ADR 2026-09-26 "Stack UI referensi
 Referensi platform: `web-starter` (`docs/design.md`, `COMPONENTS.md`). Panduan: skill
 **ui-ux-pro-max** (skill Claude Code `ui-ux-pro-max`, `scripts/search.py`).
 
+**Diperbarui 2026-12-27 (G-67):** palet, huruf, dan urutan section kini mengikuti gch.co.id, hanya tema gelap
+(ADR G-67; token di `.claude/rules/ui.md`). Penyebutan palet krem, tema terang, `.tema-gelap`, dan font lama di bawah adalah riwayat.
+
+**G-66:** tata letak beranda, header, CTA, dan footer kini mengikuti struktur
+gch.co.id (ADR 2026-12-27). Bento Grid, Marquee, chip melayang, dan coretan judul di bawah ini sudah
+dihapus; bagian itu tinggal catatan sejarah.
+
 **Batas yang tidak ikut berubah:** token, palet merah-krem, dark mode ikut sistem, font Bricolage
 Grotesque / Figtree / IBM Plex Mono, nada "tenang, presisi, engineering studio" (CLAUDE.md
 §Design system). ui-ux-pro-max dipakai untuk tata letak, gerak, dan UX — **bukan** palet/font.

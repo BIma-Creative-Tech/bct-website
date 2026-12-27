@@ -107,7 +107,7 @@ export default function TidakDitemukan() {
         >
           {tidakDitemukan.kode}
         </p>
-        <h1 id={ID_JUDUL.utama} className="mt-6 max-w-[20ch] text-4xl font-extrabold sm:text-5xl">
+        <h1 id={ID_JUDUL.utama} className="mt-6 max-w-[20ch] text-4xl font-normal sm:text-5xl">
           {tidakDitemukan.judul}
         </h1>
         <p className="mt-6 max-w-[65ch] text-lg text-ink-2">{tidakDitemukan.teks}</p>

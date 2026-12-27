@@ -22,6 +22,8 @@ export const webApps: ProdukCopy = {
   },
 
   hero: {
+    remah: "Web & Apps",
+    foto: { src: "/hero/beranda-developer.jpg", posisi: "70% 45%" },
     eyebrow: "Produk · Web & aplikasi",
     judul: "Website yang tugasnya jelas: memulai percakapan.",
     teks: "Paket company profile dengan scope tetap yang dirancang selesai sekitar dua minggu, sudah termasuk AI chat berbahasa Indonesia dan jalur langsung ke WhatsApp. Untuk kebutuhan di luar itu, kami menerima pekerjaan custom secara selektif.",
@@ -30,7 +32,7 @@ export const webApps: ProdukCopy = {
       pesan: "Halo BCT, saya ingin tanya soal paket website untuk bisnis saya.",
     },
     sekunder: {
-      label: "Lihat rate card",
+      label: "Lihat semua paket",
       href: "/pricing",
     },
   },
@@ -135,8 +137,8 @@ export const webApps: ProdukCopy = {
 
   paket: {
     eyebrow: "Harga",
-    judul: "Paket berscope tetap, custom mulai dari angka tertulis.",
-    teks: "Proyek dimulai dengan DP 50%. Angka di bawah bersifat indikatif dan dikunci di penawaran tertulis setelah kebutuhan Anda jelas.",
+    judul: "Paket berscope tetap, custom sesuai kebutuhan.",
+    teks: "Proyek dimulai dengan DP 50%. Harganya kami bahas langsung dengan Anda, lalu dikunci di penawaran tertulis setelah kebutuhan Anda jelas.",
   },
 
   faq: {
@@ -180,7 +182,7 @@ export const webApps: ProdukCopy = {
       pesan: "Halo BCT, saya ingin diskusi soal website atau aplikasi untuk bisnis saya.",
     },
     sekunder: {
-      label: "Lihat rate card",
+      label: "Lihat semua paket",
       href: "/pricing",
     },
   },

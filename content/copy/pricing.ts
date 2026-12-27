@@ -3,8 +3,8 @@ import type { BlokCta, Faq, HeroCopy, KepalaSection, MetaCopy, Poin } from "./ty
 /**
  * Copy halaman /pricing.
  *
- * TIDAK ADA satu pun angka harga di file ini. Seluruh kartu harga dirender dari
- * `produk[].paket` di content/site.ts (nama, harga, satuan, deskripsi, fitur, ctaPesan).
+ * TIDAK ADA satu pun angka harga di file ini. Seluruh kartu paket dirender dari
+ * `produk[].paket` di content/site.ts; harganya selalu `labelHarga` (G-64).
  * Angka yang muncul di sini hanya kebijakan (diskon maks. 20%, DP 50%, kontrak 6 bulan)
  * yang bersumber dari bct-internal/docs/flight-plan.md — bukan harga.
  */
@@ -37,18 +37,21 @@ export type PricingCopy = {
 
 export const pricing: PricingCopy = {
   meta: {
-    title: "Rate card & harga",
+    title: "Paket & harga",
     description:
-      "Rate card BCT terbuka untuk semua: implementasi Odoo, langganan dashboard data, dan paket website. Diskon maksimal 20%, nego lewat scope bukan harga.",
+      "Paket layanan BCT: implementasi Odoo, langganan dashboard data, website, dan aplikasi. Hubungi kami untuk harga terbaik tanpa mengurangi kualitas layanan.",
   },
 
   hero: {
-    eyebrow: "Rate card",
-    judul: "Harga kami tertulis. Untuk semua.",
-    teks: "Tidak ada “hubungi kami untuk penawaran” sebagai cara menyembunyikan angka. Rate card di halaman ini sama dengan yang dipakai untuk setiap calon klien, siapa pun yang bertanya.",
+    remah: "Pricing",
+    foto: { src: "/hero/lobi.jpg", posisi: "80% 40%" },
+    eyebrow: "Pricing",
+    judul: "Harga terbaik, kualitas tetap terjaga.",
+    sorot: "kualitas tetap terjaga.",
+    teks: "Setiap bisnis punya kebutuhan yang berbeda. Lihat isi paketnya di bawah, lalu ceritakan kebutuhan Anda. Kami siapkan harga yang sesuai, tertulis di penawaran.",
     primer: {
       label: "Tanya harga untuk kebutuhan saya",
-      pesan: "Halo BCT, saya sudah lihat rate card. Bisa bantu perkirakan angkanya untuk kebutuhan saya?",
+      pesan: "Halo BCT, saya sudah lihat daftar paketnya. Bisa bantu perkirakan harganya untuk kebutuhan saya?",
     },
     sekunder: {
       label: "Lihat cara kerja kami",
@@ -58,8 +61,8 @@ export const pricing: PricingCopy = {
 
   daftarPaket: {
     eyebrow: "Paket",
-    judul: "Semua yang kami jual, beserta angkanya.",
-    teks: "Paket berscope tetap punya angka pasti. Pekerjaan yang scope-nya bergantung kondisi Anda ditulis sebagai rentang atau “mulai dari”.",
+    judul: "Semua paket kami, beserta isinya.",
+    teks: "Bandingkan isi tiap paket, lalu tanyakan harga terbaiknya lewat WhatsApp.",
   },
 
   kebijakan: {
@@ -70,8 +73,8 @@ export const pricing: PricingCopy = {
     },
     poin: [
       {
-        judul: "Satu rate card untuk semua",
-        teks: "Angka yang Anda lihat di halaman ini sama dengan angka yang dilihat calon klien lain. Tidak ada harga khusus yang muncul karena Anda terlihat mampu membayar lebih.",
+        judul: "Harga dikunci di penawaran tertulis",
+        teks: "Setelah scope Anda jelas, harganya kami tulis di penawaran. Pekerjaan di luar scope dihitung terpisah dan disepakati dulu sebelum dikerjakan.",
       },
       {
         judul: "Diskon maksimal 20%, hanya untuk kerabat",
@@ -97,8 +100,8 @@ export const pricing: PricingCopy = {
   },
 
   catatanIndikatif: {
-    judul: "Angka di halaman ini bersifat indikatif.",
-    teks: "Angka final selalu dikunci di penawaran tertulis setelah scope Anda jelas. Kami memilih menampilkan kisaran apa adanya daripada menyembunyikannya — supaya Anda bisa menilai sejak awal apakah kita berada di rentang anggaran yang sama.",
+    judul: "Kenapa harganya tidak dicantumkan?",
+    teks: "Karena scope tiap bisnis berbeda: jumlah modul, kerumitan data yang dipindahkan, dan jumlah pengguna. Dengan memahami kebutuhan Anda lebih dulu, harga yang kami tawarkan sesuai dengan pekerjaannya, tanpa mengurangi kualitas layanan.",
   },
 
   rateCardPdf: {
@@ -127,10 +130,6 @@ export const pricing: PricingCopy = {
     },
     item: [
       {
-        tanya: "Kenapa sebagian harga ditulis sebagai rentang?",
-        jawab: "Karena scope-nya memang berbeda-beda antar bisnis: jumlah modul, kerumitan data yang dipindahkan, dan jumlah pengguna. Angka pastinya muncul di penawaran setelah kebutuhan Anda dipetakan.",
-      },
-      {
         tanya: "Bisa dikerjakan bertahap?",
         jawab: "Bisa, dan biasanya justru itu yang kami sarankan. Mulai dari bagian yang paling mendesak, buktikan dulu bahwa sistemnya dipakai, baru tambah bagian berikutnya.",
       },
@@ -156,15 +155,6 @@ export const pricing: PricingCopy = {
       label: "Minta perkiraan via WhatsApp",
       pesan: "Halo BCT, saya ingin minta perkiraan harga sesuai kebutuhan bisnis saya.",
     },
-    // SEMENTARA (W2-02): aslinya { label: "Lihat studi kasus", href: "/studi-kasus" }.
-    // Rute /studi-kasus belum ada (404) sampai W2-03 selesai. Pengalihan ke halaman Odoo
-    // dipilih karena paragraf penutup ini soal scope yang menentukan angka, dan Odoo
-    // punya rentang terlebar di rate card — halamannya menjelaskan pemetaan proses yang
-    // menentukan posisi klien di rentang itu.
-    // KEMBALIKAN ke label + href asli begitu W2-03 (halaman /studi-kasus) selesai.
-    sekunder: {
-      label: "Lihat rincian implementasi Odoo",
-      href: "/produk/odoo",
-    },
+    sekunder: { label: "Lihat Work", href: "/work" },
   },
 };

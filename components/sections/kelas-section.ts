@@ -10,7 +10,7 @@
 
 /** Judul <h2> section. `text-wrap: balance` sudah global untuk h1–h3. */
 export const kelasJudulSection =
-  "mt-5 max-w-[22ch] font-display text-3xl font-extrabold sm:text-4xl";
+  "mt-5 max-w-[22ch] font-display text-3xl font-normal sm:text-4xl lg:text-5xl";
 
 /** Paragraf pengantar section. Body dibatasi ±65ch (aturan kerja no.1 CLAUDE.md). */
 export const kelasParagrafSection = "mt-4 max-w-[65ch] text-ink-2";

@@ -1,33 +1,24 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { connection } from "next/server";
-import { Bricolage_Grotesque, Figtree, IBM_Plex_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import { IconsaxLoader } from "@/components/iconsax-loader";
+import { PilihKontakWa } from "@/components/pilih-kontak-wa";
 import { ScrollEnhancer } from "@/components/scroll-enhancer";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 import { SkipLink } from "@/components/skip-link";
 import { WaFloatingButton } from "@/components/wa-floating-button";
-import { site } from "@/content/site";
+import { pilihKontak } from "@/content/copy";
+import { narahubung, nomorWa, site } from "@/content/site";
 import { getEnv } from "@/lib/env";
 import { isIndexable } from "@/lib/site";
 import { propsSkripUmami } from "@/lib/umami";
 import "./globals.css";
 
-const bricolage = Bricolage_Grotesque({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-bricolage",
-  weight: ["500", "700", "800"],
-});
-const figtree = Figtree({
-  subsets: ["latin"],
-  variable: "--font-figtree",
-  weight: ["400", "500", "600", "700"],
-});
-const plexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  variable: "--font-plex-mono",
-  weight: ["400", "500", "600"],
+  variable: "--font-jakarta",
 });
 
 /**
@@ -39,7 +30,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const { SITE_URL } = getEnv();
   return {
     title: {
-      default: `Sistem bisnis modern untuk UKM Indonesia — ${site.name}`,
+      default: `IT Consultant — ${site.name}`,
       template: `%s — ${site.name}`,
     },
     description: site.tagline,
@@ -70,7 +61,8 @@ export default async function RootLayout({
   // (docs guides/content-security-policy.md §Forcing dynamic rendering).
   await connection();
   return (
-    <html lang="id" className={`${bricolage.variable} ${figtree.variable} ${plexMono.variable}`}>
+    // data-scroll-behavior: Next mematikan gulir halus saat pindah rute, jadi langsung ke atas (G-65).
+    <html lang="id" data-scroll-behavior="smooth" className={jakarta.variable}>
       <body className="flex min-h-dvh flex-col">
         <SkipLink />
         <SiteNav />
@@ -81,6 +73,8 @@ export default async function RootLayout({
         </main>
         <SiteFooter />
         <WaFloatingButton />
+        {/* Semua tombol WhatsApp umum memunculkan pilihan narahubung (G-62). */}
+        <PilihKontakWa copy={pilihKontak} orang={narahubung.map((o) => ({ ...o, wa: nomorWa(o.nomor) }))} />
         {/* Pulau client kecil: mendaftarkan <iconsax-icon> + subset ikon saat idle (G-37). */}
         <IconsaxLoader />
         {/* Pulau client kecil: reveal saat digulir + Number Ticker, mulai saat idle (G-38). */}

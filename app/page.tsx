@@ -1,49 +1,32 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { AngkaStatistik } from "@/components/angka-statistik";
 import { BlobLatar } from "@/components/blob-latar";
 import { CahayaKursor } from "@/components/cahaya-kursor";
 import { Eyebrow } from "@/components/eyebrow";
 import { HeroAnimator } from "@/components/hero-animator";
 import { Icon } from "@/components/icon";
-import {
-  IkonBidang,
-  IkonTeknologiDeret,
-  IkonTeknologiMelayang,
-  type NamaIkon,
-} from "@/components/ikon-teknologi";
+import { IlustrasiAlur, IlustrasiLayanan } from "@/components/ilustrasi-beranda";
 import { JudulSorot } from "@/components/judul-sorot";
 import { LinkButton } from "@/components/link-button";
 import { propsReveal } from "@/components/reveal";
-import { BlokCtaPenutup, DaftarBukti } from "@/components/sections";
-import { MarqueePauseButton } from "@/components/sections/marquee-pause-button";
-import { kartuInteraktif, kelas, nomorBesar, tautanTeks, wadah } from "@/components/styles";
+import { BlokCtaPenutup, DaftarProyek, KepalaDuaKolom, LogoKlien } from "@/components/sections";
+import { fokusRing, kartuInteraktif, kelas, wadah } from "@/components/styles";
 import { AnimatedGridPattern } from "@/components/ui-21st/animated-grid-pattern";
-import { BentoCard, BentoGrid } from "@/components/ui-21st/bento-grid";
-import { Marquee } from "@/components/ui-21st/marquee";
 import { WaButton } from "@/components/wa-button";
-import { beranda } from "@/content/copy";
-import { ruteHidup, tautanHidup } from "@/content/rute";
-import { produk, site, statistik, type Paket, type SlugProduk } from "@/content/site";
+import { beranda, proyek } from "@/content/copy";
+import { tautanHidup } from "@/content/rute";
+import { klien, labelHarga, site, statistik, waLink, type Klien } from "@/content/site";
 
 /**
- * Beranda.
+ * Beranda. Urutan section mengikuti gch.co.id (G-67, permintaan owner 2026-12-27): hero →
+ * angka → services → selected work → layanan unggulan → clients → CTA.
  *
- * Seluruh teks berasal dari `beranda` (content/copy/beranda.ts); nama produk,
- * harga, lokasi, dan nomor WhatsApp dari content/site.ts. Tidak ada satu pun
- * angka harga, nomor WA, atau email yang ditulis di file ini.
- *
- * TAUTAN (W2-12): tautan copy di halaman ini dilewatkan `tautanHidup()` /
- * `ruteHidup()` dari content/rute.ts, penyaring yang sama dengan nav, footer,
- * <HeroHalaman>, dan <BlokCtaPenutup>. Tombol hero "Lihat Portofolio Kami" tidak
- * disembunyikan melainkan dialihkan ke jangkar `#rekam-jejak` selama /studi-kasus
- * belum hidup (lihat `hrefPortofolio`). `beranda.bukti.tautan` ("Lihat studi kasus") karena itu
- * TIDAK tayang selama /studi-kasus belum ada — section rekam jejak tetap berisi
- * kepala + tiga angka bukti, jadi tidak ada judul kosong (preseden ADR 2026-08-25).
- * Copy-nya dibiarkan utuh dan menyala sendiri saat W2-03 mendaftarkan rutenya.
- * Kartu /produk/* dirender dari `produk[].slug` (content/site.ts), rutenya literal
- * dan sudah hidup, jadi tidak lewat penyaring.
+ * Seluruh teks dari content/copy/beranda.ts; angka, harga, klien, dan nomor WhatsApp dari
+ * content/site.ts; proyek dari content/copy/studi-kasus.ts. Tidak ada angka harga, nomor WA,
+ * atau email yang ditulis di file ini.
  */
 export const metadata: Metadata = {
   // `title.template` di app/layout.tsx HANYA berlaku untuk segmen anak, bukan
@@ -67,49 +50,46 @@ export const metadata: Metadata = {
   },
 };
 
-// "Lihat Portofolio Kami": ke /studi-kasus bila rutenya sudah hidup (content/rute.ts),
-// selama belum — jangkar ke section rekam jejak di halaman ini (W2-03).
-const hrefPortofolio = ruteHidup(beranda.hero.portofolio.href)
-  ? beranda.hero.portofolio.href
-  : beranda.hero.portofolio.hrefSementara;
-const tautanBukti = tautanHidup(beranda.bukti.tautan);
+const tautanTentang = tautanHidup(beranda.angka.tautan);
+const tautanProyek = tautanHidup(beranda.proyek.tautan);
+const proyekPilihan = beranda.proyek.pilihan.flatMap((slug) => proyek.filter((p) => p.slug === slug));
 
-/** Ikon chip kartu produk per slug. `Record<SlugProduk, …>`: produk baru tanpa ikon = build gagal. */
-const IKON_PRODUK: Record<SlugProduk, NamaIkon> = {
-  "bima-insight": "dasbor",
-  odoo: "database",
-  "web-apps": "code",
-};
+const kelasSection = kelas(wadah, "py-16 sm:py-24");
 
-const kelasJudulSection = "mt-5 max-w-[22ch] font-display text-3xl font-extrabold sm:text-4xl";
-const kelasParagrafSection = "mt-4 max-w-[65ch] text-ink-2";
-const kelasBarisTombol = "mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center";
-
-/**
- * Tata letak bento produk (lg: 3 kolom): kartu pertama tinggi di kiri (2 baris), dua kartu
- * lain melebar di kanan. Indeks, bukan slug, agar produk keempat tetap mendapat sel wajar.
- */
-const SEL_BENTO = ["lg:row-span-2", "lg:col-span-2", "md:col-span-2"];
-
-/** Latar dekoratif kartu bento — hanya token aksen-lembut (satu aksen merah). */
-const LATAR_BENTO = [
-  "bg-[radial-gradient(circle_at_85%_0%,var(--accent-soft),transparent_60%)]",
-  "bg-[radial-gradient(circle_at_100%_100%,var(--accent-soft),transparent_55%)]",
-  "bg-[linear-gradient(135deg,var(--accent-soft),transparent_55%)]",
+/** Sel grid 3 kolom di lg: lebar + sempit, lalu sempit + lebar (gambar di kanan). */
+const SEL_BIASA = { li: "", kartu: "", gambar: "", isi: "" };
+const SEL_LAYANAN = [
+  { li: "lg:col-span-2", kartu: "lg:flex-row", gambar: "lg:h-auto lg:w-1/2", isi: "lg:w-1/2" },
+  SEL_BIASA,
+  SEL_BIASA,
+  { li: "lg:col-span-2", kartu: "lg:flex-row-reverse", gambar: "lg:h-auto lg:w-1/2", isi: "lg:w-1/2" },
 ];
+
+/** Pembungkus kartu layanan: tautan internal, atau WhatsApp bila layanan belum punya halaman. */
+function TautanLayanan({ href, className, children }: { href: string; className: string; children: ReactNode }) {
+  return href.startsWith("/") ? (
+    <Link href={href} className={className}>
+      {children}
+    </Link>
+  ) : (
+    <a href={href} target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" className={className}>
+      {children}
+    </a>
+  );
+}
 
 export default function Home() {
   return (
     <>
       {/* ---------- Hero ----------
-          Foto developer (Unsplash, Arif Riyanto — lihat ADR 2026-09-24) + selubung
-          gelap + ikon bidang kerja. `.tema-gelap` membuat blok ini selalu bertema
-          gelap agar teks di atas foto terbaca di light maupun dark mode.
-          Intro (G-38): <HeroAnimator> anime.js (WAAPI, saat idle) — teks TIDAK pernah
-          disembunyikan (LCP = paint pertama); baris `data-hero-init="lift"` diberi gerak
-          angkat bertahap. Grid (G-39, 21st.dev Animated Grid Pattern) di atas selubung,
-          dimask ke sisi kanan (area foto) agar tidak mengganggu teks; kotak berkedip hanya md+. */}
-      <section aria-labelledby="judul-hero" className="tema-gelap relative isolate overflow-hidden bg-bg">
+          Foto developer (Unsplash, Arif Riyanto — lihat ADR 2026-09-24) selayar penuh, isi
+          di kiri bawah. `-mt-20` = tinggi header tanpa garisnya (G-65) agar foto
+          naik ke belakang header yang tembus di puncak halaman (`.header-beranda`).
+          Intro (G-38): <HeroAnimator> — teks TIDAK pernah disembunyikan (LCP = paint pertama). */}
+      <section
+        aria-labelledby="judul-hero"
+        className="relative isolate -mt-20 flex min-h-svh flex-col overflow-hidden bg-bg"
+      >
         <Image
           src="/hero/beranda-developer.jpg"
           alt=""
@@ -119,6 +99,10 @@ export default function Home() {
           className="-z-20 object-cover object-[70%_45%]"
         />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-selubung-rata lg:bg-selubung-foto" />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_90%_15%,color-mix(in_srgb,var(--accent)_28%,transparent),transparent_55%)]"
+        />
         <AnimatedGridPattern
           numSquares={20}
           maxOpacity={0.18}
@@ -127,222 +111,202 @@ export default function Home() {
           className="-z-10 opacity-50 mask-[radial-gradient(640px_circle_at_85%_35%,white,transparent)]"
         />
         <CahayaKursor />
-        <IkonTeknologiMelayang />
 
-        <HeroAnimator className={kelas(wadah, "relative py-16 sm:py-24 lg:py-28")}>
-          <IkonTeknologiDeret />
-          {/* Badge pill (pola referensi) menggantikan eyebrow bergaris khusus di hero.
-              Teks: copy + lokasi dari content/site.ts. */}
-          <p
-            data-hero-init="lift"
-            className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-accent"
-          >
-            <IkonBidang nama="kilau" size={16} />
+        <HeroAnimator className={kelas(wadah, "mt-auto pt-32 pb-16 sm:pb-20")}>
+          <div data-hero-init="lift" className="max-w-[60ch]">
             {/* Lokasi hanya disambung bila diisi — `site.location` boleh kosong. */}
-            <span>{[beranda.hero.eyebrow, site.location].filter(Boolean).join(" · ")}</span>
-          </p>
+            <Eyebrow>{[beranda.hero.eyebrow, site.location].filter(Boolean).join(" · ")}</Eyebrow>
+          </div>
           <h1
             id="judul-hero"
             data-hero-init="lift"
-            className="mt-6 max-w-[20ch] text-4xl font-extrabold text-ink sm:text-5xl lg:text-6xl"
+            className="mt-6 max-w-[18ch] text-4xl leading-[1.05] font-normal tracking-tight text-ink sm:text-6xl lg:text-7xl"
           >
-            <JudulSorot judul={beranda.hero.judul} sorot={beranda.hero.judulSorot} />
+            <JudulSorot judul={beranda.hero.judul} sorot={beranda.hero.sorot} />
           </h1>
-          <p data-hero-init="lift" className="mt-6 max-w-[58ch] text-lg text-ink-2">
+          <p data-hero-init="lift" className="mt-6 max-w-[58ch] text-base text-ink-2 sm:text-lg">
             {beranda.hero.teks}
           </p>
-          <div data-hero-init="lift" className={kelasBarisTombol}>
+          <div data-hero-init="lift" className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <WaButton pesan={beranda.hero.primer.pesan} panah>
               {beranda.hero.primer.label}
             </WaButton>
-            <LinkButton href={hrefPortofolio}>{beranda.hero.portofolio.label}</LinkButton>
+            <LinkButton href={beranda.hero.sekunder.href}>{beranda.hero.sekunder.label}</LinkButton>
+          </div>
+        </HeroAnimator>
+      </section>
+
+      {/* ---------- Angka ---------- dari `statistik[]` (content/site.ts), Number Ticker. */}
+      <section aria-labelledby="judul-angka" className="border-b border-line bg-surface">
+        <div className={kelas(kelasSection, "grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-24")}>
+          <div>
+            <Eyebrow>{beranda.angka.kepala.eyebrow}</Eyebrow>
+            <h2 id="judul-angka" className="mt-5 max-w-[18ch] text-3xl font-normal sm:text-4xl lg:text-5xl">
+              <JudulSorot judul={beranda.angka.kepala.judul} sorot={beranda.angka.kepala.sorot} />
+            </h2>
+            <p className="mt-5 max-w-[52ch] text-ink-2">{beranda.angka.kepala.teks}</p>
+            {tautanTentang ? (
+              <Link
+                href={tautanTentang.href}
+                className={kelas(
+                  "mt-4 inline-flex min-h-11 items-center gap-3 rounded-sm font-semibold text-ink hover:text-accent motion-safe:transition-colors",
+                  fokusRing,
+                )}
+              >
+                <span aria-hidden="true" className="h-px w-6 bg-accent" />
+                {tautanTentang.label}
+              </Link>
+            ) : null}
           </div>
 
-          {/* Statistik dari `statistik[]` (content/site.ts), angka lewat Number Ticker
-              (21st.dev, G-39): server merender nilai akhir; hitung naik hanya bila baris ini
-              masih di bawah layar saat idle (mis. HP) — yang sudah terlihat tidak diubah.
-              <dt> ditulis lebih dulu demi semantik, angka tampil di atas (flex-col-reverse). */}
-          <dl
-            data-hero-init="lift"
-            className="mt-12 grid max-w-2xl grid-cols-3 gap-4 border-t border-line pt-8 sm:gap-8"
-          >
+          <dl className="self-center border-b border-line">
             {statistik.map((item, i) => (
-              <div key={item.kunci} className="flex flex-col-reverse gap-1">
-                <dt className="flex items-center gap-2 font-mono text-[0.7rem] uppercase tracking-[0.14em] text-ink-2 sm:text-xs">
-                  <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                  {item.label}
-                </dt>
-                <dd className="font-display text-2xl font-extrabold text-ink sm:text-4xl">
-                  <AngkaStatistik teks={item.angka} urutan={i} />
+              <div
+                key={item.kunci}
+                {...propsReveal(i)}
+                className="flex items-center justify-between gap-6 border-t border-line py-6 sm:py-8"
+              >
+                <dt className="font-semibold text-ink">{item.label}</dt>
+                <dd className="font-display text-5xl leading-none font-normal whitespace-nowrap text-ink sm:text-7xl">
+                  <AngkaStatistik
+                    teks={item.angka}
+                    urutan={i}
+                    kelasAkhiran="align-top text-xl font-normal text-accent sm:text-3xl"
+                  />
                 </dd>
               </div>
             ))}
           </dl>
-        </HeroAnimator>
-
-        {/* Pita gradien merek di tepi bawah hero. */}
-        <div aria-hidden="true" className="h-1.5 bg-gradien" />
-      </section>
-
-      {/* ---------- Pita teknologi (Marquee 21st.dev, G-39) ----------
-          Isi = teknologi yang sudah disebut copy produk (content/copy/beranda.ts). Jeda:
-          tombol (WCAG 2.2.2), hover, dan fokus; reduced motion → diam, satu salinan, bisa
-          digulir. Server component; hanya tombol jeda yang client. */}
-      <section aria-labelledby="judul-teknologi" className="border-b border-line bg-surface">
-        <div className={kelas(wadah, "flex flex-col gap-3 py-5 sm:flex-row sm:items-center sm:gap-6")}>
-          <h2
-            id="judul-teknologi"
-            className="shrink-0 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-ink-2"
-          >
-            {beranda.teknologi.label}
-          </h2>
-          <div
-            id="pita-teknologi"
-            className="relative min-w-0 flex-1 [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)] motion-reduce:[mask-image:none]"
-          >
-            <Marquee pauseOnHover repeat={4} durasi={30}>
-              <ul className="flex shrink-0 gap-(--gap)">
-                {beranda.teknologi.item.map((nama) => (
-                  <li
-                    key={nama}
-                    className="whitespace-nowrap rounded-full border border-line bg-bg px-4 py-1.5 font-mono text-xs text-ink"
-                  >
-                    {nama}
-                  </li>
-                ))}
-              </ul>
-            </Marquee>
-          </div>
-          <MarqueePauseButton
-            targetId="pita-teknologi"
-            labelJeda={beranda.teknologi.jeda}
-            labelPutar={beranda.teknologi.putar}
-          />
         </div>
       </section>
 
-      {/* ---------- Tiga lini produk: Bento Grid (21st.dev, G-39) ---------- */}
-      <section aria-labelledby="judul-produk" className="relative isolate overflow-hidden">
+      {/* ---------- Services ---------- */}
+      <section
+        id="services"
+        aria-labelledby="judul-services"
+        className="relative isolate scroll-mt-20 overflow-hidden bg-surface"
+      >
         <BlobLatar posisi="kanan-atas" />
-        <div className={kelas(wadah, "py-16 sm:py-20")}>
-          <Eyebrow>{beranda.produk.eyebrow}</Eyebrow>
-          <h2 id="judul-produk" className={kelasJudulSection}>
-            {beranda.produk.judul}
-          </h2>
-          {beranda.produk.teks ? <p className={kelasParagrafSection}>{beranda.produk.teks}</p> : null}
-
-          <BentoGrid className="mt-10 lg:auto-rows-[minmax(13rem,auto)]">
-            {produk.map((item, i) => {
-              // Paket pertama = paket masuk untuk lini ini. Harga TIDAK PERNAH
-              // diketik di komponen, selalu dari content/site.ts.
-              // Anotasi `Paket | undefined` disengaja: `produk[]` kini `as const`, jadi
-              // tanpa anotasi tipe elemennya menyempit ke objek literal per paket dan
-              // `satuan` (opsional, tidak ada di semua paket) hilang dari union.
-              const paketMasuk: Paket | undefined = item.paket.at(0);
+        <div className={kelasSection}>
+          <KepalaDuaKolom kepala={beranda.layanan.kepala} idJudul="judul-services" />
+          <ul className="mt-10 grid gap-4 md:grid-cols-2 lg:mt-14 lg:grid-cols-3">
+            {beranda.layanan.item.map((item, i) => {
+              const sel = SEL_LAYANAN[i] ?? SEL_BIASA;
               return (
-                <BentoCard
-                  key={item.slug}
-                  href={`/produk/${item.slug}`}
-                  nama={item.nama}
-                  deskripsi={item.ringkas}
-                  className={SEL_BENTO[i] ?? ""}
-                  liProps={propsReveal(i)}
-                  ikon={<IkonBidang nama={IKON_PRODUK[item.slug]} type="bulk" />}
-                  latar={<div className={kelas("absolute inset-0", LATAR_BENTO[i % LATAR_BENTO.length])} />}
-                  panah={
-                    <Icon
-                      name="arrow-right-01"
-                      size={20}
-                      className="mt-1 text-muted group-hover:text-accent motion-safe:transition motion-safe:group-hover:translate-x-1"
-                    />
-                  }
-                >
-                  {paketMasuk ? (
-                    <p className="mt-6 border-t border-line pt-4 font-mono">
-                      <span className="block text-xs uppercase tracking-[0.14em] text-muted">
-                        {paketMasuk.nama}
+                <li key={item.nama} {...propsReveal(i)} className={kelas("flex", sel.li)}>
+                  <TautanLayanan
+                    href={item.produk ? `/produk/${item.produk}` : waLink(item.wa)}
+                    className={kelas(
+                      "group flex w-full flex-col overflow-hidden rounded-2xl border border-line bg-surface",
+                      sel.kartu,
+                      kartuInteraktif,
+                      fokusRing,
+                    )}
+                  >
+                    <IlustrasiLayanan slug={item.produk} className={kelas("h-60 shrink-0", sel.gambar)} />
+                    <div className={kelas("flex flex-1 flex-col p-6", sel.isi)}>
+                      <span aria-hidden="true" className="text-xs font-bold text-accent">
+                        {String(i + 1).padStart(2, "0")}
                       </span>
-                      <span className="mt-1 block text-sm font-semibold text-ink">
-                        {paketMasuk.harga}
-                        {paketMasuk.satuan ?? ""}
-                      </span>
-                    </p>
-                  ) : null}
-                </BentoCard>
+                      <h3 className="mt-3 text-2xl font-semibold text-ink">{item.nama}</h3>
+                      <p className="mt-3 max-w-[48ch] text-ink-2">{item.teks}</p>
+                      <div className="mt-auto pt-8">
+                        <p lang="en" className="max-w-[36ch] text-sm font-semibold text-balance text-ink">
+                          {labelHarga}
+                        </p>
+                        <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-ink group-hover:text-accent">
+                          {item.aksi}
+                          <Icon
+                            name="arrow-right-01"
+                            size={16}
+                            className="text-accent motion-safe:transition-transform motion-safe:group-hover:translate-x-1"
+                          />
+                        </span>
+                      </div>
+                    </div>
+                  </TautanLayanan>
+                </li>
               );
             })}
-          </BentoGrid>
+          </ul>
         </div>
       </section>
 
-      {/* ---------- Bukti / rekam jejak ---------- */}
-      {/* id="rekam-jejak" = tujuan sementara tombol "Lihat Portofolio Kami" di hero;
-          scroll-mt memberi ruang untuk header sticky (h-20 + pita). Angka + kalimat penjelas
-          lewat <DaftarBukti detail> — komponen yang sama dengan /tentang (pasangan `kunci`, G-24). */}
-      <section
-        id="rekam-jejak"
-        aria-labelledby="judul-bukti"
-        className={kelas(wadah, "scroll-mt-24 py-16 sm:py-20")}
-      >
-        <Eyebrow>{beranda.bukti.kepala.eyebrow}</Eyebrow>
-        <h2 id="judul-bukti" className={kelasJudulSection}>
-          {beranda.bukti.kepala.judul}
-        </h2>
-        {beranda.bukti.kepala.teks ? (
-          <p className={kelasParagrafSection}>{beranda.bukti.kepala.teks}</p>
-        ) : null}
-
-        <DaftarBukti detail={beranda.bukti.detail} />
-
-        {tautanBukti ? (
-          <p className="mt-10">
-            <Link href={tautanBukti.href} className={tautanTeks}>
-              {tautanBukti.label}
-            </Link>
-          </p>
-        ) : null}
+      {/* ---------- Selected work ---------- */}
+      <section aria-labelledby="judul-work">
+        <div className={kelasSection}>
+          <KepalaDuaKolom
+            kepala={beranda.proyek.kepala}
+            idJudul="judul-work"
+            aksi={tautanProyek ? <LinkButton href={tautanProyek.href}>{tautanProyek.label}</LinkButton> : null}
+          />
+          <DaftarProyek item={proyekPilihan} />
+        </div>
       </section>
 
-      {/* ---------- Cara kerja ---------- */}
-      <section aria-labelledby="judul-cara-kerja" className="border-y border-line bg-surface">
-        <div className={kelas(wadah, "py-16 sm:py-20")}>
-          <Eyebrow>{beranda.caraKerja.kepala.eyebrow}</Eyebrow>
-          <h2 id="judul-cara-kerja" className={kelasJudulSection}>
-            {beranda.caraKerja.kepala.judul}
-          </h2>
-          {beranda.caraKerja.kepala.teks ? (
-            <p className={kelasParagrafSection}>{beranda.caraKerja.kepala.teks}</p>
-          ) : null}
+      {/* ---------- Layanan unggulan ---------- */}
+      <section
+        aria-labelledby="judul-unggulan"
+        className="border-y border-line bg-bg-dalam bg-[radial-gradient(circle_at_90%_10%,var(--accent-soft),transparent_45%)]"
+      >
+        <div className={kelasSection}>
+          <KepalaDuaKolom kepala={beranda.unggulan.kepala} idJudul="judul-unggulan" />
+          <div className="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-12">
+            <IlustrasiAlur {...beranda.unggulan.ilustrasi} />
+            <div>
+              <ol className="border-b border-line">
+                {beranda.unggulan.langkah.map((langkah, i) => (
+                  <li
+                    key={langkah.nomor}
+                    {...propsReveal(i)}
+                    className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-3 border-t border-line py-6"
+                  >
+                    <span aria-hidden="true" className="pt-1 text-xs font-bold text-accent">
+                      {langkah.nomor}
+                    </span>
+                    <div>
+                      <h3 className="text-lg font-semibold text-ink">{langkah.judul}</h3>
+                      <p className="mt-2 max-w-[65ch] text-sm text-ink-2">{langkah.teks}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              <LinkButton href={beranda.unggulan.tautan.href} varian="primer" className="mt-8 w-full sm:w-auto">
+                {beranda.unggulan.tautan.label}
+              </LinkButton>
+            </div>
+          </div>
+        </div>
+      </section>
 
-          {/* Kartu proses (pola referensi v0): nomor besar bergradien di pojok,
-              dekoratif karena urutan sudah disampaikan <ol>. Kartu berlatar `bg`
-              karena section ini pita surface. */}
-          <ol className="mt-10 grid gap-4 sm:grid-cols-2">
-            {beranda.caraKerja.langkah.map((langkah, i) => (
-              <li
-                key={langkah.nomor}
-                {...propsReveal(i)}
-                className={kelas(
-                  "group relative overflow-hidden rounded-2xl border border-line bg-bg p-6 pt-16",
-                  kartuInteraktif,
-                )}
-              >
-                <span aria-hidden="true" className={nomorBesar}>
-                  {langkah.nomor}
-                </span>
-                <h3 className="relative max-w-[18ch] font-display text-xl font-bold text-ink group-hover:text-accent motion-safe:transition-colors">
-                  {langkah.judul}
-                </h3>
-                <p className="relative mt-3 max-w-[65ch] text-sm text-ink-2">{langkah.teks}</p>
+      {/* ---------- Clients ---------- logo di latar terang, tidak diwarnai ulang. */}
+      <section aria-labelledby="judul-clients">
+        <div className={kelasSection}>
+          <KepalaDuaKolom kepala={beranda.klien.kepala} idJudul="judul-clients" />
+          <ul className="mt-10 grid grid-cols-2 gap-3 lg:mt-14 lg:grid-cols-5">
+            {Object.values<Klien>(klien).map((k) => (
+              <li key={k.nama} className="flex h-32 items-center justify-center rounded-2xl bg-ink p-5 sm:h-36">
+                <LogoKlien klien={k} className="max-h-full max-w-[min(100%,11rem)]" />
               </li>
             ))}
-          </ol>
+            <li className="flex">
+              <a
+                href={waLink(beranda.klien.ajakan.pesan)}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-haspopup="dialog"
+                className={kelas(
+                  "flex w-full items-center justify-center rounded-2xl border border-dashed border-accent/50 p-5 text-center font-semibold text-ink hover:bg-accent-soft motion-safe:transition-colors",
+                  fokusRing,
+                )}
+              >
+                {beranda.klien.ajakan.label}
+              </a>
+            </li>
+          </ul>
         </div>
       </section>
 
-      {/* ---------- Penutup / CTA ----------
-          Sama persis dengan halaman lain: <BlokCtaPenutup> (tautan sekunder disaring
-          `tautanHidup()` di dalamnya). */}
       <BlokCtaPenutup cta={beranda.penutup} idJudul="judul-penutup" />
     </>
   );

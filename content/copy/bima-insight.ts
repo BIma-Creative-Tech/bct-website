@@ -23,6 +23,8 @@ export const bimaInsight: ProdukCopy = {
   },
 
   hero: {
+    remah: "Bima Insight",
+    foto: { src: "/hero/beranda-developer.jpg", posisi: "30% 25%" },
     eyebrow: "Produk · Dashboard & tanya-data",
     judul: "Data Anda sudah lengkap. Jawabannya yang belum ada.",
     teks: "Sambungkan database yang sudah Anda pakai dengan akses baca-saja. Ajukan pertanyaan bisnis dalam Bahasa Indonesia — omzet per cabang, stok yang menipis, tren tiga bulan terakhir — dan jawabannya keluar sebagai chart yang bisa Anda simpan jadi dashboard.",
@@ -31,7 +33,7 @@ export const bimaInsight: ProdukCopy = {
       pesan: "Halo BCT, saya ingin lihat demo dashboard tanya-data untuk data bisnis saya.",
     },
     sekunder: {
-      label: "Lihat harga langganan",
+      label: "Lihat paket langganan",
       href: "/pricing",
     },
   },
@@ -152,7 +154,7 @@ export const bimaInsight: ProdukCopy = {
   paket: {
     eyebrow: "Harga",
     judul: "Langganan bulanan, kontrak minimal enam bulan.",
-    teks: "Angka di bawah bersifat indikatif dan dikunci di penawaran tertulis setelah sumber data Anda dipetakan.",
+    teks: "Harganya kami bahas langsung dengan Anda, lalu dikunci di penawaran tertulis setelah sumber data Anda dipetakan.",
   },
 
   faq: {
@@ -196,7 +198,7 @@ export const bimaInsight: ProdukCopy = {
       pesan: "Halo BCT, saya ingin tahu apakah dashboard tanya-data cocok untuk database bisnis saya.",
     },
     sekunder: {
-      label: "Bandingkan semua harga",
+      label: "Bandingkan semua paket",
       href: "/pricing",
     },
   },

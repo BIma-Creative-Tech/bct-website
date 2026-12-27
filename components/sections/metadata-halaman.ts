@@ -5,7 +5,7 @@ import { site } from "@/content/site";
 /**
  * Metadata standar satu halaman dalam (segmen ANAK dari app/layout.tsx).
  * Dipakai /produk/* lewat `metadataProduk()` dan /pricing langsung; halaman W2
- * berikutnya (/studi-kasus, /tentang, /kontak) tinggal memanggilnya juga.
+ * berikutnya (/work, /tentang, /kontak) tinggal memanggilnya juga.
  *
  * `title` sengaja TANPA sufiks merek: `title.template` ("%s — <nama merek>") di
  * app/layout.tsx yang menambahkannya untuk segmen anak. Menulis sufiks di sini

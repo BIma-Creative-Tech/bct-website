@@ -24,6 +24,8 @@ export const odoo: ProdukCopy = {
   },
 
   hero: {
+    remah: "Odoo ERP",
+    foto: { src: "/hero/lobi.jpg", posisi: "30% 60%" },
     eyebrow: "Produk · ERP",
     judul: "ERP yang benar-benar dipakai staf Anda.",
     teks: "Implementasi Odoo Community dengan scope dan timeline yang dikunci sejak penawaran: penjualan, pembelian, stok, dan akuntansi dengan chart of account Indonesia serta PPN. Setelah go-live, sistemnya tetap kami rawat — bukan ditinggal.",
@@ -32,7 +34,7 @@ export const odoo: ProdukCopy = {
       pesan: "Halo BCT, saya ingin konsultasi implementasi Odoo untuk bisnis saya.",
     },
     sekunder: {
-      label: "Lihat rate card",
+      label: "Lihat semua paket",
       href: "/pricing",
     },
   },
@@ -67,7 +69,7 @@ export const odoo: ProdukCopy = {
     kepala: {
       eyebrow: "Cara kerja",
       judul: "Yang Anda dapat, urut dari awal.",
-      teks: "Semua tahap di bawah masuk dalam paket implementasi dengan harga tetap.",
+      teks: "Semua tahap di bawah masuk dalam paket implementasi berscope tetap.",
     },
     langkah: [
       {
@@ -139,8 +141,8 @@ export const odoo: ProdukCopy = {
 
   paket: {
     eyebrow: "Harga",
-    judul: "Implementasi berharga tetap, perawatan bulanan terpisah.",
-    teks: "Proyek dimulai dengan DP 50%. Angka di bawah bersifat indikatif; angka final dikunci di penawaran tertulis setelah proses Anda dipetakan.",
+    judul: "Implementasi berscope tetap, perawatan bulanan terpisah.",
+    teks: "Proyek dimulai dengan DP 50%. Harganya kami bahas langsung dengan Anda, lalu dikunci di penawaran tertulis setelah proses Anda dipetakan.",
   },
 
   faq: {
@@ -162,7 +164,7 @@ export const odoo: ProdukCopy = {
         jawab: "Untuk implementasi, sangat kami sarankan — sistem yang tidak dipantau dan tidak di-backup adalah risiko yang menumpuk diam-diam. Untuk pekerjaan custom development, kontrak perawatan memang kami wajibkan.",
       },
       {
-        tanya: "Kenapa harganya berupa rentang?",
+        tanya: "Kenapa harganya tidak dicantumkan?",
         jawab: "Karena scope-nya berbeda-beda: jumlah modul, kerumitan data yang dimigrasikan, dan jumlah pengguna yang dilatih. Angka pastinya muncul di penawaran setelah proses Anda dipetakan.",
       },
       // [TANYA-OWNER] Belum bisa dijawab dari docs, jadi sengaja TIDAK ditulis:
@@ -184,8 +186,8 @@ export const odoo: ProdukCopy = {
       pesan: "Halo BCT, saya ingin bahas kebutuhan ERP Odoo untuk bisnis saya.",
     },
     sekunder: {
-      label: "Lihat studi kasus",
-      href: "/studi-kasus",
+      label: "Lihat Work",
+      href: "/work",
     },
   },
 };

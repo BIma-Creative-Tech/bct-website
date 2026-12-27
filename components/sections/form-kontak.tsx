@@ -807,7 +807,7 @@ export function FormKontak({
         className={kelas(
           tombolPrimer,
           "mt-6 w-full sm:w-auto",
-          "disabled:cursor-not-allowed disabled:hover:bg-accent",
+          "disabled:cursor-not-allowed disabled:hover:bg-accent-isi disabled:hover:text-ink",
           // Peredupan HANYA saat `mengirim`, SENGAJA tidak saat menunggu hidrasi.
           // Jendela pra-hidrasi dilewati setiap pengunjung pada setiap pemuatan
           // halaman; kalau tombolnya ikut diredupkan, semua orang melihat kedipan
