@@ -6,7 +6,7 @@ import { getEnv, turnstileAktif, type Env } from "@/lib/env";
 import { PENERIMA_LEAD } from "@/lib/lead-recipient";
 import { kirimEmailLead } from "@/lib/mailer";
 import { periksaTurnstile } from "@/lib/turnstile";
-import { AKSI_PEMERIKSAAN, ANGGARAN_KIRIM, BATAS_ISIAN } from "./batas";
+import { AKSI_PEMERIKSAAN, ANGGARAN_KIRIM, BATAS_ISIAN, PRODUK_LEAD } from "./batas";
 
 /**
  * Endpoint form lead — dikeraskan setelah audit keamanan (G-05).
@@ -405,7 +405,9 @@ const LeadSchema = z.object({
   kontak: satuBaris(BATAS_ISIAN.kontak.min, BATAS_ISIAN.kontak.maks), // email atau nomor WA
   pesan: banyakBaris(BATAS_ISIAN.pesan.min, BATAS_ISIAN.pesan.maks),
   // Harus persis sama dengan `OpsiProduk` di content/copy/kontak.ts.
-  produk: z.enum(["bima-insight", "odoo", "web-apps", "lainnya"]).optional(),
+  // Masa transisi: nilai lama "bima-insight" (form yang masih terbuka di browser) dipetakan ke
+  // "bct-insight". Hapus setelah 2027-01-31.
+  produk: z.preprocess((v) => (v === "bima-insight" ? "bct-insight" : v), z.enum(PRODUK_LEAD)).optional(),
   // Honeypot "website". SENGAJA menerima nilai apa pun: skema yang menolak
   // isian bot (dulu `z.literal("")`) membalas 422 dan langsung memberitahu bot
   // field mana jebakannya — sekali coba, jebakan hangus. Nilainya diperiksa

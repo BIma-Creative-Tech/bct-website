@@ -71,3 +71,10 @@ export const ANGGARAN_KIRIM = {
  * Aturan Cloudflare: ≤ 32 karakter, alfanumerik/`_`/`-`.
  */
 export const AKSI_PEMERIKSAAN = "kontak";
+
+/**
+ * Nilai `produk` yang diterima `/api/lead`. Sumber tunggal untuk enum zod di route; opsi form di
+ * content/copy/kontak.ts harus sama persis (dijaga tests/unit/lead-route.test.ts). Ada di sini
+ * karena Next melarang ekspor selain handler dari berkas route.
+ */
+export const PRODUK_LEAD = ["bctone", "bct-insight", "odoo", "web-apps", "lainnya"] as const;

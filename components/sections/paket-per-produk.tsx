@@ -1,8 +1,11 @@
+import { bctoneSorot } from "@/content/copy";
 import { produk } from "@/content/site";
 import { DaftarPaket } from "./daftar-paket";
+import { KartuBctone } from "./kartu-bctone";
+import { TabelTierBctone } from "./tabel-tier-bctone";
 
 /**
- * Seluruh paket ketiga lini produk, DIKELOMPOKKAN per produk — bentuk yang dibutuhkan
+ * Seluruh paket keempat lini produk, DIKELOMPOKKAN per produk — bentuk yang dibutuhkan
  * /pricing (halaman produk hanya menampilkan paket miliknya sendiri lewat <DaftarPaket>).
  *
  * Sumber tunggal: `produk[]` di content/site.ts. Nama lini, kalimat ringkas, nama paket,
@@ -21,7 +24,15 @@ import { DaftarPaket } from "./daftar-paket";
 export function PaketPerProduk({ labelCta }: { labelCta: string }) {
   return (
     <ul className="mt-10 space-y-14">
-      {produk.map((item) => (
+      {produk.map((item) =>
+        item.slug === "bctone" ? (
+          <li key={item.slug} className="border-t border-line pt-6">
+            {/* Nama lini = logo di dalam <h3> milik KartuBctone. */}
+            <KartuBctone copy={bctoneSorot.beranda} href="/produk/bctone">
+              <TabelTierBctone copy={bctoneSorot.tier} levelJudul="h4" tampilKepala />
+            </KartuBctone>
+          </li>
+        ) : (
         <li key={item.slug} className="border-t border-line pt-6">
           <h3 className="font-display text-2xl font-extrabold text-ink">{item.nama}</h3>
           <p className="mt-2 max-w-[65ch] text-sm text-ink-2">{item.ringkas}</p>
@@ -32,7 +43,8 @@ export function PaketPerProduk({ labelCta }: { labelCta: string }) {
             className="mt-6"
           />
         </li>
-      ))}
+        ),
+      )}
     </ul>
   );
 }

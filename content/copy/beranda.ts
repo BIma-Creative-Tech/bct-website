@@ -71,7 +71,7 @@ export const beranda: BerandaCopy = {
       eyebrow: "Our services",
       judul: "Apa yang bisa BCT kerjakan?",
       sorot: "kerjakan?",
-      teks: "Empat layanan, dari ERP sampai dashboard data. Pilih satu untuk melihat detailnya.",
+      teks: "BCTOne untuk yang ingin langsung pakai, plus empat layanan dari ERP sampai dashboard data. Pilih satu untuk melihat detailnya.",
     },
     item: [
       {
@@ -94,8 +94,8 @@ export const beranda: BerandaCopy = {
         aksi: "Diskusi via WhatsApp",
       },
       {
-        produk: "bima-insight",
-        nama: "Bima Insight",
+        produk: "bct-insight",
+        nama: "BCT Insight",
         teks: "Tanya data bisnis dalam Bahasa Indonesia, jawabannya langsung jadi dashboard interaktif.",
         aksi: "Lihat detail",
       },

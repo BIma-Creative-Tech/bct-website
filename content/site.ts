@@ -85,29 +85,57 @@ export type Produk = {
  */
 export const produk = [
   {
-    slug: "bima-insight",
-    nama: "Bima Insight",
+    slug: "bctone",
+    nama: "BCTOne",
+    ringkas: "ERP SaaS berbasis Odoo, siap pakai untuk 11 industri, dikelola BCT.",
+    deskripsi:
+      "BCTOne adalah ERP berlangganan berbasis Odoo. Setiap klien mendapat database dan alamat ERP sendiri, paket modul sesuai industrinya, serta akuntansi dan pajak Indonesia. Hosting, update, dan backup kami yang mengelola.",
+    // `fitur` sengaja kosong: cakupan per tier dirender dari `tierBctone` (tabel tier), bukan daftar ini.
+    paket: [
+      {
+        nama: "UMKM",
+        deskripsi: "Untuk usaha dengan satu entitas dan beberapa outlet.",
+        fitur: [],
+        ctaPesan: "Halo BCT, saya ingin konsultasi BCTOne paket UMKM.",
+      },
+      {
+        nama: "Bisnis",
+        deskripsi: "Untuk bisnis multi-outlet dengan beberapa PT.",
+        fitur: [],
+        ctaPesan: "Halo BCT, saya ingin konsultasi BCTOne paket Bisnis.",
+      },
+      {
+        nama: "Enterprise",
+        deskripsi: "Untuk grup usaha multi-entitas dengan kebutuhan khusus.",
+        fitur: [],
+        ctaPesan: "Halo BCT, saya ingin konsultasi BCTOne paket Enterprise.",
+      },
+    ],
+  },
+  {
+    slug: "bct-insight",
+    nama: "BCT Insight",
     ringkas: "Tanya data bisnis Anda dalam Bahasa Indonesia, jawabannya langsung jadi dashboard.",
     deskripsi:
-      "Bima Insight terhubung ke database yang sudah Anda punya (read-only, aman), memahami struktur datanya, lalu menjawab pertanyaan bisnis (omzet per cabang, stok menipis, tren penjualan) sebagai chart interaktif yang bisa disusun jadi dashboard. Bisa ditempelkan ke aplikasi yang sudah ada.",
+      "BCT Insight terhubung ke database yang sudah Anda punya (read-only, aman), memahami struktur datanya, lalu menjawab pertanyaan bisnis (omzet per cabang, stok menipis, tren penjualan) sebagai chart interaktif yang bisa disusun jadi dashboard. Bisa ditempelkan ke aplikasi yang sudah ada.",
     paket: [
       {
         nama: "Insight Standard",
         deskripsi: "Untuk satu sumber data dan tim kecil.",
         fitur: ["1 koneksi database", "Chat tanya-data Bahasa Indonesia", "Dashboard interaktif", "5 pengguna"],
-        ctaPesan: "Halo BCT, saya tertarik paket Bima Insight Standard.",
+        ctaPesan: "Halo BCT, saya tertarik paket BCT Insight Standard.",
       },
       {
         nama: "Insight Pro",
         deskripsi: "Multi sumber data, embed ke aplikasi existing, laporan terjadwal.",
         fitur: ["Hingga 3 koneksi database", "Embed dashboard/chat ke aplikasi Anda", "Laporan terjadwal (email/WA)", "Pengguna tak terbatas", "Dukungan prioritas"],
-        ctaPesan: "Halo BCT, saya tertarik paket Bima Insight Pro.",
+        ctaPesan: "Halo BCT, saya tertarik paket BCT Insight Pro.",
       },
     ],
   },
   {
     slug: "odoo",
-    nama: "Odoo ERP",
+    nama: "Implementasi Odoo",
     ringkas: "Implementasi Odoo paket UMKM + perawatan bulanan, termasuk kepatuhan pajak Indonesia.",
     deskripsi:
       "Implementasi Odoo Community dengan scope dan timeline tetap, disesuaikan proses bisnis Anda: penjualan, pembelian, stok, akuntansi dengan CoA PSAK dan PPN. Tersedia frontend modern berbasis Next.js sebagai pembeda, dan Odoo Care agar sistem terawat tanpa Anda pusing.",
@@ -148,6 +176,25 @@ export const produk = [
     ],
   },
 ] as const satisfies readonly Produk[];
+
+/** 11 paket industri BCTOne (urutan tampil). */
+export const industriBctone = ["Retail", "F&B", "Jasa", "Bengkel", "Distribusi", "Manufaktur", "Hotel", "Rental", "Perkebunan", "Laundry", "Logistik"] as const;
+
+/** Nilai sel tabel tier: teks biasa, "ya" (✓), atau "tidak" (–). Urutan nilai = urutan paket BCTOne di produk[]. */
+export type NilaiTier = string;
+export const tierBctone: readonly { label: string; nilai: readonly [NilaiTier, NilaiTier, NilaiTier]; pengembangan?: boolean }[] = [
+  { label: "Pengguna", nilai: ["5", "25", "Sesuai kontrak"] },
+  { label: "Device kasir", nilai: ["3", "10", "Sesuai kontrak"] },
+  { label: "Outlet / PT", nilai: ["2 / 1", "10 / maks. 3", "Multi-entitas"] },
+  { label: "Transaksi per bulan", nilai: ["5.000", "50.000", "Fair use"] },
+  { label: "Ekspor laporan", nilai: ["ya", "ya", "ya"] },
+  { label: "BCT Insight", nilai: ["Standard", "Kustom", "Kustom"] },
+  { label: "Website profil usaha", nilai: ["ya", "ya", "ya"] },
+  { label: "Domain sendiri & API", nilai: ["tidak", "ya", "ya"] },
+  { label: "SLA & SSO perusahaan", nilai: ["tidak", "tidak", "ya"] },
+  { label: "Implementasi khusus", nilai: ["tidak", "tidak", "ya"] },
+  { label: "BCT Agent", nilai: ["ya", "ya", "ya"], pengembangan: true },
+];
 
 /**
  * Union slug produk — DITURUNKAN dari `produk` di atas, jangan pernah ditulis ulang.

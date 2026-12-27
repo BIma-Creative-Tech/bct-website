@@ -7,7 +7,7 @@ import type { BlokCta, HeroCopy, KepalaSection, Langkah, MetaCopy, Poin } from "
  * Angka bukti diambil dari `bukti[]` di content/site.ts.
  *
  * Sumber fakta: bct-internal/docs/flight-plan.md (lima prinsip operasi, aturan
- * harga, gate Odoo SaaS), bct-internal/docs/build-plan.md (urutan Website -> Bima Insight -> Odoo SaaS,
+ * harga, gate Odoo SaaS), bct-internal/docs/build-plan.md (urutan Website -> BCT Insight -> Odoo SaaS,
  * DoD ketat + dokumentasi sambil jalan), CLAUDE.md (studio solo, ceruk retail).
  */
 
@@ -89,7 +89,7 @@ export const tentang: TentangCopy = {
       },
       {
         judul: "Innovation",
-        teks: "Teknologi baru seperti AI kami pakai saat memang membantu, misalnya tanya-data di Bima Insight dan AI chat di website.",
+        teks: "Teknologi baru seperti AI kami pakai saat memang membantu, misalnya tanya-data di BCT Insight dan AI chat di website.",
       },
       {
         judul: "Client-Centric Approach",

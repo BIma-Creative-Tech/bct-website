@@ -140,7 +140,8 @@ function SkemaLayananIt() {
 
 /** `Record<SlugProduk, …>`: produk baru tanpa ilustrasi = build gagal. */
 const SKEMA: Record<SlugProduk, () => ReactNode> = {
-  "bima-insight": SkemaInsight,
+  bctone: SkemaOdoo,
+  "bct-insight": SkemaInsight,
   odoo: SkemaOdoo,
   "web-apps": SkemaWeb,
 };

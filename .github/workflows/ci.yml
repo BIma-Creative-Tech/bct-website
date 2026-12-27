@@ -207,14 +207,22 @@ jobs:
           code() { curl -s -o /dev/null -w '%{http_code}' "$@"; }
           for _ in $(seq 1 30); do curl -fsS "$b/api/health" && break; sleep 1; done
           test "$(curl -fsS "$b/api/health")" = '{"status":"ok"}'
-          for p in / /kontak /pricing /tentang /produk/odoo /produk/bima-insight /produk/web-apps \
+          for p in / /kontak /pricing /tentang /produk/bctone /produk/odoo /produk/bct-insight /produk/web-apps \
                    /robots.txt /sitemap.xml /icon /opengraph-image; do
             test "$(code "$b$p")" = 200 || { echo "GAGAL $p"; exit 1; }
           done
           test "$(code "$b/tidak-ada")" = 404
+          # Nama lama produk (G-70): 301 permanen ke /produk/bct-insight, termasuk sub-path
+          for p in /produk/bima-insight /produk/bima-insight/opengraph-image; do
+            test "$(code "$b$p")" = 301 || { echo "GAGAL 301 $p"; exit 1; }
+            case "$(curl -s -o /dev/null -w '%{redirect_url}' "$b$p")" in
+              */produk/bct-insight|*/produk/bct-insight/opengraph-image) ;;
+              *) echo "GAGAL location $p"; exit 1 ;;
+            esac
+          done
           curl -sI "$b/" | grep -i "content-security-policy: .*'nonce-"
           # G-15 (diadaptasi): CSP yang benar-benar dikirim image — nonce, tanpa unsafe-eval/unsafe-inline di script-src
-          node scripts/check-csp.mjs "$b" / /kontak /pricing /tentang /produk/odoo /tidak-ada
+          node scripts/check-csp.mjs "$b" / /kontak /pricing /tentang /produk/bctone /produk/odoo /tidak-ada
           # SITE_URL=localhost → noindex + robots Disallow
           curl -s "$b/" | grep -q '<meta name="robots" content="noindex, nofollow"'
           curl -s "$b/robots.txt" | grep -q 'Disallow: /'

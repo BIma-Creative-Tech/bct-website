@@ -7,11 +7,13 @@
  */
 
 import type { ProdukCopy } from "./types";
-import { bimaInsight } from "./bima-insight";
+import { bctInsight } from "./bct-insight";
+import { bctone } from "./bctone";
 import { odoo } from "./odoo";
 import { webApps } from "./web-apps";
 
 export type {
+  BctoneSorotCopy,
   BlokCta,
   CtaTautan,
   CtaWa,
@@ -20,6 +22,7 @@ export type {
   KepalaSection,
   Langkah,
   MetaCopy,
+  PembandingCopy,
   Poin,
   ProdukCopy,
   SectionTambahan,
@@ -29,7 +32,9 @@ export type {
 export { beranda } from "./beranda";
 export type { BerandaCopy, LayananBeranda } from "./beranda";
 
-export { bimaInsight, odoo, webApps };
+export { bctInsight, bctone, odoo, webApps };
+export { bctoneSorot } from "./bctone";
+export { pembandingBctoneOdoo } from "./pembanding";
 
 export { pricing } from "./pricing";
 export type { PricingCopy } from "./pricing";
@@ -56,9 +61,9 @@ export type { TidakDitemukanCopy } from "./tidak-ditemukan";
  * Peta copy produk per slug. Slug-nya sama dengan `produk[].slug` di content/site.ts.
  *
  * BUKAN untuk rute dinamis: ADR 2026-08-24 (`docs/decisions.md`) memutuskan rute produk
- * dibuat sebagai tiga berkas literal — `app/produk/bima-insight/page.tsx`,
+ * dibuat sebagai tiga berkas literal — `app/produk/bct-insight/page.tsx`,
  * `app/produk/odoo/page.tsx`, `app/produk/web-apps/page.tsx` — yang mengimpor
- * `bimaInsight` / `odoo` / `webApps` langsung. Rute `/produk/[slug]` tidak pernah dibuat
+ * `bctInsight` / `odoo` / `webApps` langsung. Rute `/produk/[slug]` tidak pernah dibuat
  * dan tidak akan dibuat.
  *
  * STATUS: nol pemakai runtime (dipertahankan, bukan terlupakan). Peta ini baru berguna
@@ -76,7 +81,8 @@ export type { TidakDitemukanCopy } from "./tidak-ditemukan";
  * diukur qa-reviewer 2026-08-26. Jangan hapus ekspor ini tanpa mengganti jaringnya.
  */
 export const produkCopy: Record<ProdukCopy["slug"], ProdukCopy> = {
-  "bima-insight": bimaInsight,
+  bctone,
+  "bct-insight": bctInsight,
   odoo,
   "web-apps": webApps,
 };

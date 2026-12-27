@@ -1,4 +1,5 @@
 import type { ProdukCopy } from "./types";
+import { pembandingBctoneOdoo } from "./pembanding";
 
 /**
  * Copy halaman /produk/odoo.
@@ -24,7 +25,7 @@ export const odoo: ProdukCopy = {
   },
 
   hero: {
-    remah: "Odoo ERP",
+    remah: "Implementasi Odoo",
     foto: { src: "/hero/lobi.jpg", posisi: "30% 60%" },
     eyebrow: "Produk · ERP",
     judul: "ERP yang benar-benar dipakai staf Anda.",
@@ -144,6 +145,8 @@ export const odoo: ProdukCopy = {
     judul: "Implementasi berscope tetap, perawatan bulanan terpisah.",
     teks: "Proyek dimulai dengan DP 50%. Harganya kami bahas langsung dengan Anda, lalu dikunci di penawaran tertulis setelah proses Anda dipetakan.",
   },
+
+  pembanding: pembandingBctoneOdoo,
 
   faq: {
     kepala: {

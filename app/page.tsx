@@ -12,11 +12,11 @@ import { IlustrasiAlur, IlustrasiLayanan } from "@/components/ilustrasi-beranda"
 import { JudulSorot } from "@/components/judul-sorot";
 import { LinkButton } from "@/components/link-button";
 import { propsReveal } from "@/components/reveal";
-import { BlokCtaPenutup, DaftarProyek, KepalaDuaKolom, LogoKlien } from "@/components/sections";
+import { BlokCtaPenutup, DaftarProyek, KartuBctone, KepalaDuaKolom, LogoKlien } from "@/components/sections";
 import { fokusRing, kartuInteraktif, kelas, wadah } from "@/components/styles";
 import { AnimatedGridPattern } from "@/components/ui-21st/animated-grid-pattern";
 import { WaButton } from "@/components/wa-button";
-import { beranda, proyek } from "@/content/copy";
+import { beranda, bctoneSorot, proyek } from "@/content/copy";
 import { tautanHidup } from "@/content/rute";
 import { klien, labelHarga, site, statistik, waLink, type Klien } from "@/content/site";
 
@@ -190,6 +190,9 @@ export default function Home() {
         <div className={kelasSection}>
           <KepalaDuaKolom kepala={beranda.layanan.kepala} idJudul="judul-services" />
           <ul className="mt-10 grid gap-4 md:grid-cols-2 lg:mt-14 lg:grid-cols-3">
+            <li className="flex md:col-span-2 lg:col-span-3">
+              <KartuBctone copy={bctoneSorot.beranda} href="/produk/bctone" />
+            </li>
             {beranda.layanan.item.map((item, i) => {
               const sel = SEL_LAYANAN[i] ?? SEL_BIASA;
               return (

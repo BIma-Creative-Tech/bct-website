@@ -4,7 +4,7 @@ Website company profile + aset jualan BCT. **Tujuan tunggal halaman apa pun: men
 
 ## Konteks bisnis (baca dulu)
 
-- BCT = studio IT solo (Ade), produk: **Bima Insight** (BOT Agent baca database + dashboard interaktif, SaaS), **Odoo** (implementasi paket UMKM + retainer Odoo Care + frontend Next.js premium), **Web & Apps** (paket company profile + AI chat, custom development selektif).
+- BCT = studio IT solo (Ade), produk: **BCTOne** (ERP SaaS berbasis Odoo, tier UMKM/Bisnis/Enterprise, trial 3 bulan), **BCT Insight** (nama baru dari Bima Insight; BOT Agent baca database + dashboard interaktif, SaaS), **Odoo** (implementasi paket UMKM + retainer Odoo Care + frontend Next.js premium), **Web & Apps** (paket company profile + AI chat, custom development selektif).
 - Konteks lengkap ada di repo **private** `BIma-Creative-Tech/bct-internal` (clone di samping repo ini: `../bct-internal`): `docs/flight-plan.md` (strategi bisnis 12 bulan) dan `docs/build-plan.md` (rencana development 3 produk). **Baca keduanya sebelum menulis copy atau menambah halaman.** Repo ini public: jangan menyalin isi dokumen internal (target pendapatan, strategi, tautan artifact internal) ke repo ini; komentar kode cukup merujuk `bct-internal/docs/…`.
 - Kapasitas dev pemilik hanya 5–10 jam/minggu — jangan tambah kompleksitas yang butuh maintenance (CMS eksternal, backend database, auth). Situs ini statis/ISR.
 

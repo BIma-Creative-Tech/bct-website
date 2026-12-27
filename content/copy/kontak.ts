@@ -11,7 +11,7 @@ import type { BlokCta, CtaTautan, HeroCopy, KepalaSection, MetaCopy } from "./ty
  *   dirender di server oleh <HalamanKontak> lalu dioper sebagai prop `tombolWa` —
  *   aturan 7 di components/sections/form-kontak.tsx.
  * - Nama field form di bawah SUDAH DISAMAKAN dengan skema zod di app/api/lead/route.ts:
- *   nama, kontak, pesan, produk ("bima-insight" | "odoo" | "web-apps" | "lainnya"),
+ *   nama, kontak, pesan, produk ("bctone" | "bct-insight" | "odoo" | "web-apps" | "lainnya"),
  *   dan honeypot "website". Jangan mengganti nama field tanpa mengubah route-nya.
  * - Field jebakan bot wajib tersembunyi dari pengguna dan dari pembaca layar
  *   (mis. `aria-hidden` + `tabIndex={-1}` + tidak terlihat lewat kelas DAN `style`
@@ -48,7 +48,7 @@ export type JalurKontak = {
 
 export type OpsiProduk = {
   /** Harus persis sama dengan enum `produk` di app/api/lead/route.ts. */
-  value: "bima-insight" | "odoo" | "web-apps" | "lainnya";
+  value: "bctone" | "bct-insight" | "odoo" | "web-apps" | "lainnya";
   label: string;
 };
 
@@ -298,7 +298,8 @@ export const kontak: KontakCopy = {
       // pengunjung yang belum punya gambaran tidak merasa tertahan di sini.
       bantuan: "Boleh dilewati. Kalau sudah ada gambaran, memilih satu membantu kami menyiapkan jawaban yang lebih siap.",
       opsi: [
-        { value: "bima-insight", label: "Dashboard & tanya-data" },
+        { value: "bctone", label: "BCTOne (ERP SaaS)" },
+        { value: "bct-insight", label: "Dashboard & tanya-data (BCT Insight)" },
         { value: "odoo", label: "Implementasi Odoo atau perawatannya" },
         { value: "web-apps", label: "Website atau aplikasi custom" },
         { value: "lainnya", label: "Belum tahu, mau diskusi dulu" },

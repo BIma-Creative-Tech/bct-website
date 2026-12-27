@@ -7,7 +7,8 @@ Dipindah dari CLAUDE.md (2026-12-27). Deploy dan kontrak container: `README.md` 
 | Route | Halaman | Status |
 |---|---|---|
 | `/` | Beranda: proposisi + 3 produk + bukti + CTA WA | hidup (W1-03) — status mutakhir di `docs/checklist.md` |
-| `/produk/bima-insight` | Bima Insight | hidup (W2-01) |
+| `/produk/bctone` | BCTOne (ERP SaaS berbasis Odoo), tabel tier tanpa harga | hidup (G-69) |
+| `/produk/bct-insight` | BCT Insight (nama lama Bima Insight; `/produk/bima-insight` → 301) | hidup (W2-01, G-70) |
 | `/produk/odoo` | Implementasi Odoo + Odoo Care | hidup (W2-01) |
 | `/produk/web-apps` | Paket web & custom apps | hidup (W2-01) |
 | `/pricing` | Daftar paket tanpa angka harga (G-64) | hidup (W2-02); PDF rate card (W2-11) perlu ditinjau ulang owner |
