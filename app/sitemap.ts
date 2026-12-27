@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
  * (content/rute.ts) — daftar yang sama yang menyalakan nav, footer, dan tautan
  * dalam halaman. Dua daftar rute berarti salah satunya pasti basi: sitemap yang
  * memuat rute belum jadi mengundang crawler ke 404, dan rute baru yang lupa
- * didaftarkan tidak akan pernah ditemukan. Menghidupkan /studi-kasus (W2-03) atau
+ * didaftarkan tidak akan pernah ditemukan. Menghidupkan
  * /insight (W2-06) tetap satu baris di content/rute.ts, sitemap ikut sendiri.
  *
  * `lastModified`, `changeFrequency`, dan `priority` SENGAJA TIDAK DIISI.

@@ -19,7 +19,7 @@ import { navProduk, type ItemNavProduk } from "./umum";
  *   Tidak ada nomor WhatsApp, email, harga, atau nama produk di file ini.
  * - `tautanBantu` sengaja memakai ulang `navProduk` dari ./umum: nama produknya
  *   diambil dari `produk[].nama` di content/site.ts lewat `slug`, bukan diketik di sini.
- * - JANGAN menambah tautan ke /pricing, /studi-kasus, /tentang, /kontak, atau /insight
+ * - JANGAN menambah tautan ke /pricing, /work, /tentang, /kontak, atau /insight
  *   dari halaman ini. Per 2026-08-24 rute-rute itu masih 404 — menautkannya berarti
  *   mengirim pengunjung dari 404 ke 404. Tambahkan kembali setelah halamannya hidup.
  */

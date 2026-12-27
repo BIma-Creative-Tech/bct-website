@@ -15,7 +15,7 @@ import { useEffect, useRef } from "react";
  *   begitu kursor keluar dari hero.
  *
  * Induknya wajib `relative` (atau positioned) dan sebaiknya `overflow-hidden`.
- * Warna dari token `--accent` — ikut tema/`.tema-gelap` otomatis.
+ * Warna dari token `--accent`.
  */
 export function CahayaKursor() {
   const ref = useRef<HTMLDivElement>(null);

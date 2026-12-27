@@ -1,4 +1,5 @@
 import { Eyebrow } from "@/components/eyebrow";
+import { JudulSorot } from "@/components/judul-sorot";
 import type { KepalaSection as KepalaSectionCopy } from "@/content/copy";
 import { kelasJudulSection, kelasParagrafSection } from "./kelas-section";
 
@@ -19,7 +20,7 @@ export function KepalaSection({
     <>
       <Eyebrow>{kepala.eyebrow}</Eyebrow>
       <h2 id={idJudul} className={kelasJudulSection}>
-        {kepala.judul}
+        <JudulSorot judul={kepala.judul} sorot={kepala.sorot} />
       </h2>
       {kepala.teks ? <p className={kelasParagrafSection}>{kepala.teks}</p> : null}
     </>

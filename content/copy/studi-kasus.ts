@@ -1,153 +1,177 @@
+import type { KunciKlien } from "../site";
 import type { BlokCta, HeroCopy, KepalaSection, MetaCopy } from "./types";
 
 /**
- * KERANGKA halaman /studi-kasus.
+ * Copy /work (menu "Work", W2-03/G-67).
  *
- * PERINGATAN UNTUK FRONTEND-BUILDER:
- * Copy intro di file ini sudah final dan boleh langsung dipakai. Isi studi kasusnya
- * BELUM lengkap karena faktanya belum tersedia di docs. Semua field yang faktanya belum
- * ada dibiarkan `undefined` (opsional) — JANGAN diisi teks contoh, dan jangan pernah
- * merender komentar [TANYA-OWNER] ke halaman.
- *
- * Aturan render: setiap field opsional yang `undefined` -> section-nya tidak dirender
- * sama sekali (bukan dirender kosong, bukan dirender "Segera hadir").
- *
- * Sumber fakta yang tersedia sejauh ini:
- * - content/site.ts `bukti[]`: "KOMDIGI — webapp perizinan e-Telekomunikasi";
- *   "Retail — domain expertise dari pengalaman langsung"; "10+ tahun pengalaman IT".
- * - bct-internal/docs/flight-plan.md: 2 case study (KOMDIGI + retail) adalah aset jualan Q1.
- * Selebihnya belum ada dan tidak boleh dikarang.
+ * Sumber fakta: company profile BCT, slide "Our Client" (delapan proyek), ditambah penjelasan owner untuk
+ * Kem Chicks, DRMS, dan Java Stunt (profil usahanya dari javastunt.com). Tampilnya nama dan
+ * logo klien disetujui owner 2026-12-27. Yang TIDAK ada di sumber (hasil terukur, tantangan,
+ * testimoni, peran per orang) tidak ditulis di sini dan tidak boleh dikarang.
  */
-
-export type KutipanKlien = {
-  teks: string;
-  oleh: string;
-  jabatan: string;
-};
-
-export type StudiKasus = {
+export type Proyek = {
   slug: string;
-  /** Judul kartu & halaman detail. */
+  /** Kunci ke `klien` di content/site.ts (logo). Kosong = proyek lintas klien tanpa logo. */
+  klien?: KunciKlien;
+  /** Label kecil di atas judul: layanan + nama klien. */
+  label: string;
   judul: string;
-  /** Nama klien yang boleh ditampilkan publik. */
-  klien: string;
-  /** Satu kalimat untuk kartu di halaman daftar. */
+  sorot?: string;
   ringkas: string;
-  /** Peran BCT/Ade di proyek ini. Kosong = belum dikonfirmasi owner. */
-  peran?: string;
-  /** Periode pengerjaan, mis. "2023–2024". Kosong = belum dikonfirmasi owner. */
   periode?: string;
-  /** Sektor/industri klien. */
-  sektor?: string;
-  tantangan?: string[];
-  pendekatan?: string[];
-  /** Hasil terukur. HANYA diisi bila angkanya nyata dan disetujui klien. */
-  hasil?: string[];
-  teknologi?: string[];
-  /** HANYA diisi bila ada testimoni tertulis yang benar-benar diberikan klien. */
-  kutipan?: KutipanKlien;
+  jenis: string;
 };
 
 export type StudiKasusCopy = {
   meta: MetaCopy;
   hero: HeroCopy;
-  daftar: {
-    kepala: KepalaSection;
-    item: StudiKasus[];
-  };
-  /** Label UI untuk halaman detail. */
-  label: {
-    peran: string;
-    periode: string;
-    sektor: string;
-    tantangan: string;
-    pendekatan: string;
-    hasil: string;
-    teknologi: string;
-    kembali: string;
-  };
+  daftar: KepalaSection;
   penutup: BlokCta;
 };
 
+export const proyek = [
+  {
+    slug: "komdigi-e-licensing",
+    klien: "komdigi",
+    label: "System development · KOMDIGI",
+    judul: "Perizinan telekomunikasi secara elektronik.",
+    sorot: "secara elektronik.",
+    ringkas:
+      "Membangun dari awal aplikasi e-Telekomunikasi (e-telekomunikasi.komdigi.go.id), sistem perizinan elektronik Kementerian Komunikasi dan Digital.",
+    periode: "2023–sekarang",
+    jenis: "Pengembangan dari awal",
+  },
+  {
+    slug: "komdigi-pemeliharaan",
+    klien: "komdigi",
+    label: "IT services · KOMDIGI",
+    judul: "Menjaga layanan e-Telekomunikasi tetap berjalan.",
+    sorot: "tetap berjalan.",
+    ringkas: "Pemeliharaan aplikasi perizinan elektronik e-Telekomunikasi setelah digunakan.",
+    periode: "2023–sekarang",
+    jenis: "Pemeliharaan",
+  },
+  {
+    slug: "komdigi-panel",
+    klien: "komdigi",
+    label: "System development · KOMDIGI",
+    judul: "Panel pengelola untuk e-Licensing.",
+    sorot: "e-Licensing.",
+    ringkas: "Pengembangan panel yang mendampingi sistem e-Licensing KOMDIGI.",
+    periode: "2024–sekarang",
+    jenis: "Pengembangan panel",
+  },
+  {
+    slug: "museum-cagar-budaya",
+    klien: "museum-cagar-budaya",
+    label: "Website · Museum dan Cagar Budaya",
+    judul: "Website untuk Museum dan Cagar Budaya.",
+    sorot: "Museum dan Cagar Budaya.",
+    ringkas: "Implementasi website untuk Museum dan Cagar Budaya.",
+    periode: "2025",
+    jenis: "Implementasi website",
+  },
+  {
+    slug: "sps-odoo",
+    klien: "sps",
+    label: "ERP Odoo · SPS",
+    judul: "Konsultasi implementasi Odoo di SPS.",
+    sorot: "di SPS.",
+    ringkas: "Layanan konsultasi untuk implementasi Odoo di PT Satria Pakarti Sukses.",
+    periode: "Feb 2025",
+    jenis: "Konsultasi Odoo",
+  },
+  {
+    slug: "pit-elektronik-odoo",
+    klien: "pit-elektronik",
+    label: "ERP Odoo · PIT Elektronik",
+    judul: "Konsultasi implementasi Odoo di PIT Elektronik.",
+    sorot: "di PIT Elektronik.",
+    ringkas: "Layanan konsultasi untuk implementasi Odoo di PIT Elektronik.",
+    periode: "Feb 2025",
+    jenis: "Konsultasi Odoo",
+  },
+  {
+    // Jenis pekerjaan dijelaskan owner 2026-12-27 (company profile hanya menulis "implementation").
+    slug: "kem-chicks",
+    klien: "kem-chicks",
+    label: "System development · Kem Chicks",
+    judul: "Pesan barang supermarket langsung dari layar.",
+    sorot: "langsung dari layar.",
+    ringkas:
+      "Website pemesanan mandiri untuk Kem Chicks Specialties. Pelanggan memilih dan memesan barang supermarket sendiri lewat layar, seperti kios pesan di restoran cepat saji.",
+    periode: "2025",
+    jenis: "Website pemesanan mandiri",
+  },
+  {
+    slug: "drms-rr-teams",
+    klien: "drms",
+    label: "System development · DRMS",
+    judul: "RR Teams, kas dan kemajuan proyek konstruksi.",
+    sorot: "proyek konstruksi.",
+    ringkas:
+      "Aplikasi pengelolaan kas dan kemajuan proyek untuk bisnis konstruksi. Alurnya dari permohonan dana, persetujuan pemilik, transfer, unggah faktur, sampai laporan proyek (LPJ) dan verifikasi. Dilengkapi absensi berbasis lokasi, tonggak proyek berbobot, laporan harian, serta arus kas masuk dan keluar.",
+    jenis: "Aplikasi web dan Android",
+  },
+  {
+    slug: "java-stunt",
+    klien: "java-stunt",
+    label: "Company profile · Java Stunt Indonesia",
+    judul: "Company profile stuntman terkemuka di Indonesia.",
+    sorot: "terkemuka di Indonesia.",
+    ringkas:
+      "Website company profile Java Stunt Indonesia (javastunt.com), tim stunt untuk film, iklan, televisi, dan pertunjukan langsung. Memuat layanan stunt, penyewaan peralatan, pelatihan, portofolio, dan blog, dengan pemesanan lewat WhatsApp.",
+    jenis: "Website company profile",
+  },
+  {
+    slug: "odoo-umkm",
+    label: "ERP Odoo · UMKM",
+    judul: "Odoo untuk usaha skala UMKM.",
+    sorot: "skala UMKM.",
+    ringkas: "Implementasi Odoo untuk barbershop, toko kebutuhan harian, apotek, dan usaha sejenis.",
+    jenis: "Implementasi Odoo",
+  },
+] as const satisfies readonly Proyek[];
+
+/** Diturunkan dari `proyek` di atas: beranda yang merujuk slug salah = build gagal. */
+export type SlugProyek = (typeof proyek)[number]["slug"];
+
 export const studiKasus: StudiKasusCopy = {
   meta: {
-    title: "Studi kasus",
+    title: "Work",
     description:
-      "Pekerjaan yang bisa kami tunjukkan: aplikasi web perizinan e-Telekomunikasi untuk KOMDIGI, dan pengalaman langsung di operasional retail Indonesia.",
+      "Proyek BCT: perizinan elektronik e-Telekomunikasi KOMDIGI, aplikasi RR Teams, website Museum dan Cagar Budaya, serta implementasi Odoo.",
   },
 
   hero: {
-    eyebrow: "Studi kasus",
-    judul: "Sedikit, tapi bisa dipertanggungjawabkan.",
-    teks: "Kami memilih menampilkan pekerjaan yang benar-benar bisa kami jelaskan detailnya, daripada mendaftar logo yang tidak bisa kami ceritakan isinya. Kalau Anda ingin melihat lebih dalam, minta saja sesi demo.",
+    remah: "Work",
+    foto: { src: "/hero/gedung.jpg", posisi: "50% 40%" },
+    eyebrow: "Work",
+    judul: "Dari instansi pemerintah sampai UMKM.",
+    sorot: "sampai UMKM.",
+    teks: "Pekerjaan yang sudah dan sedang kami tangani: pengembangan sistem, implementasi Odoo, dan pemeliharaan aplikasi.",
     primer: {
-      label: "Minta demo via WhatsApp",
-      pesan: "Halo BCT, saya ingin lihat demo pekerjaan yang pernah Anda kerjakan.",
+      label: "Let's Talk",
+      pesan: "Halo BCT, saya sudah lihat halaman Work dan ingin diskusi proyek saya.",
     },
-    sekunder: {
-      label: "Lihat rate card",
-      href: "/pricing",
-    },
+    sekunder: { label: "Lihat Pricing", href: "/pricing" },
   },
 
   daftar: {
-    kepala: {
-      eyebrow: "Pekerjaan",
-      judul: "Yang pernah kami kerjakan.",
-    },
-    item: [
-      {
-        slug: "komdigi-e-telekomunikasi",
-        judul: "Aplikasi web perizinan e-Telekomunikasi",
-        klien: "KOMDIGI",
-        ringkas:
-          "Aplikasi web untuk proses perizinan e-Telekomunikasi di lingkungan instansi pemerintah.",
-        // [TANYA-OWNER] Semua field di bawah ini dibiarkan kosong karena faktanya belum ada
-        // di docs. Mohon isi (dan konfirmasi izin publikasinya dari pihak klien):
-        // 1. Nama klien yang boleh tayang: "KOMDIGI" saja atau nama panjang kementerian?
-        // 2. Peran Ade di proyek ini (lead developer / developer / konsultan?).
-        // 3. Periode pengerjaan (tahun mulai–selesai).
-        // 4. 2–3 tantangan utama proyek ini.
-        // 5. 3–4 langkah pendekatan/solusi yang boleh diceritakan publik.
-        // 6. Hasil terukur yang boleh dipublikasikan (mis. jumlah permohonan diproses,
-        //    waktu proses sebelum vs sesudah). Kosongkan bila tidak ada izin.
-        // 7. Stack teknologi yang boleh disebut.
-        // 8. Apakah ada izin tertulis untuk menyebut nama instansi di situs komersial?
-      },
-      // [TANYA-OWNER] Studi kasus kedua (retail) belum bisa ditulis sama sekali.
-      // docs hanya menyebut "domain expertise retail dari pengalaman langsung" dan
-      // rencana 2 case study di flight-plan Q1. Yang dibutuhkan dari owner:
-      // 1. Nama bisnis retail-nya, atau anonim ("distributor FMCG di Jabodetabek")?
-      // 2. Masalah operasional yang diselesaikan + apa yang dikerjakan BCT.
-      // 3. Hasil yang boleh dipublikasikan.
-      // 4. Apakah ini pekerjaan berbayar untuk klien, atau pengalaman internal/keluarga?
-      //    Penting supaya framing-nya jujur dan tidak menyesatkan.
-      // Sampai jawabannya masuk, halaman ini hanya menampilkan satu studi kasus.
-    ],
-  },
-
-  label: {
-    peran: "Peran",
-    periode: "Periode",
-    sektor: "Sektor",
-    tantangan: "Tantangan",
-    pendekatan: "Pendekatan",
-    hasil: "Hasil",
-    teknologi: "Teknologi",
-    kembali: "Kembali ke studi kasus",
+    eyebrow: "All projects",
+    judul: "Yang pernah kami kerjakan.",
+    sorot: "kami kerjakan.",
   },
 
   penutup: {
-    eyebrow: "Langkah berikutnya",
-    judul: "Kasus Anda kemungkinan berbeda. Ceritakan saja.",
-    teks: "Tidak ada dua bisnis yang prosesnya persis sama. Sebutkan bagian yang paling sering bermasalah di tempat Anda, dan kami sampaikan apakah itu wilayah yang bisa kami kerjakan.",
+    eyebrow: "Let's talk",
+    judul: "Kebutuhan Anda mirip salah satunya?",
+    sorot: "salah satunya?",
+    teks: "Ceritakan prosesnya, kami sampaikan apakah itu wilayah yang bisa kami kerjakan.",
     primer: {
-      label: "Chat WhatsApp",
+      label: "Let's Talk",
       pesan: "Halo BCT, saya ingin cerita soal proses di bisnis saya yang perlu dibenahi.",
     },
-    sekunder: {
-      label: "Tentang cara kerja kami",
-      href: "/tentang",
-    },
+    sekunder: { label: "Kenalan dengan BCT", href: "/tentang" },
   },
 };

@@ -3,9 +3,9 @@ import { HalamanPricing, metadataHalaman } from "@/components/sections";
 import { pricing } from "@/content/copy";
 
 /**
- * /pricing — rate card lengkap.
+ * /pricing — daftar paket (tanpa angka harga, G-64).
  *
- * Copy: content/copy/pricing.ts · harga & paket: produk[] di content/site.ts.
+ * Copy: content/copy/pricing.ts · paket: produk[] di content/site.ts.
  * Struktur section-nya di <HalamanPricing> (components/sections/halaman-pricing.tsx).
  *
  * BLOK `pricing.rateCardPdf` SENGAJA TIDAK DIRENDER. Berkas PDF-nya belum ada di repo,

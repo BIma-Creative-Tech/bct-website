@@ -13,6 +13,7 @@ import { Icon } from "./icon";
  */
 export function WaButton({
   pesan,
+  nomor,
   children,
   varian = "primer",
   ariaLabel,
@@ -21,6 +22,8 @@ export function WaButton({
   panah = false,
 }: {
   pesan: string;
+  /** Nomor dari `narahubung` (content/site.ts); kosong = nomor utama. */
+  nomor?: string;
   children: ReactNode;
   varian?: "primer" | "sekunder";
   ariaLabel?: string;
@@ -32,10 +35,12 @@ export function WaButton({
 }) {
   return (
     <a
-      href={waLink(pesan)}
+      href={waLink(pesan, nomor)}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={ariaLabel}
+      data-wa-langsung={nomor ? "" : undefined}
+      aria-haspopup={nomor ? undefined : "dialog"}
       onClick={onClick}
       className={kelas(varian === "primer" ? tombolPrimer : tombolSekunder, className)}
     >

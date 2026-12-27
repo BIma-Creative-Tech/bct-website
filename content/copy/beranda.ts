@@ -1,178 +1,177 @@
-import type { KunciBukti } from "../site";
-import type { BlokCta, CtaTautan, HeroCopy, KepalaSection, Langkah, MetaCopy } from "./types";
+import type { IconName } from "@/components/icon-names";
+import type { SlugProduk } from "../site";
+import type { SlugProyek } from "./studi-kasus";
+import type { BlokCta, CtaTautan, CtaWa, HeroCopy, KepalaSection, Langkah, MetaCopy } from "./types";
 
 /**
- * Copy Beranda.
- *
- * Kartu produk dirender dari `produk[]` di content/site.ts (nama + ringkas).
- * Angka bukti dirender dari `bukti[]` di content/site.ts; `bukti.detail` di bawah
- * hanya menambahkan kalimat penjelas, dipasangkan lewat `kunci` (lihat di bawah).
+ * Copy Beranda (G-67). Susunan section mengikuti gch.co.id; isinya dari company profile BCT
+ * dan content/site.ts. Angka dari `statistik[]`, harga dari `produk[]`, proyek dari
+ * content/copy/studi-kasus.ts, klien dari `klien` di content/site.ts.
  */
 
 /**
- * Kalimat penjelas tiap butir bukti, DIKUNCI ke `bukti[].kunci` di content/site.ts.
- *
- * Bentuknya `Record`, bukan array, dan itu inti perbaikan G-24. Tiga akibatnya:
- * 1. Urutan penulisan di bawah tidak berpengaruh apa pun — urutan tayang datang dari
- *    `bukti[]`, jadi menukar baris di sana tidak bisa memindahkan paragraf ke angka
- *    yang salah (sebelumnya bisa, tanpa satu pun gerbang menyalak).
- * 2. Butir bukti baru tanpa kalimat di sini = `tsc`/`next build` GAGAL (TS2741,
- *    menyebut kunci yang kalimatnya belum ditulis).
- * 3. Kalimat yatim (kuncinya sudah dihapus dari `bukti[]`) = GAGAL juga (TS2353).
- *
- * Union kuncinya TIDAK ditulis tangan di sini; ia diimpor sebagai `KunciBukti` dari
- * content/site.ts (`import type` — terhapus saat kompilasi). Pola yang sama dengan
- * `SlugProduk` di content/copy/types.ts dan `produkCopy` di content/copy/index.ts.
+ * Kartu layanan. `produk` = layanan punya halaman produk + harga; `wa` = belum punya halaman,
+ * kartunya membuka WhatsApp. Tepat salah satu.
  */
-export type BuktiDetail = Record<KunciBukti, string>;
-
-/**
- * Hero beranda = HeroCopy tanpa `sekunder`, diganti `portofolio`.
- *
- * `portofolio.href` adalah tujuan sebenarnya (/studi-kasus). Selama rutenya belum
- * hidup (W2-03, content/rute.ts) tombolnya memakai `hrefSementara` — jangkar ke
- * section rekam jejak di beranda — lalu pindah sendiri begitu rutenya didaftarkan.
- */
-export type BerandaHero = Omit<HeroCopy, "sekunder"> & {
-  portofolio: CtaTautan & { hrefSementara: string };
-  /**
-   * Kata di dalam `judul` yang disorot warna aksen + coretan garis bawah (G-29).
-   * Harus muncul persis di `judul`; bila tidak ditemukan, judul tampil polos.
-   */
-  judulSorot: string;
-};
+export type LayananBeranda = { nama: string; teks: string; aksi: string } & (
+  | { produk: SlugProduk; wa?: never }
+  | { produk?: never; wa: CtaWa["pesan"] }
+);
 
 export type BerandaCopy = {
   meta: MetaCopy;
-  hero: BerandaHero;
-  produk: KepalaSection;
-  /**
-   * Pita teknologi berjalan (Marquee 21st.dev, G-39) di bawah hero. `item` HANYA teknologi
-   * yang sudah disebut copy halaman produk (odoo.ts: Odoo Community, Next.js; web-apps.ts:
-   * Next.js, Flutter; bima-insight.ts: PostgreSQL, MySQL) — bukan logo klien, bukan klaim baru.
-   * `jeda`/`putar` = label tombol jeda animasi (WCAG 2.2.2).
-   */
-  teknologi: {
-    label: string;
-    item: string[];
-    jeda: string;
-    putar: string;
-  };
-  bukti: {
-    kepala: KepalaSection;
-    detail: BuktiDetail;
-    tautan: { label: string; href: string };
-  };
-  caraKerja: {
+  hero: Omit<HeroCopy, "sekunder"> & { sekunder: CtaTautan };
+  angka: { kepala: KepalaSection; tautan: CtaTautan };
+  layanan: { kepala: KepalaSection; item: LayananBeranda[] };
+  /** Tiga proyek pilihan, dirujuk lewat slug. */
+  proyek: { kepala: KepalaSection; tautan: CtaTautan; pilihan: [SlugProyek, SlugProyek, SlugProyek] };
+  unggulan: {
     kepala: KepalaSection;
     langkah: Langkah[];
+    /** Modul yang mengorbit logo BCT; `jeda` = label sakelar penghenti gerak. */
+    ilustrasi: { simpul: { nama: string; ikon: IconName }[]; keterangan: string; jeda: string };
+    tautan: CtaTautan;
   };
+  /** `ajakan` = kotak terakhir di grid logo, membuka WhatsApp. */
+  klien: { kepala: KepalaSection; ajakan: CtaWa };
   penutup: BlokCta;
 };
 
 export const beranda: BerandaCopy = {
   meta: {
-    title: "Sistem bisnis untuk UKM Indonesia",
+    title: "IT Consultant: ERP Odoo & pengembangan sistem",
     description:
-      "BCT membangun ERP Odoo, dashboard data berbahasa Indonesia, dan aplikasi web untuk UKM. Scope tetap, harga tertulis terbuka, dikerjakan engineer-nya.",
+      "BCT adalah IT Consultant untuk implementasi ERP Odoo, pengembangan sistem, dan layanan IT. Scope disepakati di awal dan ditulis di penawaran.",
   },
 
   hero: {
-    // Komponen boleh menambahkan `site.location` setelah eyebrow ini.
-    eyebrow: "Technology Partner untuk Bisnis yang Ingin Tumbuh Lebih Terukur",
-    judul: "Teknologi yang Dibangun untuk Cara Bisnis Anda Bekerja.",
-    judulSorot: "tahu",
-    teks: "Kami merancang dan membangun ERP, sistem operasional, dashboard data, dan aplikasi web yang disesuaikan dengan kebutuhan bisnis Anda, sehingga data lebih mudah dipahami, proses lebih terstruktur, dan keputusan dapat diambil dengan dasar yang lebih kuat.",
+    eyebrow: "IT Consultant",
+    judul: "Kami bantu bisnis Anda berjalan lebih tertata.",
+    sorot: "lebih tertata.",
+    teks: "Dari implementasi ERP Odoo, pengembangan sistem, sampai layanan IT. Scope dan harga kita sepakati di awal, tertulis.",
     primer: {
-      label: "Hubungi Kami",
+      label: "Let's Talk",
       pesan: "Halo BCT, saya ingin konsultasi kebutuhan sistem bisnis saya.",
     },
-    portofolio: {
-      label: "Lihat Portofolio Kami",
-      href: "/studi-kasus",
-      hrefSementara: "#rekam-jejak",
-    },
+    sekunder: { label: "Lihat Services", href: "#services" },
   },
 
-  produk: {
-    eyebrow: "Yang kami kerjakan",
-    judul: "Tiga lini, satu tujuan: proses Anda berjalan tanpa tebak-tebakan.",
-    teks: "Setiap lini punya scope dan harga tertulis. Anda bisa mulai dari bagian yang paling mendesak, bukan dari paket yang paling besar.",
-  },
-
-  // [TANYA-OWNER] Label pita & daftar teknologi ditambahkan 2026-09-26 (G-39) dari fakta copy
-  // yang sudah ada; konfirmasi bahwa daftar ini boleh tampil di beranda.
-  teknologi: {
-    label: "Teknologi yang kami pakai",
-    item: ["Odoo Community", "Next.js", "Flutter", "PostgreSQL", "MySQL"],
-    jeda: "Jeda animasi",
-    putar: "Putar animasi",
-  },
-
-  bukti: {
+  angka: {
     kepala: {
-      eyebrow: "Rekam jejak",
-      judul: "Bukti dulu, janji belakangan.",
-      teks: "Prinsip kerja kami: demo mengalahkan pitch. Ini yang bisa kami buktikan hari ini — selebihnya sebaiknya Anda uji sendiri lewat demo.",
+      eyebrow: "BCT in numbers",
+      judul: "Hasil kerja kami sejauh ini.",
+      sorot: "sejauh ini.",
+      teks: "Kami menangani instansi pemerintah, perusahaan, sampai UMKM. Setiap proyek dimulai dari memahami tujuan dan kendala bisnisnya, baru menentukan sistemnya.",
     },
-    detail: {
-      pengalaman:
-        "Lebih dari sepuluh tahun membangun dan merawat aplikasi enterprise — termasuk bagian yang jarang dibicarakan vendor: menjaga sistem tetap hidup setelah serah terima.",
-      // [TANYA-OWNER] Nama resmi instansi yang boleh ditulis di situs publik: "KOMDIGI" saja,
-      // atau nama panjang kementerian? Perlu juga: tahun pengerjaan, peran Ade (lead dev/dev),
-      // dan apakah nama proyek boleh disebut publik (izin klien).
-      komdigi:
-        "Aplikasi web perizinan e-Telekomunikasi untuk KOMDIGI — sistem perizinan di lingkungan instansi pemerintah, tempat alur dan aturannya tidak bisa ditawar.",
-      retail:
-        "Pemahaman operasional retail datang dari pengalaman langsung menanganinya, bukan dari riset pasar. Itu sebabnya ceruk ini yang kami pilih.",
-    },
-    tautan: {
-      label: "Lihat studi kasus",
-      href: "/studi-kasus",
-    },
+    tautan: { label: "Kenalan dengan BCT", href: "/tentang" },
   },
 
-  caraKerja: {
+  layanan: {
     kepala: {
-      eyebrow: "Cara kerja",
-      judul: "Empat langkah, tanpa proposal tebal.",
-      teks: "Kami menjual pekerjaan yang scope-nya jelas. Kalau ada yang tidak masuk akal untuk bisnis Anda, kami sampaikan sejak awal.",
+      eyebrow: "Our services",
+      judul: "Apa yang bisa BCT kerjakan?",
+      sorot: "kerjakan?",
+      teks: "Empat layanan, dari ERP sampai dashboard data. Pilih satu untuk melihat detailnya.",
     },
-    langkah: [
+    item: [
       {
-        nomor: "01",
-        judul: "Ceritakan yang macet",
-        teks: "Mulai dari satu proses yang paling sering bikin repot. Kami tanya balik sampai jelas apa yang sebenarnya perlu dibeli — dan apa yang tidak perlu.",
+        produk: "odoo",
+        nama: "ERP Implementation on Odoo",
+        teks: "Penjualan, pembelian, stok, dan akuntansi dalam satu sistem Odoo, disesuaikan dengan proses bisnis Anda.",
+        aksi: "Lihat detail",
       },
       {
-        nomor: "02",
-        judul: "Lihat demonya",
-        teks: "Sesi demo sekitar 15 menit: Anda melihat bentuk sistemnya bekerja, bukan membaca dokumen tebal. Kalau ternyata tidak cocok dengan cara kerja Anda, lebih baik ketahuan sekarang.",
+        produk: "web-apps",
+        nama: "System Development",
+        teks: "Website, aplikasi web, dan aplikasi mobile yang dibangun sesuai kebutuhan, bukan template yang dipaksakan.",
+        aksi: "Lihat detail",
       },
       {
-        nomor: "03",
-        judul: "Scope dan harga dikunci",
-        teks: "Penawaran memuat scope, timeline, dan angka. Kalau anggaran belum cocok, yang kami sesuaikan adalah scope-nya — bukan kualitas pekerjaannya.",
+        // Cakupan dikonfirmasi owner 2026-12-27.
+        wa: "Halo BCT, saya ingin diskusi kebutuhan layanan IT di tempat saya.",
+        nama: "Comprehensive IT Services",
+        teks: "Konsultasi, pemeliharaan, dan pengembangan lanjutan. Kami mendampingi sebagai mitra jangka panjang, bukan sekadar menyelesaikan proyek.",
+        aksi: "Diskusi via WhatsApp",
       },
       {
-        nomor: "04",
-        judul: "Dipakai, lalu dirawat",
-        teks: "Proyek dimulai dengan DP 50%. Untuk layanan bulanan, kontrak minimal enam bulan supaya sistemnya benar-benar terawat, bukan sekadar terpasang.",
+        produk: "bima-insight",
+        nama: "Bima Insight",
+        teks: "Tanya data bisnis dalam Bahasa Indonesia, jawabannya langsung jadi dashboard interaktif.",
+        aksi: "Lihat detail",
       },
     ],
   },
 
+  proyek: {
+    kepala: {
+      eyebrow: "Selected work",
+      judul: "Beberapa hasil kerja kami.",
+      sorot: "hasil kerja",
+    },
+    tautan: { label: "Lihat semua Work", href: "/work" },
+    pilihan: ["komdigi-e-licensing", "museum-cagar-budaya", "kem-chicks"],
+  },
+
+  unggulan: {
+    kepala: {
+      eyebrow: "BCT System - All in One",
+      judul: "Satu sistem, seluruh operasional.",
+      sorot: "seluruh operasional.",
+      teks: "Sebagai IT Consultant, kami mulai dari memahami cara bisnis Anda berjalan, lalu merancang, membangun, dan menghubungkan sistem yang dibutuhkan. Semuanya ditangani di satu tempat, yaitu BCT.",
+    },
+    langkah: [
+      {
+        nomor: "01",
+        judul: "Konsultasi dan pemetaan proses",
+        teks: "Kami pelajari alur kerja dan kendala yang ada sekarang, lalu menyarankan apa yang perlu didigitalkan lebih dulu.",
+      },
+      {
+        nomor: "02",
+        judul: "Sistem dibangun dan dihubungkan",
+        teks: "Website, penjualan, stok, pembelian, dan akuntansi saling terhubung, sehingga data cukup dicatat sekali.",
+      },
+      {
+        nomor: "03",
+        judul: "Pendampingan setelah berjalan",
+        teks: "Tim Anda dilatih, sistemnya dirawat, dan pengembangan berikutnya mengikuti kebutuhan bisnis.",
+      },
+    ],
+    ilustrasi: {
+      simpul: [
+        { nama: "Website", ikon: "global" },
+        { nama: "Penjualan", ikon: "shop" },
+        { nama: "Stok", ikon: "box" },
+        { nama: "Pembelian", ikon: "shopping-cart" },
+        { nama: "Akuntansi", ikon: "calculator" },
+      ],
+      keterangan: "Ilustrasi: website dan operasional bisnis saling terhubung dalam satu sistem BCT",
+      jeda: "Jeda gerakan",
+    },
+    tautan: { label: "Lihat Services", href: "#services" },
+  },
+
+  klien: {
+    kepala: {
+      eyebrow: "Clients",
+      judul: "Klien yang pernah bekerja sama dengan kami.",
+      sorot: "bekerja sama",
+      teks: "Instansi pemerintah dan perusahaan dari berbagai industri yang sudah kami dampingi.",
+    },
+    ajakan: {
+      label: "Berikutnya, bisnis Anda?",
+      pesan: "Halo BCT, saya ingin diskusi proyek untuk bisnis saya.",
+    },
+  },
+
   penutup: {
-    eyebrow: "Mulai",
-    judul: "Cukup satu pertanyaan untuk mulai.",
-    teks: "Tidak perlu brief lengkap atau anggaran yang sudah pasti. Ceritakan bagian bisnis yang paling sering bikin repot, dan kami balas dengan langkah termurah untuk memperbaikinya.",
+    eyebrow: "Let's talk",
+    judul: "Punya kebutuhan sistem? Ceritakan ke kami.",
+    sorot: "Ceritakan ke kami.",
+    teks: "Tidak perlu brief lengkap. Ceritakan proses yang paling sering bikin repot, lalu kita bahas langkah awalnya di WhatsApp.",
     primer: {
-      label: "Chat WhatsApp sekarang",
+      label: "Let's Talk",
       pesan: "Halo BCT, ada proses di bisnis saya yang ingin saya perbaiki. Bisa diskusi sebentar?",
     },
-    sekunder: {
-      label: "Lihat rate card",
-      href: "/pricing",
-    },
+    sekunder: { label: "Lihat Work", href: "/work" },
   },
 };

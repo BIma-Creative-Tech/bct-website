@@ -20,7 +20,7 @@ const dasarTombol =
   "group inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold motion-safe:transition motion-safe:duration-300";
 
 /** Primer: bercahaya aksen dan sedikit terangkat saat hover (pola referensi v0, G-29). */
-export const tombolPrimer = `${dasarTombol} bg-accent text-bg shadow-lg shadow-accent/25 hover:bg-ink hover:shadow-xl hover:shadow-accent/35 motion-safe:hover:-translate-y-0.5 ${fokusRing}`;
+export const tombolPrimer = `${dasarTombol} bg-accent-isi text-ink shadow-lg shadow-accent/25 hover:bg-ink hover:text-bg hover:shadow-xl hover:shadow-accent/35 motion-safe:hover:-translate-y-0.5 ${fokusRing}`;
 
 export const tombolSekunder = `${dasarTombol} border border-line bg-surface text-ink hover:border-accent hover:text-accent motion-safe:hover:-translate-y-0.5 ${fokusRing}`;
 
@@ -36,7 +36,7 @@ export const kartuInteraktif =
  * saat kartu induknya (`group`) di-hover.
  */
 export const chipIkon =
-  "inline-flex rounded-xl bg-accent-soft p-3 text-accent group-hover:bg-accent group-hover:text-bg motion-safe:transition motion-safe:duration-300 motion-safe:group-hover:scale-110 motion-safe:group-hover:rotate-3";
+  "inline-flex rounded-xl bg-accent-soft p-3 text-accent group-hover:bg-accent-isi group-hover:text-ink motion-safe:transition motion-safe:duration-300 motion-safe:group-hover:scale-110 motion-safe:group-hover:rotate-3";
 
 /**
  * Nomor besar bergradien di pojok kartu proses/langkah (pola referensi v0, G-29).
@@ -53,7 +53,7 @@ export const panahTombol = "motion-safe:transition-transform motion-safe:group-h
 export const tautanTeks = `rounded-sm text-ink underline decoration-line underline-offset-4 hover:decoration-accent hover:text-accent motion-safe:transition-colors ${fokusRing}`;
 
 /** Wadah horizontal standar situs. */
-export const wadah = "mx-auto w-full max-w-5xl px-6";
+export const wadah = "mx-auto w-full max-w-7xl px-6";
 
 /** Gabungkan kelas opsional tanpa dependensi tambahan. */
 export function kelas(...nilai: Array<string | false | null | undefined>): string {

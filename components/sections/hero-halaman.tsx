@@ -1,11 +1,14 @@
+import Image from "next/image";
+import Link from "next/link";
 import { BlobLatar } from "@/components/blob-latar";
 import { HeroAnimator } from "@/components/hero-animator";
 import { Eyebrow } from "@/components/eyebrow";
+import { JudulSorot } from "@/components/judul-sorot";
 import { LinkButton } from "@/components/link-button";
-import { kelas, wadah } from "@/components/styles";
+import { fokusRing, kelas, wadah } from "@/components/styles";
 import { AnimatedGridPattern } from "@/components/ui-21st/animated-grid-pattern";
 import { WaButton } from "@/components/wa-button";
-import type { HeroCopy } from "@/content/copy";
+import { navUtama, type HeroCopy } from "@/content/copy";
 import { tautanHidup } from "@/content/rute";
 import { kelasBarisTombol } from "./kelas-section";
 
@@ -33,6 +36,8 @@ export function HeroHalaman({
   catatan?: string;
 }) {
   const sekunder = tautanHidup(hero.sekunder);
+  const { foto, remah } = hero;
+  const [home] = navUtama;
 
   return (
     // Latar: blob aksen + grid "engineering" (21st.dev Animated Grid Pattern, G-39) — grid
@@ -40,8 +45,36 @@ export function HeroHalaman({
     // Intro: <HeroAnimator> (anime.js WAAPI, saat idle) memberi gerak angkat bertahap pada
     // baris `data-hero-init="lift"`; teks TIDAK pernah disembunyikan (LCP tidak menunggu JS).
     // `relative isolate` agar latar -z-10 tetap di belakang isi.
-    <section aria-labelledby={idJudul} className="relative isolate overflow-hidden">
-      <BlobLatar />
+    <section
+      aria-labelledby={idJudul}
+      className={kelas(
+        "relative isolate overflow-hidden",
+        // Foto naik ke balik header, isi duduk di bawah seperti hero beranda (G-63). Pakai -mt-20
+        // (tinggi header TANPA border), jangan 81px: pada skala layar 125% border jadi 0,8px,
+        // hero berada di -0,2px, dan Next menggulir ke section kedua saat pindah halaman (G-65).
+        foto && "-mt-20 flex min-h-[min(100svh,52rem)] flex-col justify-end bg-bg",
+      )}
+    >
+      {foto ? (
+        <>
+          <Image
+            src={foto.src}
+            alt=""
+            fill
+            preload
+            sizes="100vw"
+            className="-z-20 object-cover"
+            style={{ objectPosition: foto.posisi }}
+          />
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-selubung-rata lg:bg-selubung-foto" />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_90%_15%,color-mix(in_srgb,var(--accent)_28%,transparent),transparent_55%),linear-gradient(to_top,var(--bg),transparent_35%)]"
+          />
+        </>
+      ) : (
+        <BlobLatar />
+      )}
       <AnimatedGridPattern
         numSquares={18}
         maxOpacity={0.12}
@@ -49,12 +82,27 @@ export function HeroHalaman({
         animateMedia="(min-width: 768px)"
         className="-z-10 opacity-60 mask-[radial-gradient(560px_circle_at_85%_20%,white,transparent)]"
       />
-      <HeroAnimator className={kelas(wadah, "py-16 sm:py-24")}>
+      <HeroAnimator className={kelas(wadah, foto ? "pt-36 pb-16 sm:pb-20" : "py-16 sm:py-24")}>
+        {remah ? (
+          <nav aria-label="Breadcrumb" data-hero-init="lift" className="mb-4">
+            <ol className="flex items-center gap-2 text-sm text-ink-2">
+              <li>
+                <Link href={home.href} className={kelas("inline-flex min-h-11 items-center rounded-lg hover:text-ink", fokusRing)}>
+                  {home.label}
+                </Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li aria-current="page" className="text-ink">
+                {remah}
+              </li>
+            </ol>
+          </nav>
+        ) : null}
         <div data-hero-init="lift">
           <Eyebrow>{eyebrow ?? hero.eyebrow}</Eyebrow>
         </div>
-        <h1 id={idJudul} data-hero-init="lift" className="mt-6 max-w-[20ch] text-4xl font-extrabold sm:text-5xl lg:text-6xl">
-          {hero.judul}
+        <h1 id={idJudul} data-hero-init="lift" className="mt-6 max-w-[20ch] text-4xl font-normal sm:text-5xl lg:text-6xl">
+          <JudulSorot judul={hero.judul} sorot={hero.sorot} />
         </h1>
         <p data-hero-init="lift" className="mt-6 max-w-[65ch] text-lg text-ink-2">
           {hero.teks}
@@ -73,8 +121,6 @@ export function HeroHalaman({
           </WaButton>
           {sekunder ? <LinkButton href={sekunder.href}>{sekunder.label}</LinkButton> : null}
         </div>
-        {/* Pita gradien penutup hero — dekoratif, bukan latar teks. */}
-        <div aria-hidden="true" className="mt-12 h-1.5 rounded-full bg-gradien sm:mt-16" />
       </HeroAnimator>
     </section>
   );

@@ -12,7 +12,6 @@
  * entri dari `content/copy/*`: copy-nya sudah benar, yang belum ada halamannya.
  *
  * Rute yang sengaja BELUM terdaftar (halamannya belum dibuat):
- * - `/studi-kasus` -> W2-03
  * - `/insight`     -> W2-06
  * - `/rate-card-bct.pdf` -> W2-11 (berkas di public/, bukan rute app/ — daftarkan
  *   di sini juga saat berkasnya masuk, aturannya sama: jangan menautkan yang belum ada)
@@ -26,6 +25,7 @@ export const RUTE_HIDUP = [
   "/produk/bima-insight",
   "/produk/odoo",
   "/produk/web-apps",
+  "/work",
   "/pricing",
   "/tentang",
   "/kontak",

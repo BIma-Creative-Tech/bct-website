@@ -17,7 +17,7 @@ import { WaButton } from "./wa-button";
  * CATATAN TAUTAN (W2-12): nav hanya menautkan rute yang sudah HIDUP. Penyaringnya
  * `saringTautan()` dari content/rute.ts — daftar rute hidupnya ada di sana dan
  * HANYA di sana, dipakai bersama footer dan seluruh halaman. Menghidupkan
- * /studi-kasus (W2-03) atau /insight (W2-06) = menambah satu baris di berkas itu,
+ * /insight (W2-06) = menambah satu baris di berkas itu,
  * bukan menyunting komponen ini. Data nav-nya sendiri tetap utuh di
  * content/copy/umum.ts — jangan menghapus item dari copy.
  *
@@ -34,7 +34,10 @@ const menuUtama = saringTautan(navUtama);
 
 /** Item "Produk" di navUtama adalah pemicu dropdown navProduk, bukan tautan biasa. */
 const pemicuProduk = menuUtama.find((item) => item.href.startsWith("/produk/"));
-const menuLain = menuUtama.filter((item) => !item.href.startsWith("/produk/"));
+const indeksProduk = menuUtama.findIndex((item) => item.href.startsWith("/produk/"));
+const menuSebelum = menuUtama.slice(0, Math.max(indeksProduk, 0));
+const menuSesudah = menuUtama.slice(indeksProduk + 1);
+const menuLain = [...menuSebelum, ...menuSesudah];
 
 /** Nama produk diambil dari content/site.ts lewat slug; subLabel dari content/copy. */
 const tautanProduk = saringTautan(navProduk).flatMap((item) => {
@@ -50,6 +53,8 @@ const ID_MENU_PRODUK = "menu-navigasi-produk";
 const kelasTautanMenu = kelas(
   "inline-flex min-h-11 items-center rounded-full px-3 text-sm font-medium text-ink-2",
   "hover:text-ink motion-safe:transition-colors",
+  // Garis aksen di bawah halaman yang sedang dibuka.
+  "relative aria-[current=page]:text-ink aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-3 aria-[current=page]:after:bottom-1.5 aria-[current=page]:after:h-0.5 aria-[current=page]:after:bg-accent",
   fokusRing,
 );
 
@@ -108,9 +113,13 @@ export function SiteNav() {
   return (
     // `header-gulir` (app/globals.css): padat di puncak, blur-transparan + bayangan
     // setelah digulir — CSS scroll-driven, tanpa listener scroll.
-    <header className="header-gulir sticky top-0 z-40 border-b border-line bg-bg">
-      {/* Pita gradien merek di tepi atas setiap halaman (dekoratif). */}
-      <div aria-hidden="true" className="h-1 bg-gradien" />
+    <header
+      className={kelas(
+        "header-gulir sticky top-0 z-40 border-b border-line bg-bg",
+        // Menu mobile terbuka mendorong foto hero ke bawah, jadi header harus padat lagi.
+        pathname === "/" && !menuTerbuka && "header-beranda",
+      )}
+    >
       {/* h-20 (bukan h-16) agar logo tulisan tangan tetap terbaca di 56–64 px. */}
       <div className={kelas(wadah, "flex h-20 items-center justify-between gap-4")}>
         <Link
@@ -123,20 +132,30 @@ export function SiteNav() {
         >
           {/* Logo resmi BCT (tulisan tangan dalam lingkaran). alt kosong karena nama
               aksesibel tautan sudah datang dari aria-label={site.name} di atas.
-              Sumber 1720×1598 diperkecil ke public/brand/logo-bct.png (207×192,
-              cukup untuk tampilan 64 px di layar 3×). */}
+              PNG transparan dengan merah diterangkan agar terbaca di latar gelap (G-58). */}
           <Image
-            src="/brand/logo-bct.png"
+            src="/brand/logo-bct-terang.png"
             alt=""
-            width={207}
-            height={192}
+            width={420}
+            height={391}
             loading="eager"
-            className="h-14 w-auto md:h-16"
+            className="size-16 object-contain md:size-18"
           />
         </Link>
 
         {/* Desktop: navigasi horizontal mulai breakpoint md */}
-        <nav aria-label={A11Y.navUtama} className="hidden md:flex md:items-center md:gap-1">
+        <nav aria-label={A11Y.navUtama} className="hidden md:ml-auto md:flex md:items-center md:gap-1">
+          {menuSebelum.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={halamanIni(item.href)}
+              onClick={tutupSemua}
+              className={kelas(kelasTautanMenu, pathname === item.href && "text-ink")}
+            >
+              {item.label}
+            </Link>
+          ))}
           {pemicuProduk ? (
             <div className="relative">
               <button
@@ -182,7 +201,7 @@ export function SiteNav() {
             </div>
           ) : null}
 
-          {menuLain.map((item) => (
+          {menuSesudah.map((item) => (
             <Link
               key={item.href}
               href={item.href}
