@@ -27,7 +27,7 @@ export type {
 } from "./types";
 
 export { beranda } from "./beranda";
-export type { BerandaCopy, BuktiDetail } from "./beranda";
+export type { BerandaCopy, LayananBeranda } from "./beranda";
 
 export { bimaInsight, odoo, webApps };
 
@@ -35,10 +35,10 @@ export { pricing } from "./pricing";
 export type { PricingCopy } from "./pricing";
 
 export { tentang } from "./tentang";
-export type { MesinBisnis, TentangCopy } from "./tentang";
+export type { TentangCopy } from "./tentang";
 
-export { studiKasus } from "./studi-kasus";
-export type { KutipanKlien, StudiKasus, StudiKasusCopy } from "./studi-kasus";
+export { proyek, studiKasus } from "./studi-kasus";
+export type { Proyek, SlugProyek, StudiKasusCopy } from "./studi-kasus";
 
 export { kontak } from "./kontak";
 export type { FormKontakCopy, JalurKontak, KontakCopy, OpsiProduk } from "./kontak";
@@ -46,8 +46,8 @@ export type { FormKontakCopy, JalurKontak, KontakCopy, OpsiProduk } from "./kont
 export { privasi } from "./privasi";
 export type { BagianPrivasi, PrivasiCopy } from "./privasi";
 
-export { footer, navCta, navProduk, navUtama, waMengambang } from "./umum";
-export type { FooterCopy, GrupFooter, ItemNav, ItemNavProduk } from "./umum";
+export { footer, navCta, navProduk, navUtama, pilihKontak, waMengambang } from "./umum";
+export type { FooterCopy, GrupFooter, ItemNav, ItemNavProduk, PilihKontakCopy } from "./umum";
 
 export { tidakDitemukan } from "./tidak-ditemukan";
 export type { TidakDitemukanCopy } from "./tidak-ditemukan";

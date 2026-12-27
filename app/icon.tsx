@@ -17,10 +17,9 @@ import { site } from "@/content/site";
  * app-icons.md), jadi konvensi yang dipakai `icon`, bukan `favicon`.
  *
  * Warna ditulis hex karena satori tidak membaca CSS — nilainya wajib identik
- * dengan :root light di app/globals.css (alasan lengkap di
- * components/og/kartu-og.tsx). Latar accent + huruf warna --bg dipilih supaya
- * mark tetap terbaca di tab browser terang maupun gelap; kebalikannya
- * (accent di atas ink) hanya 2,9:1.
+ * dengan :root di app/globals.css (alasan lengkap di
+ * components/og/kartu-og.tsx). Latar merah + huruf putih terbaca di tab browser
+ * terang maupun gelap.
  */
 export const size = { width: 32, height: 32 };
 export const contentType = "image/png";
@@ -35,8 +34,8 @@ export default async function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: "#b20a2c", // --accent
-          color: "#fffbd5", // --bg
+          backgroundColor: "#d9121a", // --accent-isi
+          color: "#f5f5f6", // --ink
           borderRadius: 6,
           fontFamily: "Bricolage Grotesque",
           fontSize: 24,

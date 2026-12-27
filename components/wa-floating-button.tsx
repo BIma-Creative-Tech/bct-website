@@ -24,11 +24,12 @@ export function WaFloatingButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={waMengambang.ariaLabel}
+      aria-haspopup="dialog"
       className={kelas(
         "wa-mengambang fixed right-[max(1.25rem,env(safe-area-inset-right))] bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-30",
         "inline-flex min-h-14 min-w-14 items-center justify-center gap-2 rounded-full",
-        "border border-accent bg-accent px-4 text-sm font-semibold text-bg",
-        "hover:bg-ink hover:border-ink motion-safe:transition-colors",
+        "border border-accent-isi bg-accent-isi px-4 text-sm font-semibold text-ink",
+        "hover:bg-ink hover:border-ink hover:text-bg motion-safe:transition-colors",
         fokusRing,
       )}
     >

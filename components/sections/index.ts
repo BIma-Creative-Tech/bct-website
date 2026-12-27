@@ -6,7 +6,7 @@
  * dari `@/content/copy` (copy) dan `@/content/site` (nama paket, harga, pesan
  * WhatsApp), dan props-nya memakai tipe dari kedua modul itu tanpa menduplikasinya.
  * Tujuannya supaya blok yang sama bisa dipakai ulang /pricing, /tentang, dan
- * /studi-kasus pada item checklist berikutnya.
+ * /work pada item checklist berikutnya.
  *
  * ATURAN: barrel ini hanya boleh mengekspor komponen SERVER — juga tidak boleh
  * mengekspor komponen server yang MENGIMPOR komponen `"use client"`.
@@ -36,9 +36,11 @@ export { BlokCtaPenutup } from "./blok-cta-penutup";
 export { BlokParagraf } from "./blok-paragraf";
 export { BlokSectionTambahan } from "./section-tambahan";
 export { DaftarBukti } from "./daftar-bukti";
+export { LogoKlien } from "./logo-klien";
+export { DaftarProyek } from "./kartu-proyek";
+export { KepalaDuaKolom } from "./kepala-dua-kolom";
 export { DaftarFaq } from "./daftar-faq";
 export { DaftarLangkah } from "./daftar-langkah";
-export { DaftarMesin } from "./daftar-mesin";
 export { DaftarPaket } from "./daftar-paket";
 export { DaftarPoin } from "./daftar-poin";
 export { DaftarTanda } from "./daftar-tanda";

@@ -1,4 +1,4 @@
-import type { BlokCta, HeroCopy, KepalaSection, MetaCopy, Poin } from "./types";
+import type { BlokCta, HeroCopy, KepalaSection, Langkah, MetaCopy, Poin } from "./types";
 
 /**
  * Copy halaman /tentang.
@@ -6,36 +6,29 @@ import type { BlokCta, HeroCopy, KepalaSection, MetaCopy, Poin } from "./types";
  * Nama perusahaan, lokasi, dan kontak diambil dari `site` di content/site.ts.
  * Angka bukti diambil dari `bukti[]` di content/site.ts.
  *
- * Sumber fakta: bct-internal/docs/flight-plan.md (tiga mesin bisnis, lima prinsip operasi, aturan
+ * Sumber fakta: bct-internal/docs/flight-plan.md (lima prinsip operasi, aturan
  * harga, gate Odoo SaaS), bct-internal/docs/build-plan.md (urutan Website -> Bima Insight -> Odoo SaaS,
  * DoD ketat + dokumentasi sambil jalan), CLAUDE.md (studio solo, ceruk retail).
  */
-
-export type MesinBisnis = {
-  nomor: string;
-  nama: string;
-  teks: string;
-};
 
 export type TentangCopy = {
   meta: MetaCopy;
   hero: HeroCopy;
   /** Visi lalu misi — `judul` = judul kartu ("Visi"/"Misi"), `teks` = isinya. */
   visiMisi: Poin[];
+  /** "Why Bima's?" dari company profile. */
+  kenapa: { kepala: KepalaSection; poin: Poin[] };
   siapa: {
     kepala: KepalaSection;
     paragraf: string[];
   };
-  mesin: {
-    kepala: KepalaSection;
-    item: MesinBisnis[];
-    catatan: string;
-  };
+  caraKerja: { kepala: KepalaSection; langkah: Langkah[] };
   prinsip: {
     kepala: KepalaSection;
     poin: Poin[];
   };
   rekamJejak: {
+    tampil: boolean;
     kepala: KepalaSection;
     tautan: { label: string; href: string };
   };
@@ -46,20 +39,23 @@ export const tentang: TentangCopy = {
   meta: {
     title: "Tentang BCT",
     description:
-      "Studio teknologi kecil di Depok yang membangun ERP, dashboard data, dan aplikasi web untuk UKM Indonesia. Dikerjakan langsung oleh engineer-nya.",
+      "Bima Creative Technology, IT Consultant untuk implementasi ERP Odoo, pengembangan sistem, dan layanan IT. Dikerjakan langsung oleh engineer-nya.",
   },
 
   hero: {
-    eyebrow: "Tentang kami",
+    remah: "About",
+    foto: { src: "/hero/rapat.jpg", posisi: "50% 0%" },
+    eyebrow: "About",
     judul: "Bima Creative Technology",
+    sorot: "Technology",
     teks: "Bima Creative Technology adalah penyedia solusi teknologi rintisan yang berspesialisasi dalam implementasi ERP menggunakan ODOO, pengembangan sistem sesuai kebutuhan, serta rangkaian layanan TI yang komprehensif. Dengan komitmen terhadap inovasi dan keunggulan, kami memberdayakan bisnis untuk mengoptimalkan operasional mereka dan mencapai pertumbuhan berkelanjutan melalui solusi teknologi mutakhir.",
     primer: {
       label: "Kontak via WhatsApp",
       pesan: "Halo BCT, saya baru baca profil perusahaan Anda dan ingin kenalan.",
     },
     sekunder: {
-      label: "Lihat Rate Card",
-      href: "/pricing",
+      label: "Lihat Services",
+      href: "/#services",
     },
   },
 
@@ -74,6 +70,33 @@ export const tentang: TentangCopy = {
       teks: "Menghadirkan solusi teknologi unggul yang disesuaikan dengan kebutuhan unik setiap klien. Kami berupaya melampaui harapan dengan memadukan keahlian, kreativitas, dan dedikasi pada inovasi. Kami membangun kemitraan jangka panjang dengan klien, membantu mereka berkembang di lanskap digital yang terus berubah melalui layanan kami yang menyeluruh dan komitmen teguh pada kualitas.",
     },
   ],
+
+  // Sumber: company profile BCT, slide "Why Bima's?" (EN), diterjemahkan 2026-12-27.
+  kenapa: {
+    kepala: {
+      eyebrow: "Why BCT",
+      judul: "Kenapa bekerja dengan BCT?",
+      sorot: "BCT?",
+    },
+    poin: [
+      {
+        judul: "Expertise",
+        teks: "Dikerjakan oleh tenaga profesional dengan pengalaman luas di industri teknologi.",
+      },
+      {
+        judul: "Custom Solutions",
+        teks: "Solusi disesuaikan dengan kebutuhan setiap klien, bukan satu paket untuk semua.",
+      },
+      {
+        judul: "Innovation",
+        teks: "Kami mengikuti perkembangan teknologi terbaru dan memakainya saat memang berguna untuk pekerjaan Anda.",
+      },
+      {
+        judul: "Client-Centric Approach",
+        teks: "Keberhasilan klien didahulukan, dengan hubungan jangka panjang yang dibangun di atas kepercayaan.",
+      },
+    ],
+  },
 
   siapa: {
     kepala: {
@@ -92,31 +115,35 @@ export const tentang: TentangCopy = {
     // 4. Tahun pendirian PT dan nomor legalitas — belum ada di docs, jadi tidak ditulis.
   },
 
-  mesin: {
+  caraKerja: {
     kepala: {
-      eyebrow: "Cara BCT disusun",
-      judul: "Tiga mesin, dan alasannya penting untuk Anda.",
-      teks: "Kami terbuka soal bagaimana bisnis ini menghasilkan uang, karena itu yang menentukan apakah kami masih ada saat sistem Anda butuh diperbaiki tahun depan.",
+      eyebrow: "Cara BCT Bekerja",
+      judul: "Empat langkah, tanpa proposal tebal.",
+      sorot: "tanpa proposal tebal.",
+      teks: "Kami menjual pekerjaan yang scope-nya jelas. Kalau ada yang tidak masuk akal untuk bisnis Anda, kami sampaikan sejak awal.",
     },
-    item: [
+    langkah: [
       {
         nomor: "01",
-        nama: "Mesin kas — jasa berscope tetap",
-        teks: "Paket website, implementasi Odoo, dan custom development selektif. Ini yang membiayai operasional hari ini. Karena scope-nya tetap, kami tidak punya insentif memperpanjang proyek.",
+        judul: "Ceritakan yang macet",
+        teks: "Mulai dari satu proses yang paling sering bikin repot. Kami tanya balik sampai jelas apa yang sebenarnya perlu dibeli — dan apa yang tidak perlu.",
       },
       {
         nomor: "02",
-        nama: "Mesin recurring — layanan bulanan",
-        teks: "Perawatan Odoo dan langganan dashboard data. Ini bagian yang paling kami prioritaskan, karena artinya kami dibayar untuk sistem Anda tetap sehat, bukan hanya untuk membuatnya.",
+        judul: "Lihat demonya",
+        teks: "Sesi demo sekitar 15 menit: Anda melihat bentuk sistemnya bekerja, bukan membaca dokumen tebal. Kalau ternyata tidak cocok dengan cara kerja Anda, lebih baik ketahuan sekarang.",
       },
       {
         nomor: "03",
-        nama: "Taruhan skala — Odoo sebagai mesin SaaS",
-        teks: "Sedang disiapkan, dan sengaja ditahan sampai basis klien langganan cukup kuat. Kami tidak mau membangun produk besar di atas kas yang belum stabil, lalu memindahkan risikonya ke klien.",
+        judul: "Scope dan harga dikunci",
+        teks: "Penawaran memuat scope, timeline, dan angka. Kalau anggaran belum cocok, yang kami sesuaikan adalah scope-nya — bukan kualitas pekerjaannya.",
+      },
+      {
+        nomor: "04",
+        judul: "Dipakai, lalu dirawat",
+        teks: "Proyek dimulai dengan DP 50%. Untuk layanan bulanan, kontrak minimal enam bulan supaya sistemnya benar-benar terawat, bukan sekadar terpasang.",
       },
     ],
-    catatan:
-      "Kenapa ini perlu Anda tahu: vendor yang hidup sepenuhnya dari proyek sekali jadi punya insentif untuk menghilang setelah serah terima. Kami sengaja menyusunnya sebaliknya.",
   },
 
   prinsip: {
@@ -149,14 +176,16 @@ export const tentang: TentangCopy = {
   },
 
   rekamJejak: {
+    // Disembunyikan sementara atas permintaan owner (2026-12-27, G-64); `true` = tayang lagi.
+    tampil: false,
     kepala: {
       eyebrow: "Rekam jejak",
       judul: "Yang bisa kami tunjukkan hari ini.",
-      teks: "Kami memilih menampilkan sedikit tapi bisa dipertanggungjawabkan, daripada mendaftar logo yang tidak bisa dijelaskan isinya.",
+      teks: "Ringkasan pengalaman kami. Daftar proyek lengkapnya ada di halaman Work.",
     },
     tautan: {
-      label: "Buka studi kasus",
-      href: "/studi-kasus",
+      label: "Lihat semua Work",
+      href: "/work",
     },
   },
 
@@ -169,7 +198,7 @@ export const tentang: TentangCopy = {
       pesan: "Halo BCT, saya sudah baca halaman Tentang dan ingin diskusi kebutuhan bisnis saya.",
     },
     sekunder: {
-      label: "Lihat semua layanan & harga",
+      label: "Lihat semua layanan",
       href: "/pricing",
     },
   },

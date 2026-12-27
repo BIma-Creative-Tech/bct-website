@@ -44,6 +44,8 @@ export type CtaTautan = {
 export type KepalaSection = {
   eyebrow: string;
   judul: string;
+  /** Frasa di dalam `judul` yang disorot warna aksen. Harus muncul persis di `judul`. */
+  sorot?: string;
   teks?: string;
 };
 
@@ -69,6 +71,8 @@ export type Faq = {
 export type BlokCta = {
   eyebrow: string;
   judul: string;
+  /** Frasa di dalam `judul` yang disorot warna aksen. */
+  sorot?: string;
   teks: string;
   primer: CtaWa;
   sekunder?: CtaTautan;
@@ -79,9 +83,15 @@ export type HeroCopy = {
   /** Eyebrow pendek. Komponen boleh menambahkan `site.location` di belakangnya. */
   eyebrow: string;
   judul: string;
+  /** Frasa di dalam `judul` yang disorot warna aksen. */
+  sorot?: string;
   teks: string;
   primer: CtaWa;
   sekunder?: CtaTautan;
+  /** Nama halaman di remah roti ("Home / About"). */
+  remah?: string;
+  /** Foto latar penuh (G-63). `posisi` = object-position CSS; asal foto dicatat di docs/decisions.md. */
+  foto?: { src: string; posisi: string };
 };
 
 /** Section "untuk siapa" — dua kolom: cocok dan belum cocok. */

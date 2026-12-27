@@ -25,7 +25,7 @@ Pakai target `make`: `make setup`, `make lint test` (eslint + typecheck + vitest
 ## Aturan per area (dimuat otomatis saat menyentuh path-nya)
 
 - `.claude/rules/ui.md` (`app/`, `components/`): stack UI, ikon, **design system WAJIB** (token warna/font, gradien, gerak & efek).
-- `.claude/rules/copy.md` (`content/`): bahasa & suara, tanpa placeholder, harga selalu tampil.
+- `.claude/rules/copy.md` (`content/`): bahasa & suara, tanpa placeholder, tanpa angka harga (`labelHarga`, G-64).
 - `.claude/rules/rute-seo.md`: rute hidup hanya dari `content/rute.ts`; aset SEO sudah ada, jangan dibuat ulang.
 - `.claude/rules/umami.md`: kontrak Umami runtime.
 - `.claude/rules/keamanan.md` (API, `lib/`, header, Docker, CI, dependency): checklist audit keamanan.
@@ -35,10 +35,10 @@ Pakai target `make`: `make setup`, `make lint test` (eslint + typecheck + vitest
 ## Aturan kerja
 
 1. Mobile-first; heading `text-wrap: balance`; body max ±65ch.
-2. Tombol WhatsApp (floating + di tiap section CTA) memakai util `waLink(pesan)` dari `content/site.ts` — nomor WA hanya didefinisikan sekali di sana.
+2. Tombol WhatsApp (floating + di tiap section CTA) memakai util `waLink(pesan)` dari `content/site.ts` — nomor WA hanya didefinisikan sekali di sana. `waLink(pesan)` tanpa nomor otomatis memunculkan pilihan narahubung (`<PilihKontakWa>`); tautan ke satu orang wajib diberi `data-wa-langsung`.
 3. Setiap halaman punya `metadata` Next.js lengkap (title pola `X — Bima Creative Tech`, description, OG).
 4. Jangan menambah dependensi tanpa alasan tertulis di PR. Jangan tambah halaman di luar sitemap tanpa diminta.
-5. Selesai fitur = `npm run build` hijau + cek visual light & dark.
+5. Selesai fitur = `npm run build` hijau + cek visual desktop & mobile (situs hanya bertema gelap, G-67).
 
 ## Tim agent & orkestrasi (WAJIB)
 

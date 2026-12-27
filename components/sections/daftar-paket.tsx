@@ -1,13 +1,13 @@
 import { kartuInteraktif, kelas } from "@/components/styles";
 import { WaButton } from "@/components/wa-button";
-import type { Paket } from "@/content/site";
+import { labelHarga, type Paket } from "@/content/site";
 import { DaftarTanda } from "./daftar-tanda";
 import { propsReveal } from "@/components/reveal";
 
 /**
- * Kartu paket/harga. SELURUH isinya (nama, harga, satuan, deskripsi, fitur, pesan
- * prefill WhatsApp) dirender dari `produk[].paket` di content/site.ts — tidak ada
- * satu pun angka harga yang diketik di komponen ini.
+ * Kartu paket/harga. SELURUH isinya (nama, deskripsi, fitur, pesan
+ * prefill WhatsApp) dirender dari `produk[].paket` di content/site.ts;
+ * harga selalu `labelHarga` (G-64).
  *
  * `labelCta` sengaja jadi prop, bukan diimpor dari content/copy: komponen ini harus
  * bebas teks agar bisa dipakai ulang /pricing. Tipe `Paket` hanya menyimpan
@@ -52,9 +52,8 @@ export function DaftarPaket({
         >
           <JudulPaket className="font-display text-xl font-bold text-ink">{item.nama}</JudulPaket>
 
-          <p className="mt-4 font-mono text-2xl font-semibold text-ink">
-            {item.harga}
-            {item.satuan ? <span className="text-base text-muted">{item.satuan}</span> : null}
+          <p lang="en" className="mt-4 max-w-[32ch] text-lg font-semibold text-balance text-accent">
+            {labelHarga}
           </p>
 
           <p className="mt-3 text-sm text-ink-2">{item.deskripsi}</p>

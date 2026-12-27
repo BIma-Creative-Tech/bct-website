@@ -8,7 +8,7 @@
  * mendaftarkan subset ikon GRATIS via `registerProIcons()` lalu menyalin `data-name` → `name`.
  * Atribut `pro` = ambil SVG dari registry lokal, BUKAN ikon berbayar. Jangan jalankan
  * `npx iconsax sync`. Ukuran dipesan lewat wrapper ber-dimensi tetap → tidak ada layout shift.
- * Warna default `currentColor` → ikut token (text-accent, text-ink-2, `.tema-gelap`, dark mode).
+ * Warna default `currentColor` → ikut token (text-accent, text-ink-2).
  */
 import type { IconName, IconStyle } from "@/components/icon-names";
 import { kelas } from "@/components/styles";

@@ -5,17 +5,6 @@
  * Divalidasi oleh tests/unit/ikon.test.ts. Pola: web-starter `src/components/icon-names.ts`.
  */
 export const ICON_NAMES = [
-  // Bidang kerja (hero beranda, chip kartu produk)
-  "code",
-  "pen-tool",
-  "data",
-  "cloud",
-  "mobile",
-  "chart",
-  "command",
-  "shapes",
-  "magic-star",
-  "presention-chart",
   // Daftar bertanda
   "tick-circle",
   "minus",
@@ -25,8 +14,12 @@ export const ICON_NAMES = [
   "textalign-justifycenter",
   "close-circle",
   "messages-2",
-  "pause",
-  "play",
+  // Ilustrasi BCT System
+  "global",
+  "shop",
+  "box",
+  "shopping-cart",
+  "calculator",
 ] as const;
 
 export type IconName = (typeof ICON_NAMES)[number];

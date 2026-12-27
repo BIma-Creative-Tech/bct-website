@@ -1,6 +1,6 @@
 import { WaButton } from "@/components/wa-button";
 import type { JalurKontak } from "@/content/copy";
-import { site } from "@/content/site";
+import { narahubung, site } from "@/content/site";
 
 /**
  * Daftar jalur kontak (`kontak.jalur.item`). Server component.
@@ -16,8 +16,8 @@ import { site } from "@/content/site";
  *    tidak dirender. Copy dan tipenya dibiarkan utuh di content/copy/kontak.ts —
  *    begitu owner menyediakan alamat khusus publik (mis. halo@domain), entri ini
  *    tinggal dinyalakan kembali di sini tanpa mengubah satu kata pun copy.
- * 2. **Digit nomor WhatsApp juga tidak dirender sebagai teks** — polanya sama
- *    dengan `components/site-footer.tsx`. Jalurnya hanya lewat tombol `waLink()`.
+ * 2. **Jalur WhatsApp dirender per orang**: satu kartu untuk tiap `narahubung` di
+ *    content/site.ts, lengkap dengan nama dan nomornya (keputusan owner, G-61).
  */
 
 /**
@@ -25,7 +25,7 @@ import { site } from "@/content/site";
  * `null` = ada datanya di content/site.ts, tapi sengaja tidak ditampilkan.
  */
 const nilaiTampil: Record<JalurKontak["nilaiDari"], string | null> = {
-  whatsappNumber: null, // aturan 2 — nomornya hanya hidup di dalam waLink()
+  whatsappNumber: null, // aturan 2 — nomor tampil di kartu narahubung
   email: null, // aturan 1
   location: site.location,
 };
@@ -40,6 +40,25 @@ export function DaftarJalurKontak({ item }: { item: JalurKontak[] }) {
   return (
     <ul className="mt-10 grid gap-4 sm:grid-cols-2">
       {tampil.map((jalur) => {
+        if (jalur.id === "whatsapp" && jalur.aksi && jalur.pesan) {
+          const { aksi, pesan } = jalur;
+          return narahubung.map((orang) => (
+            <li key={orang.nomor} className="rounded-2xl border border-line bg-bg p-6">
+              <p className="text-xs font-bold tracking-[0.14em] text-muted uppercase">{jalur.label}</p>
+              <h3 className="mt-3 font-display text-2xl font-semibold text-ink">{orang.nama}</h3>
+              <p className="mt-1 text-lg text-ink-2">{orang.nomor}</p>
+              <WaButton
+                pesan={pesan}
+                nomor={orang.nomor}
+                varian="sekunder"
+                ariaLabel={`${aksi} ${orang.nama}`}
+                className="mt-6"
+              >
+                {aksi}
+              </WaButton>
+            </li>
+          ));
+        }
         const nilai = nilaiTampil[jalur.nilaiDari];
         return (
           <li key={jalur.id} className="rounded-2xl border border-line p-6">

@@ -26,15 +26,14 @@ import { fontKartuOg } from "./fonts";
  * WARNA: satori tidak membaca CSS, jadi token app/globals.css tidak bisa dipakai
  * lewat kelas Tailwind dan nilainya terpaksa ditulis sebagai hex di sini. Ini
  * SATU-SATUNYA tempat hex diizinkan (lihat CLAUDE.md > Design system). Nilainya
- * wajib identik dengan blok `:root` LIGHT di app/globals.css; gambar OG tidak
- * punya dark mode, jadi hanya varian terang yang relevan.
+ * wajib identik dengan blok `:root` di app/globals.css.
  */
 const warna = {
-  bg: "#fffbd5", // --bg
-  ink: "#191813", // --ink
-  ink2: "#54524c", // --ink-2
-  accent: "#b20a2c", // --accent
-  gradien: "linear-gradient(to right, #b20a2c, #fffbd5)", // --gradien
+  bg: "#0b0b0d", // --bg
+  ink: "#f5f5f6", // --ink
+  ink2: "#a3a3ab", // --ink-2
+  accent: "#fc1820", // --accent
+  gradien: "linear-gradient(to right, #fc1820, #3a0608)", // --gradien
 } as const;
 
 /** Ukuran kartu OG (1200x630 = rasio yang diminta Facebook/X/WhatsApp). */

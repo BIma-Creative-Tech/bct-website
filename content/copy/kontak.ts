@@ -5,7 +5,7 @@ import type { BlokCta, CtaTautan, HeroCopy, KepalaSection, MetaCopy } from "./ty
  *
  * PERINGATAN UNTUK FRONTEND-BUILDER:
  * - Nomor WhatsApp, email, dan lokasi TIDAK ada di file ini. Ambil dari `site` di
- *   content/site.ts (`site.whatsappNumber` lewat `waLink()`, `site.email`, `site.location`).
+ *   content/site.ts (`narahubung` lewat `waLink()`, `site.email`, `site.location`).
  *   Field `nilaiDari` di bawah menyebut key mana yang harus dipakai. Khusus form
  *   (client component) DILARANG mengimpor content/site.ts: tombol WhatsApp-nya
  *   dirender di server oleh <HalamanKontak> lalu dioper sebagai prop `tombolWa` —
@@ -224,6 +224,8 @@ export const kontak: KontakCopy = {
   },
 
   hero: {
+    remah: "Contact",
+    foto: { src: "/hero/rapat.jpg", posisi: "50% 80%" },
     eyebrow: "Kontak",
     judul: "Satu pesan sudah cukup untuk mulai.",
     teks: "Anda tidak perlu menyiapkan brief atau anggaran yang sudah pasti. Ceritakan bagian bisnis yang paling sering bikin repot, dan kami balas dengan pertanyaan yang tepat — bukan brosur.",
@@ -232,7 +234,7 @@ export const kontak: KontakCopy = {
       pesan: "Halo BCT, saya ingin bertanya soal layanan Anda.",
     },
     sekunder: {
-      label: "Lihat rate card dulu",
+      label: "Lihat paket dulu",
       href: "/pricing",
     },
   },
@@ -240,7 +242,9 @@ export const kontak: KontakCopy = {
   jalur: {
     kepala: {
       eyebrow: "Cara menghubungi",
-      judul: "Pilih jalur yang paling nyaman.",
+      judul: "Bicara langsung dengan kami.",
+      sorot: "dengan kami.",
+      teks: "Jalur paling cepat untuk bertanya, minta perkiraan harga, atau menjadwalkan demo.",
     },
     item: [
       {

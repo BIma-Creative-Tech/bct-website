@@ -51,7 +51,7 @@ export function NumberTicker({
         data-delay={delay}
         data-decimals={decimalPlaces}
         data-locale={locale}
-        className={kelas("inline-block tracking-wider tabular-nums", className)}
+        className={kelas("inline-block tracking-tight", className)}
         {...props}
       >
         {text}
