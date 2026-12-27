@@ -219,7 +219,11 @@ jobs:
           curl -s "$b/" | grep -q '<meta name="robots" content="noindex, nofollow"'
           curl -s "$b/robots.txt" | grep -q 'Disallow: /'
           # next/image (sharp di standalone, cache di tmpfs read-only rootfs)
-          test "$(code "$b/_next/image?url=%2Fhero%2Fberanda-developer.jpg&w=640&q=75")" = 200
+          img="$b/_next/image?url=%2Fhero%2Fberanda-developer.jpg&w=640&q=75"
+          test "$(code "$img")" = 200
+          # browser modern → harus benar-benar dikonversi ke webp (sharp jalan), bukan JPEG asli
+          ct="$(curl -s -o /dev/null -w '%{content_type}' -H 'accept: image/avif,image/webp,*/*' "$img")"
+          test "$ct" = image/webp || { echo "GAGAL /_next/image content-type: $ct"; exit 1; }
           # /api/lead: webhook tidak diset → 503; Origin asing → 403
           lead='{"nama":"Uji CI","kontak":"uji@contoh.id","pesan":"Pesan uji smoke test CI.","sejakDibuka":60000}'
           test "$(code -X POST -H 'content-type: application/json' -H 'origin: http://127.0.0.1:3000' -d "$lead" "$b/api/lead")" = 503
