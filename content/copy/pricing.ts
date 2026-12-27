@@ -6,7 +6,7 @@ import type { BlokCta, Faq, HeroCopy, KepalaSection, MetaCopy, Poin } from "./ty
  * TIDAK ADA satu pun angka harga di file ini. Seluruh kartu harga dirender dari
  * `produk[].paket` di content/site.ts (nama, harga, satuan, deskripsi, fitur, ctaPesan).
  * Angka yang muncul di sini hanya kebijakan (diskon maks. 20%, DP 50%, kontrak 6 bulan)
- * yang bersumber dari docs/flight-plan.md — bukan harga.
+ * yang bersumber dari bct-internal/docs/flight-plan.md — bukan harga.
  */
 
 export type PricingCopy = {

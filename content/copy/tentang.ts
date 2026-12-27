@@ -6,8 +6,8 @@ import type { BlokCta, HeroCopy, KepalaSection, MetaCopy, Poin } from "./types";
  * Nama perusahaan, lokasi, dan kontak diambil dari `site` di content/site.ts.
  * Angka bukti diambil dari `bukti[]` di content/site.ts.
  *
- * Sumber fakta: docs/flight-plan.md (tiga mesin bisnis, lima prinsip operasi, aturan
- * harga, gate Odoo SaaS), docs/build-plan.md (urutan Website -> Bima Insight -> Odoo SaaS,
+ * Sumber fakta: bct-internal/docs/flight-plan.md (tiga mesin bisnis, lima prinsip operasi, aturan
+ * harga, gate Odoo SaaS), bct-internal/docs/build-plan.md (urutan Website -> Bima Insight -> Odoo SaaS,
  * DoD ketat + dokumentasi sambil jalan), CLAUDE.md (studio solo, ceruk retail).
  */
 

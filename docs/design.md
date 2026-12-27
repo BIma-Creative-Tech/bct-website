@@ -1,7 +1,7 @@
 # Keputusan desain — stack UI referensi (bct-website)
 
 Tanggal 2026-09-26 · checklist G-37..G-40 · ADR 2026-09-26 "Stack UI referensi" (`docs/decisions.md`).
-Referensi platform: `/opt/src/web-starter` (`docs/design.md`, `COMPONENTS.md`). Panduan: skill
+Referensi platform: `web-starter` (`docs/design.md`, `COMPONENTS.md`). Panduan: skill
 **ui-ux-pro-max** (`/root/.claude/skills/ui-ux-pro-max`, `scripts/search.py`).
 
 **Batas yang tidak ikut berubah:** token, palet merah-krem, dark mode ikut sistem, font Bricolage

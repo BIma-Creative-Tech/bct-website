@@ -9,8 +9,8 @@ import type { ProdukCopy } from "./types";
  *
  * Sumber fakta: content/site.ts (Odoo Community, modul standar, CoA Indonesia + PPN,
  * migrasi data awal, pelatihan, hosting terkelola, backup harian, patch, jam support,
- * laporan kesehatan), docs/flight-plan.md (mesin kas + recurring, scope tetap, DP 50%,
- * kontrak recurring min. 6 bulan, ceruk retail + kepatuhan lokal), docs/build-plan.md
+ * laporan kesehatan), bct-internal/docs/flight-plan.md (mesin kas + recurring, scope tetap, DP 50%,
+ * kontrak recurring min. 6 bulan, ceruk retail + kepatuhan lokal), bct-internal/docs/build-plan.md
  * (frontend Next.js metadata-driven, jalur "Implementasi Odoo Premium" single-tenant).
  */
 

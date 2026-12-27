@@ -7,9 +7,9 @@ import type { ProdukCopy } from "./types";
  * supaya nama tetap bersumber dari `produk[]` di content/site.ts.
  * Kartu paket (nama, harga, fitur, ctaPesan) dirender dari content/site.ts.
  *
- * Sumber fakta copy ini: docs/build-plan.md (arsitektur 5 layer, read-only + SELECT-only
+ * Sumber fakta copy ini: bct-internal/docs/build-plan.md (arsitektur 5 layer, read-only + SELECT-only
  * + LIMIT + timeout, knowledge store berversi, embed & REST API, M1 hanya PostgreSQL +
- * MySQL, enkripsi + audit log + masking UU PDP) dan docs/flight-plan.md (flagship
+ * MySQL, enkripsi + audit log + masking UU PDP) dan bct-internal/docs/flight-plan.md (flagship
  * recurring, prototipe Q1, 3 pilot berbayar Q2).
  */
 
