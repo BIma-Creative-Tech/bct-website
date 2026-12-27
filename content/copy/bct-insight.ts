@@ -1,7 +1,7 @@
 import type { ProdukCopy } from "./types";
 
 /**
- * Copy halaman /produk/bima-insight.
+ * Copy halaman /produk/bct-insight.
  *
  * Nama produk sengaja ditulis literal HANYA di `meta.title`; body copy menghindarinya
  * supaya nama tetap bersumber dari `produk[]` di content/site.ts.
@@ -13,17 +13,17 @@ import type { ProdukCopy } from "./types";
  * recurring, prototipe Q1, 3 pilot berbayar Q2).
  */
 
-export const bimaInsight: ProdukCopy = {
-  slug: "bima-insight",
+export const bctInsight: ProdukCopy = {
+  slug: "bct-insight",
 
   meta: {
-    title: "Bima Insight: tanya data bisnis Anda",
+    title: "BCT Insight: tanya data bisnis Anda",
     description:
       "Tanya data bisnis dalam Bahasa Indonesia, jawabannya jadi dashboard. Koneksi read-only ke PostgreSQL atau MySQL, dengan audit log dan masking.",
   },
 
   hero: {
-    remah: "Bima Insight",
+    remah: "BCT Insight",
     foto: { src: "/hero/beranda-developer.jpg", posisi: "30% 25%" },
     eyebrow: "Produk · Dashboard & tanya-data",
     judul: "Data Anda sudah lengkap. Jawabannya yang belum ada.",

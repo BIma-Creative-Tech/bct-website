@@ -30,6 +30,7 @@ export type GrupFooter = {
 };
 
 export const navProduk: ItemNavProduk[] = [
+  { slug: "bctone", href: "/produk/bctone", subLabel: "ERP SaaS siap pakai" },
   {
     slug: "odoo",
     href: "/produk/odoo",
@@ -41,8 +42,8 @@ export const navProduk: ItemNavProduk[] = [
     subLabel: "Website & aplikasi custom",
   },
   {
-    slug: "bima-insight",
-    href: "/produk/bima-insight",
+    slug: "bct-insight",
+    href: "/produk/bct-insight",
     subLabel: "Tanya data, dapat dashboard",
   },
 ];
@@ -86,7 +87,8 @@ export const footer: FooterCopy = {
     {
       judul: "Services",
       item: [
-        { label: "Dashboard & tanya-data", href: "/produk/bima-insight" },
+        { label: "BCTOne (ERP SaaS)", href: "/produk/bctone" },
+        { label: "Dashboard & tanya-data", href: "/produk/bct-insight" },
         { label: "Implementasi Odoo", href: "/produk/odoo" },
         { label: "Website & aplikasi", href: "/produk/web-apps" },
       ],

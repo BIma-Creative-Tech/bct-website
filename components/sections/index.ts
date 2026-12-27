@@ -33,6 +33,9 @@
  */
 
 export { BlokCtaPenutup } from "./blok-cta-penutup";
+export { BlokPembanding } from "./blok-pembanding";
+export { KartuBctone } from "./kartu-bctone";
+export { TabelTierBctone } from "./tabel-tier-bctone";
 export { BlokParagraf } from "./blok-paragraf";
 export { BlokSectionTambahan } from "./section-tambahan";
 export { DaftarBukti } from "./daftar-bukti";

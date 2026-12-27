@@ -49,7 +49,7 @@ export function altOg(meta: MetaCopy): string {
   return `${meta.title} — ${site.name}`;
 }
 
-/** "Bima Insight · Odoo ERP · Web & Apps" — nama lini produk dari content/site.ts. */
+/** "BCTOne · BCT Insight · Implementasi Odoo · Web & Apps" — nama lini produk dari content/site.ts. */
 const lingkupKerja = produk.map((item) => item.nama).join(" · ");
 
 export async function kartuOg(meta: MetaCopy): Promise<ImageResponse> {

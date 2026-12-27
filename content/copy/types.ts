@@ -114,6 +114,35 @@ export type SectionTambahan = {
   daftar?: string[];
 };
 
+/** Satu pilihan di blok pembanding BCTOne vs Implementasi Odoo. */
+export type PilihanPembanding = {
+  judul: string;
+  ringkas: string;
+  butir: string[];
+  tautan: CtaTautan;
+};
+
+/** Blok "BCTOne atau Implementasi Odoo?" — tayang di kedua halaman produk itu. */
+export type PembandingCopy = {
+  kepala: KepalaSection;
+  pilihan: [PilihanPembanding, PilihanPembanding];
+};
+
+/** Teks BCTOne di luar halaman produknya: kartu beranda + tabel tier. */
+export type BctoneSorotCopy = {
+  beranda: { label: string; judul: string; teks: string; aksi: string; catatan: string };
+  tier: {
+    kepala: KepalaSection;
+    trial: { judul: string; teks: string; cta: CtaWa };
+    labelFitur: string;
+    labelKonsultasi: string;
+    labelPengembangan: string;
+    /** Teks sr-only sel centang / garis pada tabel tier. */
+    labelYa: string;
+    labelTidak: string;
+  };
+};
+
 /** Kerangka lengkap satu halaman produk. */
 export type ProdukCopy = {
   /** Diturunkan dari `produk[]` di content/site.ts — lihat aturan 6 di atas. */
@@ -132,6 +161,10 @@ export type ProdukCopy = {
   };
   /** Section ekstra khas produk ini. Urutan render mengikuti urutan array. */
   tambahan?: SectionTambahan[];
+  /** Kepala section daftar industri; daftarnya dari `industriBctone` di content/site.ts. */
+  industri?: { kepala: KepalaSection };
+  /** Blok pembanding (BCTOne vs Implementasi Odoo). */
+  pembanding?: PembandingCopy;
   untukSiapa: UntukSiapa;
   /** Kepala untuk blok harga. Isi kartu paket dirender dari content/site.ts. */
   paket: KepalaSection;

@@ -22,7 +22,8 @@
 
 export const RUTE_HIDUP = [
   "/",
-  "/produk/bima-insight",
+  "/produk/bctone",
+  "/produk/bct-insight",
   "/produk/odoo",
   "/produk/web-apps",
   "/work",

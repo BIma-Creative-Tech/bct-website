@@ -1,6 +1,8 @@
 import { NextRequest } from "next/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { POST } from "@/app/api/lead/route";
+import { PRODUK_LEAD } from "@/app/api/lead/batas";
+import { kontak } from "@/content/copy/kontak";
 
 // `import "server-only"` (lib/lead-recipient.ts, lib/mailer.ts) melempar di luar bundler Next.
 vi.mock("server-only", () => ({}));
@@ -102,5 +104,27 @@ describe("POST /api/lead — identitas rate limit dari Traefik", () => {
     for (let i = 0; i < 31; i++) statuses.push((await kirim(dasar)).status);
     expect(statuses.slice(0, 30).every((s) => s === 503)).toBe(true);
     expect(statuses[30]).toBe(429);
+  });
+});
+
+describe("POST /api/lead — nilai produk", () => {
+  const h = (ip: string) => ({ host: "bimacreative.tech", origin: "https://bimacreative.tech", "x-forwarded-for": ip });
+  const bodi = (produk: unknown) => JSON.stringify({ ...JSON.parse(BODY_SAH), produk });
+
+  it("bctone dan bct-insight lolos validasi (503: kanal belum diisi)", async () => {
+    expect((await kirim(h("192.0.2.21"), bodi("bctone"))).status).toBe(503);
+    expect((await kirim(h("192.0.2.22"), bodi("bct-insight"))).status).toBe(503);
+  });
+
+  it("bima-insight lama masih diterima selama masa transisi (dipetakan ke bct-insight)", async () => {
+    expect((await kirim(h("192.0.2.23"), bodi("bima-insight"))).status).toBe(503);
+  });
+
+  it("produk tak dikenal → 422 (kasus gagal)", async () => {
+    expect((await kirim(h("192.0.2.24"), bodi("tidak-ada"))).status).toBe(422);
+  });
+
+  it("opsi produk di form kontak == enum zod", () => {
+    expect(kontak.form.produk.opsi.map((o) => o.value).sort()).toEqual([...PRODUK_LEAD].sort());
   });
 });

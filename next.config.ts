@@ -37,6 +37,13 @@ const nextConfig: NextConfig = {
   // beranda 171 KB JPEG `sizes="100vw"` — tanpa resize, HP mengunduh ukuran penuh dan
   // target Lighthouse mobile ≥ 90 (DoD) terancam. Konsekuensi: `sharp` tetap di standalone,
   // cache hasil optimasi di /app/.next/cache/images (tmpfs 64 MB di compose infra).
+  // Nama lama produk: /produk/bima-insight → /produk/bct-insight (G-70). `statusCode: 301`
+  // (bukan `permanent: true` yang 308) atas permintaan owner.
+  async redirects() {
+    // `:path*` di Next mencakup path kosong, jadi satu entri menutup /produk/bima-insight
+    // sekaligus /produk/bima-insight/opengraph-image.
+    return [{ source: "/produk/bima-insight/:path*", destination: "/produk/bct-insight/:path*", statusCode: 301 }];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

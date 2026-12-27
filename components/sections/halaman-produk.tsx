@@ -1,5 +1,8 @@
 import type { ProdukCopy } from "@/content/copy";
-import { produk } from "@/content/site";
+import { industriBctone, produk } from "@/content/site";
+import { BlokPembanding } from "./blok-pembanding";
+import { TabelTierBctone } from "./tabel-tier-bctone";
+import { bctoneSorot } from "@/content/copy";
 import { BlokCtaPenutup } from "./blok-cta-penutup";
 import { DaftarFaq } from "./daftar-faq";
 import { DaftarLangkah } from "./daftar-langkah";
@@ -27,6 +30,8 @@ const ID_JUDUL = {
   hero: "judul-utama",
   masalah: "judul-masalah",
   caraKerja: "judul-cara-kerja",
+  industri: "judul-industri",
+  pembanding: "judul-pembanding",
   untukSiapa: "judul-untuk-siapa",
   paket: "judul-paket",
   faq: "judul-faq",
@@ -45,9 +50,11 @@ export function HalamanProduk({ copy }: { copy: ProdukCopy }) {
   const urutan = [
     "masalah",
     "cara-kerja",
+    ...(copy.industri ? ["industri"] : []),
     ...tambahan.map((item) => item.id),
     "untuk-siapa",
     "paket",
+    ...(copy.pembanding ? ["pembanding"] : []),
     "faq",
   ];
   const latar = (kunci: string): "bg" | "surface" =>
@@ -57,7 +64,7 @@ export function HalamanProduk({ copy }: { copy: ProdukCopy }) {
     <>
       {/* Eyebrow dibiarkan apa adanya dari copy. Menggabungkannya dengan
           `produk[].nama` sempat dicoba, tapi hasilnya mengulang kata untuk dua dari
-          tiga produk ("Produk · ERP · Odoo ERP"), dan komponen tidak boleh mengarang
+          tiga produk ("Produk · ERP · Implementasi Odoo"), dan komponen tidak boleh mengarang
           teks pengganti. Tempat tayang nama produk = pertanyaan copy untuk owner. */}
       <HeroHalaman hero={copy.hero} idJudul={ID_JUDUL.hero} catatan={copy.catatanStatus} />
 
@@ -70,6 +77,19 @@ export function HalamanProduk({ copy }: { copy: ProdukCopy }) {
         <KepalaSection kepala={copy.caraKerja.kepala} idJudul={ID_JUDUL.caraKerja} />
         <DaftarLangkah langkah={copy.caraKerja.langkah} />
       </SectionHalaman>
+
+      {copy.industri ? (
+        <SectionHalaman idJudul={ID_JUDUL.industri} latar={latar("industri")}>
+          <KepalaSection kepala={copy.industri.kepala} idJudul={ID_JUDUL.industri} />
+          <ul className="mt-10 flex flex-wrap gap-2">
+            {industriBctone.map((nama) => (
+              <li key={nama} className="rounded-full border border-line bg-surface-2 px-4 py-2 text-sm font-medium text-ink">
+                {nama}
+              </li>
+            ))}
+          </ul>
+        </SectionHalaman>
+      ) : null}
 
       {/* Section khas per produk; urutannya mengikuti urutan array di copy. */}
       {tambahan.map((item) => (
@@ -88,8 +108,21 @@ export function HalamanProduk({ copy }: { copy: ProdukCopy }) {
           <KepalaSection kepala={copy.paket} idJudul={ID_JUDUL.paket} />
           {/* Tipe `Paket` tidak punya label tombol, jadi labelnya diambil dari CTA
               penutup halaman ini — bukan teks baru karangan komponen. */}
-          <DaftarPaket paket={data.paket} labelCta={copy.penutup.primer.label} />
+          {copy.slug === "bctone" ? (
+            <TabelTierBctone copy={bctoneSorot.tier} />
+          ) : (
+            <DaftarPaket paket={data.paket} labelCta={copy.penutup.primer.label} />
+          )}
         </SectionHalaman>
+      ) : null}
+
+      {copy.pembanding ? (
+        <BlokPembanding
+          pembanding={copy.pembanding}
+          slugAktif={copy.slug}
+          idJudul={ID_JUDUL.pembanding}
+          latar={latar("pembanding")}
+        />
       ) : null}
 
       <SectionHalaman idJudul={ID_JUDUL.faq} latar={latar("faq")}>
