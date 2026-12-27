@@ -66,6 +66,7 @@ Alur status: `⬜ TODO` → `🔨 IN PROGRESS` → `🧪 REVIEW` (kit:tester + l
 | G-53 | Makefile kontrak kit + `.claude/kit.json` (kit audit PR 2) | devops-engineer | 🧪 REVIEW | 2026-12-27: `make lint test` di VPS (Node host 22 → container `--cpus=1`): lint 0, typecheck 0, 156/156 test; putaran pertama 1m31s (npm ci), kedua 28s tanpa npm ci |
 | G-54 | Dokumen internal keluar dari repo public (kit audit PR 3): flight-plan, build-plan, CLAUDE-*.md → repo private bct-internal; path absolut server disamarkan | docs-keeper | 🧪 REVIEW | 2026-12-27: git grep path absolut server kosong; tidak ada file dokumen internal tersisa; `make lint test` hijau |
 | G-55 | CLAUDE.md dipecah ke `.claude/rules/` + `docs/ARCHITECTURE.md`; tim agent campuran (lead sesi utama + content-writer + agent kit) (kit audit PR 4) | lead | 🧪 REVIEW | 2026-12-27: CLAUDE.md 72 baris; cek skrip: setiap baris lama ada di tujuan baru kecuali tabel agent yang sengaja diganti; `make lint test` hijau |
+| G-56 | Deploy otomatis lewat PR infra: staging auto-merge, produksi Run workflow + merge PR infra (kit audit PR 5) | lead | 🧪 REVIEW | 2026-12-27: actionlint 0; logika ganti baris image diuji pada salinan compose infra (diff 1/1); digest `sha-a97e65b398a6` dari GHCR = pin infra. Belum aktif: tunggu `INFRA_PR_TOKEN` + `INFRA_PR_ENABLED`, lalu uji staging |
 
 ## W1 — Struktur & Copy (target: minggu ke-1 Sep 2026, ±8 jam)
 

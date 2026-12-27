@@ -1,0 +1,197 @@
+# Deploy bct-website lewat PR ke repo infra (kit audit PR 5, G-56). Deploy di server tetap dikerjakan repo infra:
+# merge PR yang mengganti baris `image:` di compose stack → workflow `deploy` infra → forced command infra-deploy.
+#   staging  : otomatis. CI hijau di push `main` (image `sha-<12>` sudah di GHCR) → PR infra
+#              `staging/web-clients/bct` dengan tag@digest → auto-merge setelah check infra hijau → ter-deploy.
+#              Hanya untuk HEAD main saat ini (re-run CI lama tidak menurunkan staging); PR bot staging lama ditutup.
+#   produksi : Actions → deploy → Run workflow (branch main). Image yang SEDANG ada di compose staging disalin ke
+#              `web/clients/bct` sebagai PR infra, asal run `deploy` infra untuk image itu sukses (input
+#              abaikan_cek_staging bila staging di-deploy manual). Merge PR itu = persetujuan produksi.
+#              Produksi boleh memakai tag `sha-<12>`; tag semver vX.Y.Z tetap untuk rilis yang dicatat CHANGELOG.
+#   rollback : revert PR infra (deploy jalan lagi dengan commit revert).
+# Aktif hanya bila variable repo INFRA_PR_ENABLED=true (kill switch). Environment `infra-pr` (deployment branch: main)
+# memegang secret INFRA_PR_TOKEN: fine-grained PAT org BIma-Creative-Tech, hanya repo infra, izin Contents +
+# Pull requests read/write, Actions read. Token GITHUB_TOKEN tidak bisa dipakai: tidak punya akses ke repo infra dan PR/merge
+# darinya tidak memicu workflow infra. Repo ini public: secret tidak pernah tersedia untuk PR dari fork, dan job ini
+# hanya jalan untuk push `main` dari repo ini.
+name: deploy
+
+on:
+  workflow_run:
+    workflows: [ci]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      abaikan_cek_staging:
+        description: "Lewati syarat run deploy infra staging sukses (mis. staging sudah di-deploy manual setelah SSH gagal)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ github.event_name == 'workflow_dispatch' && 'production' || 'staging' }}
+  cancel-in-progress: false
+
+env:
+  IMAGE_NAME: ghcr.io/bima-creative-tech/bct-website
+  INFRA_REPO: BIma-Creative-Tech/infra
+  STAGING_FILE: staging/web-clients/bct/docker-compose.yml
+  PROD_FILE: web/clients/bct/docker-compose.yml
+
+jobs:
+  infra-pr:
+    name: PR image ke repo infra
+    if: >-
+      vars.INFRA_PR_ENABLED == 'true' && (
+        (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+        (github.event_name == 'workflow_run' &&
+         github.event.workflow_run.conclusion == 'success' &&
+         github.event.workflow_run.event == 'push' &&
+         github.event.workflow_run.head_branch == 'main' &&
+         github.event.workflow_run.head_repository.full_name == github.repository)
+      )
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: infra-pr
+    permissions:
+      contents: read
+      packages: read
+    env:
+      TARGET: ${{ github.event_name == 'workflow_dispatch' && 'production' || 'staging' }}
+      HEAD_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+    steps:
+      - name: cek secret
+        env:
+          INFRA_PR_TOKEN: ${{ secrets.INFRA_PR_TOKEN }}
+        run: test -n "$INFRA_PR_TOKEN" || { echo "::error::secret INFRA_PR_TOKEN (environment infra-pr) belum diisi"; exit 1; }
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ env.INFRA_REPO }}
+          ref: main
+          token: ${{ secrets.INFRA_PR_TOKEN }}
+          path: infra
+          fetch-depth: 50
+
+      - uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f # v4.6.0
+        if: env.TARGET == 'staging'
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: tentukan image
+        id: img
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INFRA_PR_TOKEN: ${{ secrets.INFRA_PR_TOKEN }}
+          SKIP_STG_CHECK: ${{ inputs.abaikan_cek_staging || false }}
+        run: |
+          set -euo pipefail
+          line_re='^[[:space:]]+image: ghcr\.io/bima-creative-tech/bct-website:[A-Za-z0-9._-]+@sha256:[0-9a-f]{64}$'
+          current() { grep -E "$line_re" "infra/$1" | sed -E 's/^[[:space:]]+image: //'; }
+          for f in "$STAGING_FILE" "$PROD_FILE"; do
+            test "$(grep -cE "$line_re" "infra/$f")" = 1 || { echo "::error::$f harus punya tepat 1 baris image bct-website ber-digest"; exit 1; }
+          done
+          if [ "$TARGET" = staging ]; then
+            # run CI lama yang di-re-run tidak boleh menurunkan staging
+            main_sha="$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)"
+            if [ "$main_sha" != "$HEAD_SHA" ]; then
+              echo "::notice::$HEAD_SHA bukan HEAD main ($main_sha), tidak ada PR"
+              echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0
+            fi
+            tag="sha-${HEAD_SHA:0:12}"
+            digest="$(docker buildx imagetools inspect "$IMAGE_NAME:$tag" --format '{{json .Manifest}}' | jq -r .digest)"
+            [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]] || { echo "::error::digest $IMAGE_NAME:$tag tidak ditemukan"; exit 1; }
+            ref="$IMAGE_NAME:$tag@$digest"
+            file="$STAGING_FILE"
+            commit="$HEAD_SHA"
+          else
+            ref="$(current "$STAGING_FILE")"
+            file="$PROD_FILE"
+            commit=""
+            # image staging harus sudah ter-deploy sehat: run `deploy` infra untuk commit main terakhir yang
+            # mengubah file staging harus sukses
+            stg_sha="$(git -C infra log -1 --first-parent --format=%H -- "$STAGING_FILE")"
+            stg_run="$(GH_TOKEN="$INFRA_PR_TOKEN" gh run list --repo "$INFRA_REPO" --workflow deploy --commit "$stg_sha" \
+              --json conclusion --jq '.[0].conclusion // "tidak ada"')"
+            if [ "$stg_run" != success ]; then
+              if [ "$SKIP_STG_CHECK" = true ]; then
+                echo "::warning::run deploy infra staging untuk $stg_sha = $stg_run; dilewati atas input abaikan_cek_staging"
+              else
+                echo "::error::run deploy infra staging untuk $stg_sha = $stg_run. Pastikan staging sehat, lalu jalankan lagi dengan abaikan_cek_staging"
+                exit 1
+              fi
+            fi
+            echo "stg_run=$stg_run" >> "$GITHUB_OUTPUT"
+          fi
+          old="$(current "$file")"
+          if [ "$old" = "$ref" ]; then
+            echo "::notice::$file sudah memakai $ref, tidak ada PR"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          tag="${ref#"$IMAGE_NAME:"}"; tag="${tag%@*}"
+          [ -z "$commit" ] && [[ "$tag" == sha-* ]] && commit="${tag#sha-}"
+          {
+            echo "skip=false"
+            echo "ref=$ref"
+            echo "old=$old"
+            echo "tag=$tag"
+            echo "file=$file"
+            echo "commit=${commit:-?}"
+          } >> "$GITHUB_OUTPUT"
+          echo "$TARGET: $old → $ref"
+
+      - name: buat PR infra
+        if: steps.img.outputs.skip == 'false'
+        env:
+          GH_TOKEN: ${{ secrets.INFRA_PR_TOKEN }}
+          REF: ${{ steps.img.outputs.ref }}
+          OLD: ${{ steps.img.outputs.old }}
+          TAG: ${{ steps.img.outputs.tag }}
+          FILE: ${{ steps.img.outputs.file }}
+          COMMIT: ${{ steps.img.outputs.commit }}
+          STG_RUN: ${{ steps.img.outputs.stg_run }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        working-directory: infra
+        run: |
+          set -euo pipefail
+          stack="$(dirname "$FILE")"
+          branch="bot/bct-$TARGET-$TAG"
+          open_prs="$(gh pr list --repo "$INFRA_REPO" --state open --search "head:bot/bct-$TARGET-" \
+            --json number,headRefName --jq '.[] | "\(.number) \(.headRefName)"')"
+          existing=""
+          while read -r num head; do
+            [ -n "$num" ] || continue
+            if [ "$head" = "$branch" ]; then existing="$num"; continue; fi
+            case "$head" in bot/bct-"$TARGET"-*) ;; *) continue ;; esac
+            gh pr close "$num" --repo "$INFRA_REPO" --delete-branch --comment "Digantikan image $TAG ($RUN_URL)."
+          done <<< "$open_prs"
+          if [ -n "$existing" ]; then
+            echo "::notice::PR infra #$existing untuk $branch sudah terbuka"
+            if [ "$TARGET" = staging ]; then gh pr merge "$existing" --repo "$INFRA_REPO" --auto --merge; fi
+            exit 0
+          fi
+          # sisa branch dari PR lama yang ditutup tanpa merge
+          git push -q origin ":refs/heads/$branch" 2>/dev/null || true
+          sed -i -E "s#^([[:space:]]+image: )ghcr\.io/bima-creative-tech/bct-website:[A-Za-z0-9._-]+@sha256:[0-9a-f]{64}\$#\1$REF#" "$FILE"
+          test "$(git diff --numstat | awk '{a+=$1; d+=$2} END {print a"/"d}')" = "1/1" || { git diff; echo "::error::diff bukan tepat 1 baris"; exit 1; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git commit -qam "chore(bct): $TARGET → $TAG" -m "Dibuat workflow deploy bct-website: $RUN_URL"
+          git push -q origin "$branch"
+          body="Ganti image bct-website di \`$stack\`."$'\n\n'"- Baru: \`$REF\`"$'\n'"- Lama: \`$OLD\`"
+          if [ "$COMMIT" != "?" ]; then body+=$'\n'"- Commit bct-website: https://github.com/$GITHUB_REPOSITORY/commit/$COMMIT"; fi
+          if [ -n "$STG_RUN" ]; then body+=$'\n'"- Run deploy infra staging untuk image ini: $STG_RUN"; fi
+          body+=$'\n'"- Workflow: $RUN_URL"$'\n\n'"Merge PR ini = deploy (workflow \`deploy\` repo infra). Rollback: revert PR ini."
+          url="$(gh pr create --repo "$INFRA_REPO" --base main --head "$branch" --title "chore(bct): $TARGET → $TAG" --body "$body")"
+          echo "PR: $url"
+          if [ "$TARGET" = staging ]; then
+            gh pr merge "$url" --repo "$INFRA_REPO" --auto --merge
+            echo "::notice::staging: auto-merge aktif, deploy jalan setelah check infra hijau — $url"
+          else
+            echo "::notice::produksi: merge PR ini untuk deploy — $url"
+          fi
