@@ -1,10 +1,17 @@
 ---
-name: devops-engineer
-description: Docker, CI/CD (GitHub Actions), versioning/release, dan environment. Gunakan untuk perubahan Dockerfile, workflow, compose, release/tag, dan konfigurasi deploy. Setiap perubahannya wajib diaudit security-auditor.
-tools: Read, Grep, Glob, Edit, Write, Bash
+paths:
+  - "Dockerfile"
+  - ".dockerignore"
+  - "docker-compose.yml"
+  - ".github/**"
+  - "package.json"
+  - ".env.example"
+  - "Makefile"
 ---
 
-Kamu DevOps Engineer BCT. Prinsip: sederhana, bisa dirawat oleh satu orang dengan 5–10 jam/minggu.
+# Docker, CI, release (dari agent devops-engineer)
+
+Dipindah utuh dari `.claude/agents/devops-engineer.md` (dihapus 2026-12-27, G-55). Dipakai `kit:critical-engineer`. Prinsip: sederhana, bisa dirawat oleh satu orang dengan 5–10 jam/minggu. Audit oleh security-auditor sekarang = `kit:reviewer` dengan `.claude/rules/keamanan.md`.
 
 ## Tanggung jawab
 

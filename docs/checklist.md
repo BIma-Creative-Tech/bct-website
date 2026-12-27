@@ -2,7 +2,7 @@
 
 **Satu-satunya papan status proyek ini.** Setiap perubahan kode wajib memperbarui file ini (ditegakkan CI).
 
-Alur status: `⬜ TODO` → `🔨 IN PROGRESS` → `🧪 REVIEW` (qa-reviewer) → `🟨 KONFIRMASI-OWNER` → `✅ SELESAI`
+Alur status: `⬜ TODO` → `🔨 IN PROGRESS` → `🧪 REVIEW` (kit:tester + lead) → `🟨 KONFIRMASI-OWNER` → `✅ SELESAI`
 
 **Aturan ✅:** hanya owner (Ade) yang bisa menjadikan ✅ — dengan mengatakan "konfirmasi <ID>" ke agent, atau mengedit sendiri. Agent maksimal berhenti di 🟨. Setiap 🟨 wajib menyertakan bukti satu baris (apa yang dicek, tanggal).
 
@@ -65,6 +65,7 @@ Alur status: `⬜ TODO` → `🔨 IN PROGRESS` → `🧪 REVIEW` (qa-reviewer) �
 | G-52 | Patch CVE image + dependency (kit audit PR 1): busybox/ssl_client 1.38.0-r13 di runner, `next` 16.5.3, `vite` 8.4.6, `vitest` 5.1.2 | devops-engineer | 🧪 REVIEW | 2026-12-27: CI terjadwal 2026-12-21 merah (Trivy image 3 HIGH busybox 1.38.0-r9). `apk upgrade` → r13 diverifikasi di base pin; `npm audit` 0 kerentanan (sebelumnya 2 critical dev + 11 moderate); hadolint 0; `node:24.24.0-bookworm-slim` lint + typecheck + 156/156 test + build + check-pii hijau. Trivy image + smoke test = CI PR |
 | G-53 | Makefile kontrak kit + `.claude/kit.json` (kit audit PR 2) | devops-engineer | 🧪 REVIEW | 2026-12-27: `make lint test` di VPS (Node host 22 → container `--cpus=1`): lint 0, typecheck 0, 156/156 test; putaran pertama 1m31s (npm ci), kedua 28s tanpa npm ci |
 | G-54 | Dokumen internal keluar dari repo public (kit audit PR 3): flight-plan, build-plan, CLAUDE-*.md → repo private bct-internal; path absolut server disamarkan | docs-keeper | 🧪 REVIEW | 2026-12-27: git grep path absolut server kosong; tidak ada file dokumen internal tersisa; `make lint test` hijau |
+| G-55 | CLAUDE.md dipecah ke `.claude/rules/` + `docs/ARCHITECTURE.md`; tim agent campuran (lead sesi utama + content-writer + agent kit) (kit audit PR 4) | lead | 🧪 REVIEW | 2026-12-27: CLAUDE.md 72 baris; cek skrip: setiap baris lama ada di tujuan baru kecuali tabel agent yang sengaja diganti; `make lint test` hijau |
 
 ## W1 — Struktur & Copy (target: minggu ke-1 Sep 2026, ±8 jam)
 

@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 /**
- * Header keamanan STATIS — diaudit oleh agent security-auditor. Pola web-starter
+ * Header keamanan STATIS — diaudit oleh `kit:reviewer` (`.claude/rules/keamanan.md`). Pola web-starter
  * (referensi platform VPS, ADR 2026-09-26):
  *
  * - Content-Security-Policy TIDAK lagi di sini: CSP ber-nonce diset per request di

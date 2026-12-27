@@ -1,0 +1,14 @@
+{
+  "agent": "lead",
+  "extraKnownMarketplaces": {
+    "bima-kit": {
+      "source": {
+        "source": "github",
+        "repo": "BIma-Creative-Tech/claude-kit"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "kit@bima-kit": true
+  }
+}
