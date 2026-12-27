@@ -12,31 +12,36 @@ CPUS ?= 1
 MEM ?= 2g
 
 NODE_MAJOR := $(shell node -p 'process.versions.node.split(".")[0]' 2>/dev/null)
+# Satu container sekaligus (hook stop beberapa sesi + run manual) bila flock tersedia (Linux).
+LOCK := $(shell command -v flock >/dev/null 2>&1 && echo flock /tmp/bct-website-make.lock)
 ifeq ($(NODE_MAJOR),24)
 RUN :=
-RUN_DEV :=
+RUN_DEV := SITE_URL=$(SITE_URL)
+DEV_HOST := 127.0.0.1
 else
-DOCKER_NODE := docker run --rm --cpus=$(CPUS) --memory=$(MEM) -v "$(CURDIR):/app" -w /app \
+DOCKER_NODE := docker run --rm --init --cpus=$(CPUS) --memory=$(MEM) \
+	--user $$(id -u):$$(id -g) -e HOME=/tmp -v "$(CURDIR):/app" -w /app \
 	-e NEXT_TELEMETRY_DISABLED=1 -e SITE_URL=$(SITE_URL)
-RUN := $(DOCKER_NODE) $(NODE_IMAGE)
-RUN_DEV := $(DOCKER_NODE) -it -p 127.0.0.1:3000:3000 $(NODE_IMAGE)
+RUN := $(LOCK) $(DOCKER_NODE) $(NODE_IMAGE)
+RUN_DEV := $(DOCKER_NODE) -i $$(test -t 0 && echo -t) -p 127.0.0.1:3000:3000 $(NODE_IMAGE)
+DEV_HOST := 0.0.0.0
 endif
 
-# npm ci hanya bila lockfile lebih baru dari node_modules.
-node_modules: package-lock.json
-	$(RUN) npm ci --no-audit --no-fund
-	@touch node_modules
+# Stamp di dalam node_modules: npm ci menghapusnya, jadi instalasi yang terputus selalu diulang.
+STAMP := node_modules/.make-stamp
+$(STAMP): package-lock.json
+	$(RUN) sh -c 'npm ci --no-audit --no-fund && touch $(STAMP)'
 
-setup: node_modules   ## pasang dependency + hook gitleaks pre-commit
+setup: $(STAMP)   ## pasang dependency + hook gitleaks pre-commit
 	git config core.hooksPath .githooks
 
-dev: node_modules     ## dev server di http://localhost:3000 (SITE_URL wajib)
-	$(RUN_DEV) npm run dev -- -H 0.0.0.0
+dev: $(STAMP)     ## dev server di http://localhost:3000 (SITE_URL wajib)
+	$(RUN_DEV) npm run dev -- -H $(DEV_HOST)
 
-lint: node_modules    ## eslint (0 warning) + typecheck
+lint: $(STAMP)    ## eslint (0 warning) + typecheck
 	$(RUN) sh -c 'npm run lint && npm run typecheck'
 
-test: node_modules    ## vitest (tests/unit), tanpa container tambahan
+test: $(STAMP)    ## vitest (tests/unit), tanpa container tambahan
 	$(RUN) npm test
 
 build:                ## image Docker lokal (CI yang membangun image rilis)
