@@ -87,9 +87,9 @@ export const produk = [
   {
     slug: "bima-insight",
     nama: "Bima Insight",
-    ringkas: "Tanya data bisnis Anda dalam Bahasa Indonesia — jawabannya langsung jadi dashboard.",
+    ringkas: "Tanya data bisnis Anda dalam Bahasa Indonesia, jawabannya langsung jadi dashboard.",
     deskripsi:
-      "Bima Insight terhubung ke database yang sudah Anda punya (read-only, aman), memahami struktur datanya, lalu menjawab pertanyaan bisnis — omzet per cabang, stok menipis, tren penjualan — sebagai chart interaktif yang bisa disusun jadi dashboard. Bisa ditempelkan ke aplikasi yang sudah ada.",
+      "Bima Insight terhubung ke database yang sudah Anda punya (read-only, aman), memahami struktur datanya, lalu menjawab pertanyaan bisnis (omzet per cabang, stok menipis, tren penjualan) sebagai chart interaktif yang bisa disusun jadi dashboard. Bisa ditempelkan ke aplikasi yang sudah ada.",
     paket: [
       {
         nama: "Insight Standard",
@@ -108,7 +108,7 @@ export const produk = [
   {
     slug: "odoo",
     nama: "Odoo ERP",
-    ringkas: "Implementasi Odoo paket UMKM + perawatan bulanan — termasuk kepatuhan pajak Indonesia.",
+    ringkas: "Implementasi Odoo paket UMKM + perawatan bulanan, termasuk kepatuhan pajak Indonesia.",
     deskripsi:
       "Implementasi Odoo Community dengan scope dan timeline tetap, disesuaikan proses bisnis Anda: penjualan, pembelian, stok, akuntansi dengan CoA PSAK dan PPN. Tersedia frontend modern berbasis Next.js sebagai pembeda, dan Odoo Care agar sistem terawat tanpa Anda pusing.",
     paket: [
@@ -120,8 +120,8 @@ export const produk = [
       },
       {
         nama: "Odoo Care",
-        deskripsi: "Hosting terkelola, backup, update, dan jam support.",
-        fitur: ["Hosting terkelola + monitoring", "Backup harian", "Patch & update rutin", "Jam support bulanan", "Laporan kesehatan sistem"],
+        deskripsi: "Perawatan dan support teknis maupun fungsional untuk Odoo Anda.",
+        fitur: ["Support teknis: server, update, patch, backup", "Support fungsional: alur kerja, konfigurasi, pelatihan ulang", "Jam support bulanan", "Laporan kesehatan sistem", "Opsional: pindah hosting ke server kelolaan BCT"],
         ctaPesan: "Halo BCT, saya tertarik retainer Odoo Care.",
       },
     ],
@@ -131,7 +131,7 @@ export const produk = [
     nama: "Web & Apps",
     ringkas: "Website company profile dengan AI chat, sampai aplikasi web/mobile custom.",
     deskripsi:
-      "Paket website company profile berscope tetap yang selesai ±2 minggu — sudah termasuk AI chat berbahasa Indonesia. Untuk kebutuhan khusus, tersedia custom development web dan mobile secara selektif dengan kontrak maintenance.",
+      "Paket website company profile berscope tetap yang selesai ±2 minggu, sudah termasuk AI chat berbahasa Indonesia. Untuk kebutuhan khusus, tersedia custom development web dan mobile secara selektif dengan kontrak maintenance.",
     paket: [
       {
         nama: "Company Profile + AI Chat",
@@ -141,8 +141,8 @@ export const produk = [
       },
       {
         nama: "Custom Development",
-        deskripsi: "Web app / mobile app sesuai kebutuhan — selektif, dengan kontrak maintenance.",
-        fitur: ["Analisa kebutuhan mendalam", "Web (Next.js) / Mobile (Flutter)", "Wajib kontrak maintenance", "Maksimal satu proyek berjalan — kualitas dijaga"],
+        deskripsi: "Web app / mobile app sesuai kebutuhan, selektif, dengan kontrak maintenance.",
+        fitur: ["Analisa kebutuhan mendalam", "Web (Next.js) / Mobile (Flutter)", "Wajib kontrak maintenance", "Penanggung jawab teknis tetap"],
         ctaPesan: "Halo BCT, saya ingin diskusi kebutuhan custom development.",
       },
     ],

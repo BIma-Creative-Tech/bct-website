@@ -24,6 +24,7 @@ Aturan proyek: setiap perubahan kode wajib tercatat di [Unreleased] pada commit 
 
 ### Changed
 
+- G-68 (2026-12-28, permintaan owner): revisi copy. Visi, Misi, dan Why BCT ditulis ulang tanpa jargon dengan makna tetap; pola "…, bukan …" dikurangi jadi satu per halaman; tanda pisah di copy dihapus; judul FAQ/untuk siapa/masalah tidak lagi sama antarhalaman; strategi internal (diskon kerabat, kelas premium, prinsip internal) diganti bahasa klien; klaim satu proyek dalam satu waktu diganti penanggung jawab teknis tetap + AI agent; nama di copy Bima Creative Tech; Odoo Care = support teknis dan fungsional, hosting opsional.
 - G-65 (2026-12-27): perbaikan pindah menu yang mendarat di section kedua. Hero tidak lagi keluar 0,2px dari layar pada skala Windows 125%, dan pindah rute langsung ke puncak halaman tanpa animasi gulir.
 - G-64 (2026-12-27, permintaan owner): semua harga produk dan jasa diganti "Ask Us for Best Price Without Compromising Service Quality" (`labelHarga`); angka harga dihapus dari `content/site.ts` dan kalimat rate card terbuka ditulis ulang. Section "Rekam jejak" di `/tentang` disembunyikan (`rekamJejak.tampil`).
 - G-63 (2026-12-27, permintaan owner): `/studi-kasus` menjadi `/work`; hero semua halaman menu memakai foto penuh dan remah roti seperti gch.co.id.

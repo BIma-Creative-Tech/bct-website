@@ -117,8 +117,8 @@ export const proyek = [
     slug: "java-stunt",
     klien: "java-stunt",
     label: "Company profile · Java Stunt Indonesia",
-    judul: "Company profile stuntman terkemuka di Indonesia.",
-    sorot: "terkemuka di Indonesia.",
+    judul: "Company profile tim stunt profesional Indonesia.",
+    sorot: "profesional Indonesia.",
     ringkas:
       "Website company profile Java Stunt Indonesia (javastunt.com), tim stunt untuk film, iklan, televisi, dan pertunjukan langsung. Memuat layanan stunt, penyewaan peralatan, pelatihan, portofolio, dan blog, dengan pemesanan lewat WhatsApp.",
     jenis: "Website company profile",

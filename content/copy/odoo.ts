@@ -28,7 +28,7 @@ export const odoo: ProdukCopy = {
     foto: { src: "/hero/lobi.jpg", posisi: "30% 60%" },
     eyebrow: "Produk · ERP",
     judul: "ERP yang benar-benar dipakai staf Anda.",
-    teks: "Implementasi Odoo Community dengan scope dan timeline yang dikunci sejak penawaran: penjualan, pembelian, stok, dan akuntansi dengan chart of account Indonesia serta PPN. Setelah go-live, sistemnya tetap kami rawat — bukan ditinggal.",
+    teks: "Implementasi Odoo Community dengan scope dan timeline yang dikunci sejak penawaran: penjualan, pembelian, stok, dan akuntansi dengan chart of account Indonesia serta PPN. Setelah go-live, kami tetap merawat sistemnya.",
     primer: {
       label: "Konsultasi via WhatsApp",
       pesan: "Halo BCT, saya ingin konsultasi implementasi Odoo untuk bisnis saya.",
@@ -43,7 +43,7 @@ export const odoo: ProdukCopy = {
     kepala: {
       eyebrow: "Masalah",
       judul: "ERP gagal bukan karena fiturnya kurang.",
-      teks: "Empat pola kegagalan yang paling sering terjadi — dan cara kami menghindarinya.",
+      teks: "Empat pola kegagalan yang paling sering terjadi, dan cara kami menghindarinya.",
     },
     poin: [
       {
@@ -56,11 +56,11 @@ export const odoo: ProdukCopy = {
       },
       {
         judul: "Kepatuhan diurus belakangan",
-        teks: "Chart of account dan PPN disiapkan sejak awal mengikuti praktik akuntansi Indonesia, bukan ditambal setelah sistem sudah berisi ribuan transaksi.",
+        teks: "Chart of account dan PPN disiapkan sejak konfigurasi awal mengikuti praktik akuntansi Indonesia, sebelum sistem berisi ribuan transaksi.",
       },
       {
         judul: "Setelah go-live, tidak ada yang merawat",
-        teks: "Server tidak dipantau, backup tidak pernah diuji, update tertunda berbulan-bulan. Ini pembunuh implementasi yang paling sering dan paling mudah dicegah.",
+        teks: "Server tidak dipantau, backup tidak pernah diuji, update tertunda berbulan-bulan. Ini penyebab gagal yang paling sering, padahal paling mudah dicegah.",
       },
     ],
   },
@@ -80,7 +80,7 @@ export const odoo: ProdukCopy = {
       {
         nomor: "02",
         judul: "Setup modul standar",
-        teks: "Penjualan, pembelian, stok, dan akuntansi disiapkan mengikuti proses yang sudah dipetakan. Kami mengutamakan modul standar — biaya perawatannya jauh lebih murah dalam jangka panjang.",
+        teks: "Penjualan, pembelian, stok, dan akuntansi disiapkan mengikuti proses yang sudah dipetakan. Kami mengutamakan modul standar karena biaya perawatannya jauh lebih murah dalam jangka panjang.",
       },
       {
         nomor: "03",
@@ -90,12 +90,12 @@ export const odoo: ProdukCopy = {
       {
         nomor: "04",
         judul: "Migrasi data awal",
-        teks: "Master data — pelanggan, pemasok, produk, dan saldo awal — dipindahkan dan dicocokkan sebelum sistem dinyatakan siap dipakai.",
+        teks: "Master data (pelanggan, pemasok, produk, dan saldo awal) dipindahkan dan dicocokkan sebelum sistem dinyatakan siap dipakai.",
       },
       {
         nomor: "05",
         judul: "Pelatihan tim",
-        teks: "Yang menentukan ERP berhasil bukan daftar fiturnya, tapi apakah staf Anda mau memakainya setiap hari. Pelatihan dilakukan pada proses nyata, bukan data contoh.",
+        teks: "ERP berhasil kalau staf Anda memakainya setiap hari. Karena itu pelatihan memakai proses dan data Anda sendiri.",
       },
     ],
   },
@@ -106,7 +106,7 @@ export const odoo: ProdukCopy = {
       kepala: {
         eyebrow: "Setelah go-live",
         judul: "Sistem yang hidup butuh dirawat, bukan hanya dipasang.",
-        teks: "Tersedia layanan perawatan bulanan: server dikelola dan dipantau, backup berjalan harian, patch dan update dijadwalkan, dan Anda punya jatah jam support tiap bulan plus laporan kesehatan sistem. Kontrak minimal enam bulan, karena manfaatnya baru terasa setelah beberapa siklus tutup buku.",
+        teks: "Tersedia Odoo Care: perawatan dan support untuk sistem Odoo Anda, baik sisi teknis (server, update, patch, backup) maupun fungsional (alur kerja, konfigurasi, pelatihan ulang). Ada jatah jam support tiap bulan plus laporan kesehatan sistem, dan bila perlu hosting bisa dipindah ke server yang kami kelola. Kontrak minimal enam bulan, karena manfaatnya baru terasa setelah beberapa siklus tutup buku.",
       },
     },
     {
@@ -114,7 +114,7 @@ export const odoo: ProdukCopy = {
       kepala: {
         eyebrow: "Opsional",
         judul: "Tampilan modern di atas Odoo.",
-        teks: "Antarmuka bawaan Odoo dirancang untuk pengguna back-office. Kalau sistemnya juga akan dipakai staf lapangan atau pelanggan Anda, tersedia frontend berbasis Next.js di atas data Odoo yang sama — lebih ringan, lebih cepat dipahami orang yang tidak dilatih ERP. Bagian ini dihitung sebagai pekerjaan terpisah dari paket implementasi.",
+        teks: "Antarmuka bawaan Odoo dirancang untuk pengguna back-office. Kalau sistemnya juga akan dipakai staf lapangan atau pelanggan Anda, tersedia frontend berbasis Next.js di atas data Odoo yang sama, lebih ringan dan lebih cepat dipahami orang yang tidak dilatih ERP. Bagian ini dihitung sebagai pekerjaan terpisah dari paket implementasi.",
       },
     },
   ],
@@ -133,8 +133,8 @@ export const odoo: ProdukCopy = {
     ],
     labelBelumCocok: "Belum cocok kalau",
     belumCocok: [
-      "Yang dicari adalah implementasi ERP termurah tanpa pendampingan — kami tidak bermain di sana.",
-      "Proses bisnisnya belum stabil dan masih berubah tiap bulan; ERP akan mengunci kekacauan itu, bukan merapikannya.",
+      "Yang dicari adalah implementasi ERP termurah tanpa pendampingan; kami tidak bermain di sana.",
+      "Proses bisnisnya belum stabil dan masih berubah tiap bulan; memasang ERP sekarang hanya akan mengunci kekacauan itu.",
       "Tidak ada rencana perawatan setelah go-live sama sekali.",
     ],
   },
@@ -148,12 +148,12 @@ export const odoo: ProdukCopy = {
   faq: {
     kepala: {
       eyebrow: "Pertanyaan",
-      judul: "Yang paling sering ditanyakan.",
+      judul: "Pertanyaan seputar implementasi Odoo.",
     },
     item: [
       {
         tanya: "Odoo versi apa yang dipakai?",
-        jawab: "Odoo Community. Lisensi Enterprise tidak diwajibkan, sehingga yang Anda bayar adalah implementasi dan perawatan — bukan biaya lisensi per pengguna per bulan.",
+        jawab: "Odoo Community. Lisensi Enterprise tidak diwajibkan, sehingga Anda hanya membayar implementasi dan perawatan, tanpa biaya lisensi per pengguna.",
       },
       {
         tanya: "Bagaimana kalau kebutuhan kami di luar modul standar?",
@@ -161,7 +161,7 @@ export const odoo: ProdukCopy = {
       },
       {
         tanya: "Apakah perawatan bulanan wajib diambil?",
-        jawab: "Untuk implementasi, sangat kami sarankan — sistem yang tidak dipantau dan tidak di-backup adalah risiko yang menumpuk diam-diam. Untuk pekerjaan custom development, kontrak perawatan memang kami wajibkan.",
+        jawab: "Untuk implementasi, sangat kami sarankan karena sistem yang tidak dipantau dan tidak di-backup adalah risiko yang menumpuk diam-diam. Untuk pekerjaan custom development, kontrak perawatan memang kami wajibkan.",
       },
       {
         tanya: "Kenapa harganya tidak dicantumkan?",
@@ -173,7 +173,6 @@ export const odoo: ProdukCopy = {
       //    odoo-platform boleh dijual sebagai bagian paket BCT? Lihat
       //    bct-internal/docs/build-plan.md (risiko 1); sampai jelas, jangan dipromosikan.
       // 3. Kebijakan kepemilikan & serah terima data bila kerja sama berakhir.
-      // 4. Apakah hosting termasuk on-premise di server klien, atau VPS BCT saja?
     ],
   },
 

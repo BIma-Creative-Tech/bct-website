@@ -50,7 +50,7 @@ export const tidakDitemukan: TidakDitemukanCopy = {
 
   judul: "Alamat ini tidak menuju halaman mana pun.",
 
-  teks: "Bisa jadi tautannya salah dari sisi kami, halamannya sudah pindah, atau bagian situs ini memang belum selesai kami bangun. Daripada Anda menebak-nebak sendiri, tanyakan saja langsung — lewat chat biasanya lebih cepat ketemu jawabannya.",
+  teks: "Bisa jadi tautannya salah dari sisi kami, halamannya sudah pindah, atau bagian situs ini memang belum selesai kami bangun. Daripada Anda menebak-nebak sendiri, tanyakan saja langsung. Lewat chat biasanya lebih cepat ketemu jawabannya.",
 
   primer: {
     label: "Tanya lewat WhatsApp",

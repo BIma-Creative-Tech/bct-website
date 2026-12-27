@@ -8,7 +8,7 @@ import type { ProdukCopy } from "./types";
  *
  * Sumber fakta: content/site.ts (scope tetap ±2 minggu, AI chat Bahasa Indonesia, SEO
  * dasar, form lead + WhatsApp, maintenance opsional, custom Next.js/Flutter, wajib kontrak
- * maintenance, maksimal satu proyek berjalan) dan bct-internal/docs/flight-plan.md (mesin kas,
+ * maintenance; batas satu proyek tidak ditayangkan sejak G-68) dan bct-internal/docs/flight-plan.md (mesin kas,
  * custom selektif harga premium, DP 50%, nego lewat scope).
  */
 
@@ -41,12 +41,12 @@ export const webApps: ProdukCopy = {
     kepala: {
       eyebrow: "Masalah",
       judul: "Punya website bukan berarti dapat pelanggan.",
-      teks: "Empat keluhan yang paling sering kami dengar sebelum orang mengganti situsnya.",
+      teks: "Empat alasan orang akhirnya mengganti websitenya.",
     },
     poin: [
       {
         judul: "Ada websitenya, tidak ada yang menghubungi",
-        teks: "Biasanya karena pengunjung tidak pernah diberi tahu apa langkah berikutnya. Setiap halaman perlu diakhiri satu ajakan yang konkret, bukan sekadar informasi.",
+        teks: "Biasanya karena pengunjung tidak pernah diberi tahu apa langkah berikutnya. Karena itu setiap halaman kami akhiri dengan satu ajakan yang konkret.",
       },
       {
         judul: "Proyeknya tidak pernah selesai",
@@ -58,7 +58,7 @@ export const webApps: ProdukCopy = {
       },
       {
         judul: "Aplikasi custom ditinggal vendornya",
-        teks: "Aplikasi jadi, vendor menghilang, tidak ada yang berani menyentuh kodenya. Karena itu kami hanya menjalankan satu proyek custom dalam satu waktu dan mensyaratkan kontrak perawatan.",
+        teks: "Aplikasi jadi, vendor menghilang, tidak ada yang berani menyentuh kodenya. Karena itu setiap proyek custom kami sertai kontrak perawatan, sehingga selalu ada yang bertanggung jawab atas kodenya.",
       },
     ],
   },
@@ -78,7 +78,7 @@ export const webApps: ProdukCopy = {
       {
         nomor: "02",
         judul: "Desain responsif, mobile-first",
-        teks: "Dirancang dari layar ponsel dulu, baru disesuaikan untuk layar besar — bukan sebaliknya, seperti kebanyakan template.",
+        teks: "Dirancang dari layar ponsel dulu, baru disesuaikan untuk layar besar.",
       },
       {
         nomor: "03",
@@ -88,7 +88,7 @@ export const webApps: ProdukCopy = {
       {
         nomor: "04",
         judul: "SEO dasar dan form lead",
-        teks: "Metadata tiap halaman, sitemap, dan form yang masuk ke email Anda — dengan tombol WhatsApp sebagai jalur cepat untuk yang tidak mau mengisi form.",
+        teks: "Metadata tiap halaman, sitemap, dan form yang masuk ke email Anda, dengan tombol WhatsApp sebagai jalur cepat untuk yang tidak mau mengisi form.",
       },
       {
         nomor: "05",
@@ -108,9 +108,9 @@ export const webApps: ProdukCopy = {
       },
       daftar: [
         "Dimulai dari analisa kebutuhan yang mendalam, bukan langsung dari daftar fitur.",
-        "Maksimal satu proyek custom berjalan dalam satu waktu — supaya perhatiannya penuh.",
+        "Satu penanggung jawab teknis dari analisa sampai serah terima.",
         "Kontrak perawatan wajib; kami tidak menyerahkan aplikasi lalu menghilang.",
-        "Harga di kelas premium, dengan DP 50% sebelum pekerjaan dimulai.",
+        "Pekerjaan dimulai setelah DP 50%.",
       ],
     },
   ],
@@ -118,14 +118,14 @@ export const webApps: ProdukCopy = {
   untukSiapa: {
     kepala: {
       eyebrow: "Untuk siapa",
-      judul: "Cocok untuk sebagian bisnis, tidak untuk semua.",
+      judul: "Paling cocok untuk bisnis yang sudah punya pelanggan.",
     },
     labelCocok: "Cocok kalau",
     cocok: [
       "Anda sudah punya pelanggan, tapi belum punya halaman yang pantas dikirim ke calon klien besar.",
       "Perusahaan Anda ikut tender atau kerja sama dan butuh profil resmi yang kredibel.",
       "Pertanyaan calon pelanggan berulang dan menyita waktu tim Anda setiap hari.",
-      "Proses kerja Anda cukup unik sehingga spreadsheet sudah kehabisan akal — itu wilayah custom development.",
+      "Proses kerja Anda cukup unik sehingga spreadsheet sudah kehabisan akal; itu wilayah custom development.",
     ],
     labelBelumCocok: "Belum cocok kalau",
     belumCocok: [
@@ -144,16 +144,16 @@ export const webApps: ProdukCopy = {
   faq: {
     kepala: {
       eyebrow: "Pertanyaan",
-      judul: "Yang paling sering ditanyakan.",
+      judul: "Pertanyaan seputar pengerjaan website.",
     },
     item: [
       {
         tanya: "Berapa lama paket company profile selesai?",
-        jawab: "Scope-nya disiapkan untuk selesai sekitar dua minggu. Kecepatan nyatanya sangat bergantung pada seberapa cepat materi dari Anda — teks, foto, logo — masuk ke kami.",
+        jawab: "Scope-nya disiapkan untuk selesai sekitar dua minggu. Kecepatan nyatanya sangat bergantung pada seberapa cepat materi dari Anda (teks, foto, logo) masuk ke kami.",
       },
       {
         tanya: "Bisa lanjut ke aplikasi setelah websitenya jadi?",
-        jawab: "Bisa. Custom development kami ambil secara selektif dengan maksimal satu proyek berjalan pada satu waktu, dan disertai kontrak perawatan. Kalau slotnya sedang terisi, kami akan bilang apa adanya.",
+        jawab: "Bisa. Custom development dikerjakan dengan kontrak perawatan, dan jadwal mulainya kami tulis di penawaran.",
       },
       {
         tanya: "Pembayarannya bagaimana?",
@@ -161,7 +161,7 @@ export const webApps: ProdukCopy = {
       },
       {
         tanya: "Kalau anggaran kami belum sampai?",
-        jawab: "Kami menyesuaikan scope, bukan menurunkan harga per pekerjaan. Artinya jumlah halaman atau fiturnya yang dikurangi, sementara standar pengerjaannya tetap sama.",
+        jawab: "Kami menyesuaikan scope, harga per pekerjaannya tetap. Jumlah halaman atau fiturnya yang dikurangi, standar pengerjaannya sama.",
       },
       // [TANYA-OWNER] Belum bisa dijawab dari docs, jadi sengaja TIDAK ditulis:
       // 1. Apakah penulisan copy/konten dan pengadaan foto termasuk dalam paket, atau

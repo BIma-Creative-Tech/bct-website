@@ -78,6 +78,7 @@ Alur status: `⬜ TODO` → `🔨 IN PROGRESS` → `🧪 REVIEW` (kit:tester + l
 | G-63 | Slug `/work` + hero foto dan remah roti di semua halaman menu. DoD: tidak ada tautan ke slug lama, teks terbaca di desktop dan mobile | lead | 🧪 REVIEW | 2026-12-27: lint 0, typecheck 0, build hijau, tujuh halaman dicek. Sisa: CI. |
 | G-64 | Semua harga diganti ajakan "Ask Us for Best Price…"; Rekam jejak di `/tentang` disembunyikan. DoD: tidak ada angka harga di HTML | lead | 🧪 REVIEW | 2026-12-27: HTML tujuh halaman + beranda tanpa "Rp". Sisa: CI; W2-11 (PDF rate card) perlu keputusan owner. |
 | G-65 | Pindah menu selalu mendarat di puncak halaman. DoD: benar dari posisi mana pun, desktop dan mobile; tautan jangkar tetap jalan | lead | 🧪 REVIEW | 2026-12-27: lint 0, typecheck 0, build hijau; 33 perpindahan desktop + 8 mobile semuanya di posisi 0, `/#services` tetap jalan. Penyebab: hero di -0,2px pada skala layar 125%. Sisa: CI. |
+| G-68 | Revisi copy (natural, tanpa strategi internal, nama konsisten). DoD: 0 tanda pisah di string copy, lint/typecheck/test/build hijau | content-writer | 🧪 REVIEW | 2026-12-28: `make lint test` hijau (15 file, 156 test); 0 tanda pisah di nilai string `content/`; grep kerabat/kelas premium/satu proyek/Bima Creative Technology kosong di nilai string. Build belum dijalankan. Sisa: CI. |
 
 ## W1 — Struktur & Copy (target: minggu ke-1 Sep 2026, ±8 jam)
 

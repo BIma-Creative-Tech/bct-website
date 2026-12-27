@@ -27,7 +27,7 @@ export const bimaInsight: ProdukCopy = {
     foto: { src: "/hero/beranda-developer.jpg", posisi: "30% 25%" },
     eyebrow: "Produk · Dashboard & tanya-data",
     judul: "Data Anda sudah lengkap. Jawabannya yang belum ada.",
-    teks: "Sambungkan database yang sudah Anda pakai dengan akses baca-saja. Ajukan pertanyaan bisnis dalam Bahasa Indonesia — omzet per cabang, stok yang menipis, tren tiga bulan terakhir — dan jawabannya keluar sebagai chart yang bisa Anda simpan jadi dashboard.",
+    teks: "Sambungkan database yang sudah Anda pakai dengan akses baca-saja. Ajukan pertanyaan bisnis dalam Bahasa Indonesia (omzet per cabang, stok yang menipis, tren tiga bulan terakhir), lalu jawabannya keluar sebagai chart yang bisa Anda simpan jadi dashboard.",
     primer: {
       label: "Minta demo lewat WhatsApp",
       pesan: "Halo BCT, saya ingin lihat demo dashboard tanya-data untuk data bisnis saya.",
@@ -48,7 +48,7 @@ export const bimaInsight: ProdukCopy = {
     kepala: {
       eyebrow: "Masalah",
       judul: "Angka ada di database. Yang tidak ada: cara mengambilnya.",
-      teks: "Empat keluhan yang paling sering kami dengar dari pemilik usaha yang sistemnya sudah jalan.",
+      teks: "Empat keluhan dari pemilik usaha yang sistemnya sudah berjalan.",
     },
     poin: [
       {
@@ -90,12 +90,12 @@ export const bimaInsight: ProdukCopy = {
       {
         nomor: "03",
         judul: "Pertanyaan Bahasa Indonesia jadi query",
-        teks: "Pertanyaan Anda diterjemahkan menjadi SQL, divalidasi dulu, baru dijalankan. Hasilnya kembali sebagai angka dan chart, bukan tabel mentah.",
+        teks: "Pertanyaan Anda diterjemahkan menjadi SQL, divalidasi dulu, baru dijalankan. Hasilnya langsung tampil sebagai angka dan chart yang mudah dibaca.",
       },
       {
         nomor: "04",
         judul: "Chart disusun jadi dashboard",
-        teks: "Jawaban yang berguna bisa disimpan dan disusun ulang jadi dashboard interaktif — cukup seret dan tata sesuai kebiasaan membaca Anda.",
+        teks: "Jawaban yang berguna bisa disimpan dan disusun ulang jadi dashboard interaktif. Cukup seret dan tata sesuai kebiasaan membaca Anda.",
       },
       {
         nomor: "05",
@@ -114,7 +114,7 @@ export const bimaInsight: ProdukCopy = {
         teks: "Lima pembatas yang berlaku sejak koneksi pertama dibuat.",
       },
       daftar: [
-        "Kredensial yang dipakai wajib read-only — hak tulis tidak pernah diminta.",
+        "Kredensial yang dipakai wajib read-only, hak tulis tidak pernah diminta.",
         "Eksekutor query hanya menerima SELECT, dengan LIMIT dan timeout wajib.",
         "Kredensial koneksi disimpan dalam keadaan terenkripsi.",
         "Setiap query yang dijalankan tercatat di audit log dan bisa Anda telusuri.",
@@ -126,7 +126,7 @@ export const bimaInsight: ProdukCopy = {
       kepala: {
         eyebrow: "Yang membuatnya akurat",
         judul: "Pemetaan makna data disimpan berversi.",
-        teks: "Jawaban yang keliru hampir selalu berasal dari makna data yang belum terpetakan — misalnya kolom status yang isinya kode internal, atau dua tabel penjualan yang salah satunya arsip. Definisi tabel, kolom, relasi, dan rumus metrik disimpan per klien dan berversi, jadi setiap koreksi langsung mengubah kualitas jawaban berikutnya dan bisa dilacak riwayatnya.",
+        teks: "Jawaban yang keliru hampir selalu berasal dari makna data yang belum terpetakan, misalnya kolom status yang isinya kode internal, atau dua tabel penjualan yang salah satunya arsip. Definisi tabel, kolom, relasi, dan rumus metrik disimpan per klien dan berversi, jadi setiap koreksi langsung mengubah kualitas jawaban berikutnya dan bisa dilacak riwayatnya.",
       },
     },
   ],
@@ -134,20 +134,20 @@ export const bimaInsight: ProdukCopy = {
   untukSiapa: {
     kepala: {
       eyebrow: "Untuk siapa",
-      judul: "Cocok untuk sebagian bisnis, tidak untuk semua.",
+      judul: "Paling terasa manfaatnya kalau data Anda sudah ada di database.",
     },
     labelCocok: "Cocok kalau",
     cocok: [
       "Anda menanyakan angka yang sama ke staf setiap minggu, dan jawabannya selalu lama.",
       "Bisnis Anda retail atau distribusi dengan beberapa cabang, gudang, atau kanal penjualan.",
-      "Sudah ada aplikasi yang berjalan — kasir, ERP, atau aplikasi internal — dan datanya di PostgreSQL atau MySQL.",
-      "Anda ingin menempelkan dashboard ke aplikasi yang sudah dipakai tim, bukan menambah satu aplikasi baru lagi.",
+      "Sudah ada aplikasi yang berjalan (kasir, ERP, atau aplikasi internal) dan datanya di PostgreSQL atau MySQL.",
+      "Anda ingin dashboard tampil di aplikasi yang sudah dipakai tim, tanpa menambah aplikasi baru.",
     ],
     labelBelumCocok: "Belum cocok kalau",
     belumCocok: [
-      "Pencatatan Anda masih di spreadsheet dan belum ada database — benahi dulu pencatatannya.",
+      "Pencatatan Anda masih di spreadsheet dan belum ada database, jadi benahi dulu pencatatannya.",
       "Sumber datanya bukan PostgreSQL atau MySQL; dukungan sumber lain baru dipertimbangkan setelah versi pertama stabil.",
-      "Yang Anda cari adalah laporan sekali jadi, bukan alat yang dipakai rutin.",
+      "Yang Anda butuhkan hanya laporan sekali jadi.",
     ],
   },
 
@@ -160,12 +160,12 @@ export const bimaInsight: ProdukCopy = {
   faq: {
     kepala: {
       eyebrow: "Pertanyaan",
-      judul: "Yang paling sering ditanyakan.",
+      judul: "Pertanyaan seputar data dan keamanan.",
     },
     item: [
       {
         tanya: "Database apa saja yang didukung sekarang?",
-        jawab: "Versi pertama mendukung PostgreSQL dan MySQL. Sumber data lain baru dipertimbangkan setelah versi pertama terbukti stabil di klien nyata — kami memilih tidak menjanjikan konektor yang belum ada.",
+        jawab: "Versi pertama mendukung PostgreSQL dan MySQL. Sumber data lain baru dipertimbangkan setelah versi pertama terbukti stabil di klien nyata. Kami memilih tidak menjanjikan konektor yang belum ada.",
       },
       {
         tanya: "Apakah aplikasi kami yang sekarang harus diganti?",

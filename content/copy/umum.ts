@@ -81,7 +81,7 @@ export type FooterCopy = {
 export const footer: FooterCopy = {
   /** Satu kalimat di bawah logo. Nama & lokasi perusahaan dari content/site.ts. */
   ringkas:
-    "IT Consultant untuk segala jenis bisnis yang ingin beralih ke digital. Kami membantu klien mengoptimalkan bisnisnya: merapikan proses, menghubungkan data, dan membangun sistem yang sesuai kebutuhan, dari website dan aplikasi sampai ERP, dashboard data, dan layanan IT.",
+    "IT Consultant untuk ERP Odoo, aplikasi, dan layanan IT bisnis di Indonesia.",
   grup: [
     {
       judul: "Services",
@@ -107,7 +107,7 @@ export const footer: FooterCopy = {
   catatanHarga: "Harga dibahas langsung dengan Anda dan dikunci di penawaran tertulis.",
   /** Komponen menyusun: © {tahun} {site.name}. Jangan hardcode nama di sini. */
   labelHakCipta: "Hak cipta",
-  ajakan: { judul: "Mari tumbuh lebih terukur bersama.", sorot: "bersama." },
+  ajakan: { judul: "Ceritakan prosesnya, kami bantu petakan.", sorot: "kami bantu petakan." },
   // [TANYA-OWNER] Untuk footer, belum ada di docs:
   // 1. Nomor legalitas PT (NIB/NPWP) — perlu tayang atau tidak?
   // 2. Kebijakan privasi sudah ada (/privasi, G-48). Syarat Layanan — perlu atau tidak?
