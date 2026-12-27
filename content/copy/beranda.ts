@@ -83,14 +83,14 @@ export const beranda: BerandaCopy = {
       {
         produk: "web-apps",
         nama: "System Development",
-        teks: "Website, aplikasi web, dan aplikasi mobile yang dibangun sesuai kebutuhan, bukan template yang dipaksakan.",
+        teks: "Website, aplikasi web, dan aplikasi mobile yang dibangun mengikuti kebutuhan bisnis Anda.",
         aksi: "Lihat detail",
       },
       {
         // Cakupan dikonfirmasi owner 2026-12-27.
         wa: "Halo BCT, saya ingin diskusi kebutuhan layanan IT di tempat saya.",
         nama: "Comprehensive IT Services",
-        teks: "Konsultasi, pemeliharaan, dan pengembangan lanjutan. Kami mendampingi sebagai mitra jangka panjang, bukan sekadar menyelesaikan proyek.",
+        teks: "Konsultasi, pemeliharaan, dan pengembangan lanjutan. Kami mendampingi Anda sebagai mitra jangka panjang.",
         aksi: "Diskusi via WhatsApp",
       },
       {
@@ -117,7 +117,7 @@ export const beranda: BerandaCopy = {
       eyebrow: "BCT System - All in One",
       judul: "Satu sistem, seluruh operasional.",
       sorot: "seluruh operasional.",
-      teks: "Sebagai IT Consultant, kami mulai dari memahami cara bisnis Anda berjalan, lalu merancang, membangun, dan menghubungkan sistem yang dibutuhkan. Semuanya ditangani di satu tempat, yaitu BCT.",
+      teks: "Sebagai IT Consultant, kami mulai dari memahami cara bisnis Anda berjalan, lalu merancang, membangun, dan menghubungkan sistem yang dibutuhkan. Dari konsultasi sampai perawatan, ditangani tim yang sama.",
     },
     langkah: [
       {

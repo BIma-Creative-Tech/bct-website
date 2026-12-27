@@ -39,16 +39,16 @@ export const tentang: TentangCopy = {
   meta: {
     title: "Tentang BCT",
     description:
-      "Bima Creative Technology, IT Consultant untuk implementasi ERP Odoo, pengembangan sistem, dan layanan IT. Dikerjakan langsung oleh engineer-nya.",
+      "Bima Creative Tech, IT Consultant untuk implementasi ERP Odoo, pengembangan sistem, dan layanan IT. Dikerjakan langsung oleh engineer-nya.",
   },
 
   hero: {
     remah: "About",
     foto: { src: "/hero/rapat.jpg", posisi: "50% 0%" },
     eyebrow: "About",
-    judul: "Bima Creative Technology",
-    sorot: "Technology",
-    teks: "Bima Creative Technology adalah penyedia solusi teknologi rintisan yang berspesialisasi dalam implementasi ERP menggunakan ODOO, pengembangan sistem sesuai kebutuhan, serta rangkaian layanan TI yang komprehensif. Dengan komitmen terhadap inovasi dan keunggulan, kami memberdayakan bisnis untuk mengoptimalkan operasional mereka dan mencapai pertumbuhan berkelanjutan melalui solusi teknologi mutakhir.",
+    judul: "Bima Creative Tech",
+    sorot: "Tech",
+    teks: "Bima Creative Tech (BCT) adalah IT Consultant di Indonesia. Kami mengerjakan implementasi ERP Odoo, membangun sistem sesuai kebutuhan, dan merawat aplikasi setelah dipakai. Klien kami mulai dari instansi pemerintah seperti KOMDIGI sampai UMKM.",
     primer: {
       label: "Kontak via WhatsApp",
       pesan: "Halo BCT, saya baru baca profil perusahaan Anda dan ingin kenalan.",
@@ -63,11 +63,11 @@ export const tentang: TentangCopy = {
   visiMisi: [
     {
       judul: "Visi",
-      teks: "Menjadi penyedia terkemuka solusi teknologi yang mentransformasi bisnis, dikenal secara global karena inovasi, keandalan, dan komitmen kami memberdayakan bisnis. Kami ingin mengubah cara industri bekerja lewat teknologi mutakhir, sehingga klien kami dapat meraih keberhasilan dan pertumbuhan yang melampaui capaian sebelumnya.",
+      teks: "Menjadi penyedia solusi teknologi yang dipercaya untuk mengubah cara bisnis bekerja, dikenal karena inovasi dan keandalannya, di Indonesia maupun di tingkat global. Kami ingin klien kami tumbuh lebih jauh dari capaian mereka sebelumnya.",
     },
     {
       judul: "Misi",
-      teks: "Menghadirkan solusi teknologi unggul yang disesuaikan dengan kebutuhan unik setiap klien. Kami berupaya melampaui harapan dengan memadukan keahlian, kreativitas, dan dedikasi pada inovasi. Kami membangun kemitraan jangka panjang dengan klien, membantu mereka berkembang di lanskap digital yang terus berubah melalui layanan kami yang menyeluruh dan komitmen teguh pada kualitas.",
+      teks: "Menghadirkan solusi teknologi yang dirancang untuk kebutuhan masing-masing klien, dengan memadukan keahlian, kreativitas, dan inovasi. Kami membangun kemitraan jangka panjang dan mendampingi klien berkembang di dunia digital lewat layanan yang menyeluruh dan kualitas yang terjaga.",
     },
   ],
 
@@ -81,19 +81,19 @@ export const tentang: TentangCopy = {
     poin: [
       {
         judul: "Expertise",
-        teks: "Dikerjakan oleh tenaga profesional dengan pengalaman luas di industri teknologi.",
+        teks: "Lebih dari 10 tahun di IT dan aplikasi enterprise, termasuk membangun sistem perizinan elektronik KOMDIGI.",
       },
       {
         judul: "Custom Solutions",
-        teks: "Solusi disesuaikan dengan kebutuhan setiap klien, bukan satu paket untuk semua.",
+        teks: "Proses bisnis Anda kami petakan dulu, baru sistemnya ditentukan. Modul standar dipakai kalau sudah cukup, pengembangan khusus kalau memang perlu.",
       },
       {
         judul: "Innovation",
-        teks: "Kami mengikuti perkembangan teknologi terbaru dan memakainya saat memang berguna untuk pekerjaan Anda.",
+        teks: "Teknologi baru seperti AI kami pakai saat memang membantu, misalnya tanya-data di Bima Insight dan AI chat di website.",
       },
       {
         judul: "Client-Centric Approach",
-        teks: "Keberhasilan klien didahulukan, dengan hubungan jangka panjang yang dibangun di atas kepercayaan.",
+        teks: "Setelah sistem berjalan, kami tetap mendampingi: perawatan, perbaikan, dan pengembangan berikutnya.",
       },
     ],
   },
@@ -101,12 +101,12 @@ export const tentang: TentangCopy = {
   siapa: {
     kepala: {
       eyebrow: "Siapa yang mengerjakan",
-      judul: "Orang yang Anda ajak bicara adalah orang yang menulis kodenya.",
+      judul: "Anda bicara langsung dengan engineer yang mengerjakan sistemnya.",
     },
     paragraf: [
-      "BCT dijalankan langsung oleh engineer-nya. Tidak ada tim sales yang menjanjikan sesuatu lalu mengoper pekerjaan ke orang lain yang tidak ikut rapat. Pengalaman lebih dari sepuluh tahun di industri IT dan aplikasi enterprise dipakai langsung di pekerjaan Anda, bukan dijadikan bahan brosur.",
-      "Kami sampaikan konsekuensinya sejak awal, karena ini akan memengaruhi Anda: kapasitas kami terbatas, jadi hanya satu proyek custom yang berjalan dalam satu waktu. Kalau slotnya sedang terisi, kami katakan apa adanya dan menawarkan jadwal, bukan menerima lalu menggantung.",
-      "Yang Anda dapat sebagai gantinya: keputusan teknis diambil oleh orang yang tahu konsekuensinya, dan tidak ada informasi yang hilang di antara lapisan-lapisan koordinasi.",
+      "Di BCT, proyek ditangani langsung oleh engineer berpengalaman lebih dari sepuluh tahun di IT dan aplikasi enterprise, dari analisa kebutuhan sampai serah terima. Tidak ada perantara antara Anda dan orang yang membangun sistemnya, jadi informasi tidak hilang di tengah jalan.",
+      "Tim inti BCT bekerja dengan dukungan AI agent untuk analisa, penulisan kode, dan pengujian. Setiap hasil kerja AI ditinjau engineer kami dan melewati pengujian otomatis sebelum sampai ke Anda. Hasilnya, pekerjaan selesai lebih cepat dan kualitasnya tetap terjaga.",
+      "Untuk proyek yang lebih besar, kapasitas tim kami tambah sesuai kebutuhan, dengan penanggung jawab teknis yang tetap dari awal sampai serah terima.",
     ],
     // [TANYA-OWNER] Untuk section ini owner perlu memutuskan:
     // 1. Nama lengkap dan jabatan yang boleh ditampilkan publik.
@@ -126,22 +126,22 @@ export const tentang: TentangCopy = {
       {
         nomor: "01",
         judul: "Ceritakan yang macet",
-        teks: "Mulai dari satu proses yang paling sering bikin repot. Kami tanya balik sampai jelas apa yang sebenarnya perlu dibeli — dan apa yang tidak perlu.",
+        teks: "Mulai dari satu proses yang paling sering bikin repot. Kami tanya balik sampai jelas apa yang sebenarnya perlu dibeli dan apa yang tidak perlu.",
       },
       {
         nomor: "02",
         judul: "Lihat demonya",
-        teks: "Sesi demo sekitar 15 menit: Anda melihat bentuk sistemnya bekerja, bukan membaca dokumen tebal. Kalau ternyata tidak cocok dengan cara kerja Anda, lebih baik ketahuan sekarang.",
+        teks: "Sesi demo sekitar 15 menit untuk melihat sistemnya bekerja langsung. Kalau ternyata tidak cocok dengan cara kerja Anda, lebih baik ketahuan sekarang.",
       },
       {
         nomor: "03",
         judul: "Scope dan harga dikunci",
-        teks: "Penawaran memuat scope, timeline, dan angka. Kalau anggaran belum cocok, yang kami sesuaikan adalah scope-nya — bukan kualitas pekerjaannya.",
+        teks: "Penawaran memuat scope, timeline, dan angka. Kalau anggaran belum cocok, scope-nya yang kami sesuaikan. Kualitasnya tetap.",
       },
       {
         nomor: "04",
         judul: "Dipakai, lalu dirawat",
-        teks: "Proyek dimulai dengan DP 50%. Untuk layanan bulanan, kontrak minimal enam bulan supaya sistemnya benar-benar terawat, bukan sekadar terpasang.",
+        teks: "Proyek dimulai dengan DP 50%. Untuk layanan bulanan, kontrak minimal enam bulan supaya sistemnya terawat dengan baik.",
       },
     ],
   },
@@ -153,24 +153,24 @@ export const tentang: TentangCopy = {
     },
     poin: [
       {
-        judul: "Semuanya diproduktisasi",
-        teks: "Scope dan harga ditulis di depan. Yang tidak tertulis tidak dikerjakan diam-diam lalu ditagihkan belakangan, dan tidak juga dijanjikan lisan lalu dilupakan.",
+        judul: "Semua tertulis di penawaran",
+        teks: "Scope dan harga ditulis di depan. Pekerjaan yang tidak tertulis tidak ditagihkan diam-diam, dan janji lisan tidak dilupakan.",
       },
       {
-        judul: "Recurring lebih dulu",
-        teks: "Kami memprioritaskan pekerjaan yang punya kelanjutan. Sistem yang tidak dirawat pasti rusak, dan biaya memperbaikinya selalu lebih mahal daripada merawatnya.",
+        judul: "Sistem dirawat setelah berjalan",
+        teks: "Kami mendampingi sistem setelah go-live, karena sistem yang tidak dirawat lama-lama bermasalah dan biaya memperbaikinya lebih mahal daripada merawatnya.",
       },
       {
-        judul: "Demo mengalahkan pitch",
-        teks: "Lebih baik Anda melihat sistemnya bekerja lima belas menit daripada membaca proposal berpuluh halaman yang isinya belum tentu ada.",
+        judul: "Demo lebih dulu",
+        teks: "Anda melihat sistemnya bekerja lima belas menit lebih dulu, sebelum membaca proposal panjang.",
       },
       {
-        judul: "Menang di ceruk, bukan di semua tempat",
-        teks: "Retail dan distribusi Indonesia, ditambah kepatuhan lokal seperti akuntansi dan pajak. Di ceruk ini kami tahu detail yang tidak terlihat dari luar.",
+        judul: "Paham retail, distribusi, dan pajak Indonesia",
+        teks: "Kami banyak bekerja di retail dan distribusi, termasuk akuntansi dan pajak lokal, jadi detail yang sering terlewat sudah kami kenal.",
       },
       {
-        judul: "Sistem, bukan niat",
-        teks: "Cara kerja kami sendiri dijalankan dengan checklist dan definisi selesai yang tertulis. Kalau kami tidak disiplin di rumah sendiri, Anda tidak akan menerima hasil yang disiplin.",
+        judul: "Kerja dengan checklist yang jelas",
+        teks: "Setiap pekerjaan punya checklist dan definisi selesai yang tertulis, supaya hasil yang Anda terima konsisten.",
       },
     ],
   },

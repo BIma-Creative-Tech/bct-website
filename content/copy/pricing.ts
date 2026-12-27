@@ -5,7 +5,7 @@ import type { BlokCta, Faq, HeroCopy, KepalaSection, MetaCopy, Poin } from "./ty
  *
  * TIDAK ADA satu pun angka harga di file ini. Seluruh kartu paket dirender dari
  * `produk[].paket` di content/site.ts; harganya selalu `labelHarga` (G-64).
- * Angka yang muncul di sini hanya kebijakan (diskon maks. 20%, DP 50%, kontrak 6 bulan)
+ * Angka yang muncul di sini hanya kebijakan (DP 50%, kontrak 6 bulan; diskon tidak ditayangkan sejak G-68)
  * yang bersumber dari bct-internal/docs/flight-plan.md — bukan harga.
  */
 
@@ -68,8 +68,8 @@ export const pricing: PricingCopy = {
   kebijakan: {
     kepala: {
       eyebrow: "Kebijakan harga",
-      judul: "Enam aturan yang tidak kami langgar.",
-      teks: "Aturan ini berlaku sama untuk klien pertama maupun klien kesepuluh. Menuliskannya di depan lebih hemat waktu bagi kita berdua.",
+      judul: "Lima aturan yang tidak kami langgar.",
+      teks: "Aturan ini berlaku sama untuk semua klien. Menuliskannya di depan menghemat waktu kita berdua.",
     },
     poin: [
       {
@@ -77,20 +77,16 @@ export const pricing: PricingCopy = {
         teks: "Setelah scope Anda jelas, harganya kami tulis di penawaran. Pekerjaan di luar scope dihitung terpisah dan disepakati dulu sebelum dikerjakan.",
       },
       {
-        judul: "Diskon maksimal 20%, hanya untuk kerabat",
-        teks: "Di luar itu tidak ada potongan. Dan kami tidak pernah mengerjakan gratis — pekerjaan gratis selalu jadi pekerjaan yang tidak selesai.",
+        judul: "Anggaran disesuaikan lewat scope",
+        teks: "Kalau anggaran belum cocok, kami kurangi bagian pekerjaannya. Standar pengerjaan untuk bagian yang tersisa tetap sama.",
       },
       {
-        judul: "Nego lewat scope, bukan lewat harga",
-        teks: "Kalau anggaran belum cocok, yang kami potong adalah bagian pekerjaannya, bukan angkanya. Dengan begitu standar pengerjaan yang tersisa tetap sama.",
-      },
-      {
-        judul: "Harga mengikuti nilai, bukan jam",
-        teks: "Anda membayar hasil dan tanggung jawab atas hasil itu, bukan berapa lama kami duduk di depan layar. Jadi kami tidak dirugikan kalau bekerja lebih efisien.",
+        judul: "Harga berdasarkan hasil kerja",
+        teks: "Anda membayar hasil kerja dan tanggung jawab kami atas hasil itu, tidak dihitung per jam.",
       },
       {
         judul: "Layanan bulanan berkontrak minimal 6 bulan",
-        teks: "Sistem baru butuh beberapa siklus sebelum benar-benar melekat di kebiasaan tim. Kontrak enam bulan menjaga proses itu selesai, bukan berhenti di bulan kedua.",
+        teks: "Sistem baru butuh beberapa siklus sebelum benar-benar jadi kebiasaan tim. Kontrak enam bulan memberi waktu sampai proses itu selesai.",
       },
       {
         judul: "Proyek dimulai dengan DP 50%",
@@ -133,10 +129,6 @@ export const pricing: PricingCopy = {
         tanya: "Bisa dikerjakan bertahap?",
         jawab: "Bisa, dan biasanya justru itu yang kami sarankan. Mulai dari bagian yang paling mendesak, buktikan dulu bahwa sistemnya dipakai, baru tambah bagian berikutnya.",
       },
-      {
-        tanya: "Ada diskon untuk pembayaran di muka penuh?",
-        jawab: "Tidak ada. Satu-satunya potongan yang kami kenal adalah diskon kerabat maksimal 20%. Kalau anggaran belum cocok, jalannya adalah menyesuaikan scope.",
-      },
       // [TANYA-OWNER] Empat pertanyaan berikut sengaja TIDAK ditulis karena jawabannya
       // tidak ada di docs. Kirimkan jawabannya dan akan kami tambahkan sebagai FAQ:
       // 1. Apakah angka di rate card sudah termasuk PPN atau belum termasuk?
@@ -150,7 +142,7 @@ export const pricing: PricingCopy = {
   penutup: {
     eyebrow: "Langkah berikutnya",
     judul: "Angka pasti butuh scope yang pasti.",
-    teks: "Ceritakan kebutuhan Anda secara ringkas — berapa cabang, sistem apa yang sudah dipakai, apa yang paling mendesak. Kami balas dengan perkiraan angka dan bagian mana yang sebaiknya dikerjakan lebih dulu.",
+    teks: "Ceritakan kebutuhan Anda secara ringkas: berapa cabang, sistem apa yang sudah dipakai, apa yang paling mendesak. Kami balas dengan perkiraan angka dan bagian mana yang sebaiknya dikerjakan lebih dulu.",
     primer: {
       label: "Minta perkiraan via WhatsApp",
       pesan: "Halo BCT, saya ingin minta perkiraan harga sesuai kebutuhan bisnis saya.",

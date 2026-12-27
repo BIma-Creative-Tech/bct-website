@@ -226,9 +226,9 @@ export const kontak: KontakCopy = {
   hero: {
     remah: "Contact",
     foto: { src: "/hero/rapat.jpg", posisi: "50% 80%" },
-    eyebrow: "Kontak",
+    eyebrow: "Contact",
     judul: "Satu pesan sudah cukup untuk mulai.",
-    teks: "Anda tidak perlu menyiapkan brief atau anggaran yang sudah pasti. Ceritakan bagian bisnis yang paling sering bikin repot, dan kami balas dengan pertanyaan yang tepat — bukan brosur.",
+    teks: "Anda tidak perlu menyiapkan brief atau anggaran yang sudah pasti. Ceritakan bagian bisnis yang paling sering bikin repot, dan kami balas dengan pertanyaan yang membantu memperjelas kebutuhan Anda.",
     primer: {
       label: "Chat WhatsApp",
       pesan: "Halo BCT, saya ingin bertanya soal layanan Anda.",
@@ -318,7 +318,7 @@ export const kontak: KontakCopy = {
     },
     penandaOpsional: "opsional",
     validasiLokal: {
-      ringkasan: "Pesan belum terkirim — ada isian yang perlu dilengkapi dulu. Kami tandai di bawah.",
+      ringkasan: "Pesan belum terkirim karena ada isian yang perlu dilengkapi dulu. Kami tandai di bawah.",
       nama: {
         kosong: "Kami belum tahu harus menyapa Anda dengan nama apa. Nama panggilan sudah cukup.",
         // Batas minimumnya sangat rendah, jadi yang terjadi di sini praktis
@@ -333,7 +333,7 @@ export const kontak: KontakCopy = {
       kontak: {
         kosong: "Kami belum punya jalur untuk membalas. Tulis nomor WhatsApp atau alamat email Anda.",
         terlaluPendek: "Nomor atau alamat email ini sepertinya belum lengkap. Coba periksa lagi.",
-        terlaluPanjang: "Isian ini kepanjangan. Cukup satu nomor WhatsApp atau satu alamat email — yang paling sering Anda buka.",
+        terlaluPanjang: "Isian ini kepanjangan. Cukup satu nomor WhatsApp atau satu alamat email yang paling sering Anda buka.",
       },
       pesan: {
         kosong: "Ceritanya masih kosong. Satu-dua kalimat tentang kebutuhan Anda sudah cukup untuk mulai.",
@@ -348,7 +348,7 @@ export const kontak: KontakCopy = {
         // sebelum copy menyeberang ke form. Di sini angkanya benar-benar menolong:
         // pengunjung sudah menulis panjang dan perlu tahu seberapa banyak yang
         // harus dipotong. Jangan pernah menulis angkanya di file ini.
-        terlaluPanjang: "Cerita Anda melebihi ruang yang tersedia di kolom ini (maksimal {maks} karakter). Kirim ringkasannya saja — sisanya bisa kita bahas di WhatsApp tanpa batas panjang.",
+        terlaluPanjang: "Cerita Anda melebihi ruang yang tersedia di kolom ini (maksimal {maks} karakter). Kirim ringkasannya saja, sisanya bisa kita bahas di WhatsApp tanpa batas panjang.",
       },
       produk: {
         tidakDikenali: "Pilihan itu sudah tidak tersedia. Pilih ulang dari daftar, atau lewati saja.",
@@ -359,13 +359,13 @@ export const kontak: KontakCopy = {
     // terlihat normal itu tidak sempat ditekan sia-sia. Kalimat kedua memberi
     // jalan yang benar-benar terbuka detik itu juga. Tanpa menyalahkan, tanpa
     // menuntut ubah setelan, dan tanpa istilah teknis selain "JavaScript".
-    tanpaJs: "Form ini butuh JavaScript untuk mengirim, dan di peramban Anda JavaScript sedang tidak aktif — tombol kirim di bawah tidak akan bekerja walau tampilannya biasa saja. Tombol WhatsApp di halaman ini tetap berjalan tanpa JavaScript: ceritakan kebutuhan Anda di sana, dan pesannya sampai ke orang yang sama.",
+    tanpaJs: "Form ini butuh JavaScript untuk mengirim, dan di peramban Anda JavaScript sedang tidak aktif, jadi tombol kirim di bawah tidak akan bekerja walau tampilannya biasa saja. Tombol WhatsApp di halaman ini tetap berjalan tanpa JavaScript: ceritakan kebutuhan Anda di sana, dan pesannya sampai ke orang yang sama.",
     tombolKirim: "Kirim pesan",
     tombolMengirim: "Mengirim…",
     sukses: "Pesan Anda terkirim. Kami balas lewat kontak yang Anda tulis. Kalau mendesak, silakan lanjut lewat WhatsApp.",
     // Gangguan yang benar-benar sementara (webhook menolak atau lewat batas waktu,
     // body rusak, koneksi pengunjung putus). Di sini "coba lagi" memang masuk akal.
-    gagal: "Pesan gagal terkirim. Isian Anda tidak bermasalah — kemungkinan gangguan koneksi sesaat. Coba kirim lagi, atau langsung lewat WhatsApp.",
+    gagal: "Pesan gagal terkirim. Isian Anda tidak bermasalah, kemungkinan gangguan koneksi sesaat. Coba kirim lagi, atau langsung lewat WhatsApp.",
     // Jatahnya per jaringan (bukan per perangkat) dan jendelanya 60 detik, jadi
     // pengunjung di kantor yang sama bisa kena tanpa merasa mencoba berkali-kali.
     // "Sekitar satu menit" = batas atas header Retry-After dari route.
@@ -382,11 +382,11 @@ export const kontak: KontakCopy = {
     // pindah jalur, bukan mengulang jalur yang sama.
     // Catatan untuk implementer UI: pada kondisi ini isi form JANGAN dikosongkan
     // supaya pengunjung masih bisa menyalin pesannya ke WhatsApp.
-    gagalBelumSiap: "Pengiriman lewat form sedang tidak aktif, jadi pesan Anda tidak sampai ke kami. Mengirim ulang tidak akan mengubahnya. Silakan salin pesan Anda ke WhatsApp — jalur itu pasti sampai dan kami balas dari sana.",
+    gagalBelumSiap: "Pengiriman lewat form sedang tidak aktif, jadi pesan Anda tidak sampai ke kami. Mengirim ulang tidak akan mengubahnya. Silakan salin pesan Anda ke WhatsApp. Jalur itu pasti sampai dan kami balas dari sana.",
     // G-43: dipakai juga saat anggaran kirim situs habis (G-42) — balasannya sama-sama 503,
     // dan kalimat `gagalBelumSiap` di atas tetap jujur untuk keadaan itu.
     pemeriksaan: {
-      menunggu: "Pemeriksaan keamanan otomatis belum selesai, jadi pesan Anda belum dikirim. Tunggu beberapa detik lalu tekan kirim lagi — isian Anda tetap di tempatnya. Kalau tidak kunjung bisa, langsung hubungi kami lewat WhatsApp.",
+      menunggu: "Pemeriksaan keamanan otomatis belum selesai, jadi pesan Anda belum dikirim. Tunggu beberapa detik lalu tekan kirim lagi. Isian Anda tetap di tempatnya. Kalau tidak kunjung bisa, langsung hubungi kami lewat WhatsApp.",
     },
     // Dasar kalimat ini: app/api/lead/route.ts tidak menyimpan data (hanya meneruskan ke
     // LEAD_WEBHOOK_URL) dan SECURITY.md butir 2 (data lead minimal, selaras UU PDP).

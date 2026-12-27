@@ -110,7 +110,7 @@ export const privasi: PrivasiCopy = {
         judul: "Statistik kunjungan tanpa cookie",
       },
       paragraf: [
-        "Kami menggunakan Umami, alat analitik sumber terbuka yang kami jalankan sendiri di server kami (analytics.bimacreative.tech), untuk memahami cara situs ini digunakan — misalnya halaman yang paling sering dikunjungi, perangkat dan peramban yang dipakai, serta negara asal kunjungan secara umum.",
+        "Kami menggunakan Umami, alat analitik sumber terbuka yang kami jalankan sendiri di server kami (analytics.bimacreative.tech), untuk memahami cara situs ini digunakan, misalnya halaman yang paling sering dikunjungi, perangkat dan peramban yang dipakai, serta negara asal kunjungan secara umum.",
       ],
       daftar: [
         "Umami tidak memakai cookie dan tidak membuat profil pengunjung.",
