@@ -14,7 +14,16 @@ Website resmi PT Bima Creative Tech (BCT) — company profile, katalog produk, d
 
 ## Menjalankan
 
-Node **24** (`engines` `>=24 <25`), semua dependency di-pin versi persis. Host VPS tidak punya Node — pakai container (repo di-mount), seperti referensi platform `/opt/src/web-starter`:
+Node **24** (`engines` `>=24 <25`), semua dependency di-pin versi persis. Cara utama: target `make` (kontrak kit). Bila `node` di host bukan 24 (host VPS: Node 22), `make` menjalankan npm di container `node:24.24.0-bookworm-slim` (`--cpus=1 --memory=2g`, repo di-mount):
+
+```bash
+make setup        # npm ci + hook gitleaks (core.hooksPath .githooks)
+make lint test    # eslint + typecheck, lalu vitest (juga dijalankan hook stop kit via .claude/kit.json)
+make dev          # dev server http://localhost:3000
+make build        # image Docker lokal; make up / make down = uji kontrak lewat docker-compose.yml
+```
+
+Perintah container setara (tanpa make):
 
 ```bash
 docker run --rm -v "$PWD:/app" -w /app node:24.24.0-bookworm-slim sh -c \

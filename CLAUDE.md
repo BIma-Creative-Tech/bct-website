@@ -20,7 +20,7 @@ Website company profile + aset jualan BCT. **Tujuan tunggal halaman apa pun: men
 
 ### Commands
 
-Host VPS **tidak punya Node** — jalankan lewat container (repo di-mount), seperti web-starter:
+Pakai target `make`: `make setup`, `make lint test` (eslint + typecheck + vitest), `make dev`, `make build` (image), `make up`/`make down`. Node host VPS = 22, proyek butuh 24 → `make` otomatis menjalankan npm di container `node:24.24.0-bookworm-slim` (`--cpus=1`). `.claude/kit.json` membuat hook stop kit menjalankan `make lint test` setelah kode berubah. Perintah container setara (repo di-mount), seperti web-starter:
 
 ```bash
 docker run --rm -v "$PWD:/app" -w /app node:24.24.0-bookworm-slim sh -c \

@@ -1,0 +1,3 @@
+{
+  "stopCheck": "make lint test"
+}

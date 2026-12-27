@@ -5,6 +5,10 @@ Aturan proyek: setiap perubahan kode wajib tercatat di [Unreleased] pada commit 
 
 ## [Unreleased]
 
+### Added
+
+- G-53 (2026-12-27): `Makefile` kontrak kit (`setup dev lint test build push up down logs`). `lint` = eslint + typecheck, `test` = vitest. Bila `node` host bukan 24, npm berjalan di container `node:24.24.0-bookworm-slim` dengan `--cpus=1 --memory=2g`; `node_modules` hanya di-`npm ci` ulang bila `package-lock.json` lebih baru. `.claude/kit.json` (`stopCheck: make lint test`) untuk hook stop plugin kit. README + CLAUDE.md merujuk target make; perintah container lama tetap tercantum. CI belum diubah.
+
 ### Security
 
 - G-52 (2026-12-27): CI Trivy terjadwal 2026-12-21 merah (3 HIGH: busybox CVE-2026-124747 dkk. di `busybox`/`busybox-binsh`/`ssl_client` 1.38.0-r9). Base image resmi `node:24.24.0-alpine` belum membawa perbaikan, jadi stage runner menjalankan `apk upgrade --no-cache busybox busybox-binsh ssl_client` (→ 1.38.0-r13); hapus setelah base image ditambal. Dependency: `next` + `eslint-config-next` 16.4.2 → 16.5.3 (7 advisory moderate, antara lain GHSA-7qx7-33qx-rqx2 SVG bypass image optimizer, GHSA-pc58-hwjq-p385), devDependency `vite` 8.3.1 → 8.4.6 (critical GHSA-p4f5-76q4-ffq7 dev server), `vitest` 5.0.1 → 5.1.2 (GHSA-qxg6-89mg-rqv8), plus transitive dari bump dan `npm audit fix`. Yang masuk runtime: `sharp` 0.35.6 + `@img/sharp-libvips-*` 1.3.5, `source-map-js` 1.3.0, `nanoid` 3.3.20, `@swc/helpers` 0.5.24, paket baru `@next/safe-image-optimization` 0.0.5 (hanya dipakai bila `experimental.imgOptSafeMode` aktif, tidak ter-trace ke standalone). Khusus dev: `cross-spawn` 7.1.2, `@typescript-eslint/*` 8.77.0, `rolldown` 1.6.0, `minimatch`, `semver`. `npm audit` 0 kerentanan.
