@@ -26,3 +26,19 @@ Aturan rute dan aset SEO: `.claude/rules/rute-seo.md`.
 - **W3 — Poles & rilis:** SEO (metadata per halaman, sitemap.xml, robots, OG image), Umami, aksesibilitas, uji mobile, deploy VPS (Traefik) + domain.
 
 **Definition of Done situs:** live di domain sendiri · semua halaman konten nyata · form & tombol WA teruji · Lighthouse mobile ≥ 90 semua kategori · rate card PDF bisa diunduh · analytics mencatat.
+
+## Deploy dan rollback
+
+Image di-pin `tag@digest` di repo infra (`staging/web-clients/bct/docker-compose.yml`, `web/clients/bct/docker-compose.yml`). Merge PR infra yang mengganti baris `image:` = deploy, lewat workflow `deploy` repo infra (forced command `infra-deploy`, tunggu healthy). `.github/workflows/deploy.yml` repo ini membuat PR itu (G-56):
+
+| Target | Pemicu | Persetujuan |
+|---|---|---|
+| Staging | CI hijau di push `main` (hanya HEAD `main` saat ini) → PR infra `bot/bct-staging-sha-<12>`; PR bot staging lama ditutup | auto-merge setelah check infra hijau |
+| Produksi | Actions → deploy → Run workflow (branch `main`) → PR infra `bot/bct-production-<tag>` berisi image staging saat ini. Ditolak bila run `deploy` infra untuk image staging itu tidak sukses; centang `abaikan_cek_staging` bila staging sudah di-deploy manual dan dicek sehat | owner merge PR infra |
+
+- Rollback: revert PR infra yang bersangkutan; deploy jalan lagi dengan commit revert.
+- Koneksi SSH workflow infra gagal (exit 255, pernah 2026-12-27): commit sudah di main infra tetapi belum diterapkan. Re-run job di GitHub, atau dari VPS `sudo /usr/local/sbin/infra-deploy --rev <sha40> <stack>` (`infra/docs/03-operations/deploy.md`).
+- Produksi boleh memakai `sha-<12>` (sudah begitu sejak 2026-10-18). Tag semver `vX.Y.Z` tetap untuk rilis yang dicatat di CHANGELOG.
+- Matikan: variable repo `INFRA_PR_ENABLED` ≠ `true`, lalu tutup PR `bot/bct-*` yang masih terbuka (auto-merge staging tetap jalan). PR infra manual (ganti baris `image:`) tetap berlaku.
+- Prasyarat GitHub: environment `infra-pr` (deployment branch hanya `main`) dengan secret `INFRA_PR_TOKEN` = fine-grained PAT org BIma-Creative-Tech, hanya repo `infra`, izin Contents + Pull requests read/write, Actions read. Rotasi: buat token baru → ganti secret → hapus token lama.
+- Risiko: siapa pun yang bisa push ke `main` repo ini bisa memakai token itu untuk membuat PR atau push ke repo infra, dan merge di infra = deploy root di VPS. Karena itu `main` repo ini perlu diproteksi (wajib PR + check `ci`) dan token sebaiknya milik akun yang tidak bisa melewati proteksi `main` infra.

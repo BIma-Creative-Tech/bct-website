@@ -11,6 +11,7 @@ Aturan proyek: setiap perubahan kode wajib tercatat di [Unreleased] pada commit 
 
 ### Added
 
+- G-56 (2026-12-27): `.github/workflows/deploy.yml` membuat PR ke repo infra (kit audit PR 5). Staging: CI hijau di push `main` → PR ganti baris `image:` `staging/web-clients/bct` ke `sha-<12>@<digest>` dengan auto-merge, sehingga workflow `deploy` infra men-deploy. Produksi: Run workflow manual → PR infra yang menyalin image staging ke `web/clients/bct`; merge PR itu = persetujuan, dan ditolak bila run deploy infra untuk image staging itu tidak sukses (bisa dilewati lewat input). Re-run CI lama tidak menurunkan staging; PR bot lama ditutup saat ada yang baru. Aktif hanya bila variable `INFRA_PR_ENABLED=true`; token `INFRA_PR_TOKEN` di environment `infra-pr` (branch `main`). Template kit (SSH langsung + `${IMAGE_TAG}`) tidak dipakai karena infra sudah deploy dari git dengan image ter-pin digest. Alur deploy + rollback dicatat di README §Deploy dan `docs/ARCHITECTURE.md`.
 - G-53 (2026-12-27): `Makefile` kontrak kit (`setup dev lint test build push up down logs`). `lint` = eslint + typecheck, `test` = vitest. Bila `node` host bukan 24, npm berjalan di container `node:24.24.0-bookworm-slim` dengan `--cpus=1 --memory=2g`; `node_modules` hanya di-`npm ci` ulang bila `package-lock.json` lebih baru. `.claude/kit.json` (`stopCheck: make lint test`) untuk hook stop plugin kit. README + CLAUDE.md merujuk target make; perintah container lama tetap tercantum. CI belum diubah.
 
 ### Security

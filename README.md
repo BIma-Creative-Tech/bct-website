@@ -48,7 +48,12 @@ Situs self-host di VPS platform, **bukan Vercel**. Alurnya:
    infra/scripts/provision-web-client.sh bct prod --host <domain final> --image ghcr.io/bima-creative-tech/bct-website:<X.Y.Z> [--www]
    ```
    Skrip merender `templates/web-client/docker-compose.yml` (network `web-edge`, tanpa port publik, read-only + tmpfs, uid 1001, `cap_drop: ALL`, limit 256 MB/0,5 CPU/128 pids) dan router Traefik (`crowdsec` → `security-headers` → rate limit; TLS Let's Encrypt). Runbook: `infra/docs/runbooks/web-client-onboarding.md`. Deploy production = gerbang konfirmasi owner (W3-04).
-3. `docker-compose.yml` di repo ini **hanya untuk uji lokal** (hardening yang sama, port hanya `127.0.0.1:3000`).
+3. Ganti versi (G-56, `.github/workflows/deploy.yml`): image yang jalan di-pin `tag@digest` di compose repo infra, dan merge PR infra yang mengubah baris `image:` langsung men-deploy (workflow `deploy` repo infra). Workflow ini yang membuat PR tersebut:
+   - **Staging, otomatis.** CI hijau di push `main` → PR infra `staging/web-clients/bct` dengan auto-merge → ter-deploy setelah check infra hijau.
+   - **Produksi, dengan persetujuan.** Actions → deploy → Run workflow (branch `main`) → PR infra yang menyalin image staging ke `web/clients/bct`. Merge PR itu = persetujuan.
+   - **Rollback:** revert PR infra. **Matikan:** variable repo `INFRA_PR_ENABLED` ≠ `true` dan tutup PR `bot/bct-*` yang masih terbuka; PR infra manual tetap bisa dipakai.
+   - Produksi boleh memakai `sha-<12>`; tag `vX.Y.Z` untuk rilis yang dicatat CHANGELOG. `provision-web-client.sh` di langkah 2 hanya untuk membuat stack pertama kali. Detail: `docs/ARCHITECTURE.md` §Deploy.
+4. `docker-compose.yml` di repo ini **hanya untuk uji lokal** (hardening yang sama, port hanya `127.0.0.1:3000`).
 
 ### Kontrak container
 
