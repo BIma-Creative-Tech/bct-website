@@ -71,7 +71,7 @@ export const tidakDitemukan: TidakDitemukanCopy = {
 
   tautanBantu: navProduk,
 
-  // [TANYA-OWNER] Belum ada di docs/flight-plan.md maupun docs/build-plan.md:
+  // [TANYA-OWNER] Belum ada di bct-internal/docs/flight-plan.md maupun bct-internal/docs/build-plan.md:
   // apakah BCT punya alamat/URL lama (situs atau materi cetak yang sudah beredar)
   // yang perlu diarahkan ulang? Kalau ada, lebih baik dibuat redirect permanen
   // daripada dibiarkan mendarat di halaman ini.

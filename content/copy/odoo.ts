@@ -9,8 +9,8 @@ import type { ProdukCopy } from "./types";
  *
  * Sumber fakta: content/site.ts (Odoo Community, modul standar, CoA Indonesia + PPN,
  * migrasi data awal, pelatihan, hosting terkelola, backup harian, patch, jam support,
- * laporan kesehatan), docs/flight-plan.md (mesin kas + recurring, scope tetap, DP 50%,
- * kontrak recurring min. 6 bulan, ceruk retail + kepatuhan lokal), docs/build-plan.md
+ * laporan kesehatan), bct-internal/docs/flight-plan.md (mesin kas + recurring, scope tetap, DP 50%,
+ * kontrak recurring min. 6 bulan, ceruk retail + kepatuhan lokal), bct-internal/docs/build-plan.md
  * (frontend Next.js metadata-driven, jalur "Implementasi Odoo Premium" single-tenant).
  */
 
@@ -168,8 +168,8 @@ export const odoo: ProdukCopy = {
       // [TANYA-OWNER] Belum bisa dijawab dari docs, jadi sengaja TIDAK ditulis:
       // 1. Berapa lama durasi implementasi tipikal (mis. "8-12 minggu")?
       // 2. Apakah addon Coretax / e-Faktur (XSD DJP) dan suite UU PDP dari repo
-      //    odoo-platform boleh dijual sebagai bagian paket BCT? build-plan risiko 1
-      //    menyebut audit IP addon belum selesai — sampai jelas, jangan dipromosikan.
+      //    odoo-platform boleh dijual sebagai bagian paket BCT? Lihat
+      //    bct-internal/docs/build-plan.md (risiko 1); sampai jelas, jangan dipromosikan.
       // 3. Kebijakan kepemilikan & serah terima data bila kerja sama berakhir.
       // 4. Apakah hosting termasuk on-premise di server klien, atau VPS BCT saja?
     ],

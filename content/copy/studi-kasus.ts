@@ -15,7 +15,7 @@ import type { BlokCta, HeroCopy, KepalaSection, MetaCopy } from "./types";
  * Sumber fakta yang tersedia sejauh ini:
  * - content/site.ts `bukti[]`: "KOMDIGI — webapp perizinan e-Telekomunikasi";
  *   "Retail — domain expertise dari pengalaman langsung"; "10+ tahun pengalaman IT".
- * - docs/flight-plan.md: 2 case study (KOMDIGI + retail) adalah aset jualan Q1.
+ * - bct-internal/docs/flight-plan.md: 2 case study (KOMDIGI + retail) adalah aset jualan Q1.
  * Selebihnya belum ada dan tidak boleh dikarang.
  */
 

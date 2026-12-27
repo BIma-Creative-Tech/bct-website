@@ -8,7 +8,7 @@ import type { ProdukCopy } from "./types";
  *
  * Sumber fakta: content/site.ts (scope tetap ±2 minggu, AI chat Bahasa Indonesia, SEO
  * dasar, form lead + WhatsApp, maintenance opsional, custom Next.js/Flutter, wajib kontrak
- * maintenance, maksimal satu proyek berjalan) dan docs/flight-plan.md (mesin kas,
+ * maintenance, maksimal satu proyek berjalan) dan bct-internal/docs/flight-plan.md (mesin kas,
  * custom selektif harga premium, DP 50%, nego lewat scope).
  */
 

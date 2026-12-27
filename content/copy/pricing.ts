@@ -6,7 +6,7 @@ import type { BlokCta, Faq, HeroCopy, KepalaSection, MetaCopy, Poin } from "./ty
  * TIDAK ADA satu pun angka harga di file ini. Seluruh kartu harga dirender dari
  * `produk[].paket` di content/site.ts (nama, harga, satuan, deskripsi, fitur, ctaPesan).
  * Angka yang muncul di sini hanya kebijakan (diskon maks. 20%, DP 50%, kontrak 6 bulan)
- * yang bersumber dari docs/flight-plan.md — bukan harga.
+ * yang bersumber dari bct-internal/docs/flight-plan.md — bukan harga.
  */
 
 export type PricingCopy = {
@@ -143,8 +143,8 @@ export const pricing: PricingCopy = {
       // 1. Apakah angka di rate card sudah termasuk PPN atau belum termasuk?
       // 2. Kebijakan pembatalan/refund bila proyek dihentikan di tengah jalan.
       // 3. Biaya pihak ketiga yang ditanggung klien (VPS, domain, kuota AI, lisensi).
-      // 4. Kebijakan kenaikan harga untuk kontrak recurring — flight-plan Q3 menyebut
-      //    rencana menaikkan harga; apakah klien lama dikunci di harga awal?
+      // 4. Kebijakan kenaikan harga untuk kontrak recurring: apakah klien lama dikunci
+      //    di harga awal? (lihat bct-internal/docs/flight-plan.md)
     ],
   },
 

@@ -6,7 +6,7 @@ dependency runtime), lisensi dan asal-usul dicatat di sini, komponen tanpa lisen
 
 ## 21st.dev (`components/ui-21st/`)
 
-Disalin 2026-09-26 dari referensi platform `/opt/src/web-starter` (`src/components/ui-21st/`,
+Disalin 2026-09-26 dari referensi platform `web-starter` (`src/components/ui-21st/`,
 commit `e216fee`), yang provenance-nya sudah diverifikasi di `web-starter/COMPONENTS.md`:
 
 - Registry 21st.dev (`https://21st.dev/r/<author>/<component>`) mengembalikan

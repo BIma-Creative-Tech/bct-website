@@ -4,7 +4,7 @@
  *
  * KENAPA ENTRI X-Forwarded-For PALING KANAN BISA DIPERCAYA DI SINI:
  * - Entrypoint Traefik platform TIDAK menyetel `forwardedHeaders.trustedIPs`/`insecure`
- *   (/opt/infra/traefik/traefik.yml: "tidak ada proxy di depan Traefik"). Dalam mode itu
+ *   (infra/traefik/traefik.yml: "tidak ada proxy di depan Traefik"). Dalam mode itu
  *   Traefik MEMBUANG `X-Forwarded-*`/`X-Real-Ip` kiriman klien, lalu menulis ulang
  *   `X-Forwarded-For` dan `X-Real-Ip` dengan alamat soket peer yang sebenarnya.
  * - Container tidak punya port publik (compose template: hanya network `web-edge`), jadi
