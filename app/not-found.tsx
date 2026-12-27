@@ -58,7 +58,7 @@ import { Icon } from "@/components/icon";
  * rilis. Bila suatu saat <title> Inggris muncul lagi setelah upgrade Next,
  * periksa ulang di sini lebih dulu — jangan langsung menyalakan
  * `experimental.globalNotFound` (perubahan next.config.ts = gerbang konfirmasi
- * owner + wajib audit security-auditor).
+ * owner + wajib audit `kit:reviewer`).
  *
  * `robots: noindex` tidak ditulis manual: Next menyuntikkannya otomatis untuk
  * respons berstatus 404 (diverifikasi pada HTML hasil build).

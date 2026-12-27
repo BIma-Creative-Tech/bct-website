@@ -2,7 +2,8 @@
 
 Website resmi PT Bima Creative Tech (BCT) — company profile, katalog produk, dan pricing.
 
-- **Mulai dari `CLAUDE.md`** — seluruh konteks, design system, backlog, dan aturan kerja ada di sana (repo ini didesain untuk dikerjakan dengan Claude Code).
+- **Mulai dari `CLAUDE.md`** — konteks, stack, aturan kerja, tim agent, dan governance (repo ini didesain untuk dikerjakan dengan Claude Code). Aturan per area (design system, copy, keamanan, devops, rute/SEO, Umami) ada di `.claude/rules/`; sitemap, status halaman, backlog, dan DoD di `docs/ARCHITECTURE.md`.
+- **Prasyarat Claude Code:** plugin `kit@bima-kit` (marketplace private `BIma-Creative-Tech/claude-kit`; dideklarasikan di `.claude/settings.json`, Claude Code menawarkan pemasangannya). Sesi di repo ini berjalan sebagai agent `lead` (Opus) lewat `"agent": "lead"`; untuk sesi biasa pakai `claude --agent <nama-lain>` atau hapus baris itu di settings lokal.
 - Konteks bisnis: repo private `BIma-Creative-Tech/bct-internal` (`docs/flight-plan.md`, `docs/build-plan.md`), di-clone ke `../bct-internal`.
 - Data produk/harga/kontak: `content/site.ts` (satu-satunya sumber kebenaran).
 - Copy halaman (teks Bahasa Indonesia): `content/copy/`, diimpor lewat barrel `@/content/copy` — angka harga dan kontak tidak diduplikasi di sana.

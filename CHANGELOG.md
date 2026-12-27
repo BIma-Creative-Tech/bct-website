@@ -23,6 +23,7 @@ Aturan proyek: setiap perubahan kode wajib tercatat di [Unreleased] pada commit 
 
 ### Changed
 
+- G-55 (2026-12-27): CLAUDE.md 121 → 72 baris. Stack UI, ikon, dan design system → `.claude/rules/ui.md` (`app/**`, `components/**`); bahasa & suara → `.claude/rules/copy.md` (`content/**`); Umami → `.claude/rules/umami.md`; aturan rute hidup + aset SEO → `.claude/rules/rute-seo.md`; tabel sitemap & status, backlog sprint, DoD situs → `docs/ARCHITECTURE.md` (baru). Isi dipindah utuh. Tim agent: `lead` jadi sesi utama (`.claude/settings.json` `"agent": "lead"`, `model: opus`), `content-writer` tetap (`model: sonnet`), lima agent lain (frontend-builder, devops-engineer, security-auditor, qa-reviewer, docs-keeper) dihapus dan diganti agent plugin kit; aturannya dipindah utuh ke `.claude/rules/keamanan.md`, `.claude/rules/devops.md`, `.claude/rules/ui.md`, dan protokol `lead` (cek QA + tanggung jawab dokumentasi). `.claude/settings.json` mendeklarasikan marketplace `bima-kit` + `kit@bima-kit`. Aturan versioning SemVer masuk Governance CLAUDE.md (ADR 2026-12-27).
 - G-49 (2026-10-18): image GHCR pindah namespace ke `ghcr.io/bima-creative-tech/bct-website` (repo pindah ke org BIma-Creative-Tech; `GITHUB_TOKEN` org baru tidak boleh push ke `ghcr.io/bctech-adm/*` → job `image` gagal `permission_denied`). Rujukan di workflow, README, CLAUDE.md, docker-compose.yml, agen devops ikut diganti. Image lama `ghcr.io/bctech-adm/bct-website:0.2.0` yang sedang jalan tidak terpengaruh.
 
 ## [0.2.0] - 2026-09-27

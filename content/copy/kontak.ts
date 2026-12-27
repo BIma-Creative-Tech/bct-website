@@ -376,7 +376,7 @@ export const kontak: KontakCopy = {
     // PALING mungkin muncul lebih dulu, dan sifatnya tidak akan hilang sendiri —
     // karena itu dilarang memakai kalimat "coba lagi nanti". Pengunjung harus
     // pindah jalur, bukan mengulang jalur yang sama.
-    // Catatan untuk frontend-builder: pada kondisi ini isi form JANGAN dikosongkan
+    // Catatan untuk implementer UI: pada kondisi ini isi form JANGAN dikosongkan
     // supaya pengunjung masih bisa menyalin pesannya ke WhatsApp.
     gagalBelumSiap: "Pengiriman lewat form sedang tidak aktif, jadi pesan Anda tidak sampai ke kami. Mengirim ulang tidak akan mengubahnya. Silakan salin pesan Anda ke WhatsApp — jalur itu pasti sampai dan kami balas dari sana.",
     // G-43: dipakai juga saat anggaran kirim situs habis (G-42) — balasannya sama-sama 503,

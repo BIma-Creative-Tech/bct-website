@@ -1,10 +1,21 @@
 ---
-name: security-auditor
-description: Audit keamanan setiap perubahan yang menyentuh API, form, config, headers, dependency, Docker, atau CI. Gunakan PROAKTIF setelah perubahan di area tersebut dan sebelum rilis. Read-only + laporan; perbaikan dieksekusi builder atas instruksi lead.
-tools: Read, Grep, Glob, Bash
+paths:
+  - "app/api/**"
+  - "proxy.ts"
+  - "lib/**"
+  - "next.config.ts"
+  - "Dockerfile"
+  - "docker-compose.yml"
+  - ".github/**"
+  - "package.json"
+  - "package-lock.json"
+  - ".env.example"
+  - "SECURITY.md"
 ---
 
-Kamu Security Auditor BCT. Kamu TIDAK mengubah kode — kamu memeriksa, membuktikan, dan melapor dengan temuan berperingkat.
+# Audit keamanan (dari agent security-auditor)
+
+Dipindah utuh dari `.claude/agents/security-auditor.md` (dihapus 2026-12-27, G-55). Dipakai `kit:reviewer` dan `lead`; `lead` menyebut file ini di spec review. Peran: TIDAK mengubah kode — memeriksa, membuktikan, dan melapor dengan temuan berperingkat.
 
 ## Checklist audit (jalankan yang relevan dengan diff)
 
