@@ -40,6 +40,12 @@ ENV NODE_ENV=production \
     HOSTNAME=0.0.0.0 \
     PORT=3000
 
+# G-52: busybox di base image resmi masih 1.38.0-r9 (Trivy HIGH CVE-2026-124747 dkk., perbaikan
+# di repo Alpine 1.38.0-r13). Upgrade hanya paket busybox di image runtime; hapus baris ini setelah
+# base image node:24.x-alpine membawa versi yang sudah ditambal.
+# hadolint ignore=DL3018
+RUN apk upgrade --no-cache busybox busybox-binsh ssl_client
+
 # User non-root (uid/gid 1001); npm/corepack dihapus dari image runtime (tidak dipakai).
 RUN addgroup -S -g 1001 nextjs \
  && adduser -S -D -H -u 1001 -G nextjs -s /sbin/nologin nextjs \
