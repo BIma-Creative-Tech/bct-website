@@ -143,8 +143,8 @@ export const pricing: PricingCopy = {
       // 1. Apakah angka di rate card sudah termasuk PPN atau belum termasuk?
       // 2. Kebijakan pembatalan/refund bila proyek dihentikan di tengah jalan.
       // 3. Biaya pihak ketiga yang ditanggung klien (VPS, domain, kuota AI, lisensi).
-      // 4. Kebijakan kenaikan harga untuk kontrak recurring — flight-plan Q3 menyebut
-      //    rencana menaikkan harga; apakah klien lama dikunci di harga awal?
+      // 4. Kebijakan kenaikan harga untuk kontrak recurring: apakah klien lama dikunci
+      //    di harga awal? (lihat bct-internal/docs/flight-plan.md)
     ],
   },
 

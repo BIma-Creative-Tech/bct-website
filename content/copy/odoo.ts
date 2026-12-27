@@ -168,8 +168,8 @@ export const odoo: ProdukCopy = {
       // [TANYA-OWNER] Belum bisa dijawab dari docs, jadi sengaja TIDAK ditulis:
       // 1. Berapa lama durasi implementasi tipikal (mis. "8-12 minggu")?
       // 2. Apakah addon Coretax / e-Faktur (XSD DJP) dan suite UU PDP dari repo
-      //    odoo-platform boleh dijual sebagai bagian paket BCT? build-plan risiko 1
-      //    menyebut audit IP addon belum selesai — sampai jelas, jangan dipromosikan.
+      //    odoo-platform boleh dijual sebagai bagian paket BCT? Lihat
+      //    bct-internal/docs/build-plan.md (risiko 1); sampai jelas, jangan dipromosikan.
       // 3. Kebijakan kepemilikan & serah terima data bila kerja sama berakhir.
       // 4. Apakah hosting termasuk on-premise di server klien, atau VPS BCT saja?
     ],

@@ -36,8 +36,8 @@ export const bimaInsight: ProdukCopy = {
     },
   },
 
-  // [TANYA-OWNER] Setujui kalimat status ini untuk tayang publik. Dasar: flight-plan
-  // (prototipe Q1 Sep-Nov 2026, 3 pilot berbayar Q2 Des 2026-Feb 2027). Kalau owner
+  // [TANYA-OWNER] Setujui kalimat status ini untuk tayang publik. Dasar: linimasa di
+  // bct-internal/docs/flight-plan.md. Kalau owner
   // ingin menyembunyikan status pra-rilis, hapus field ini — jangan diganti klaim "sudah rilis".
   catatanStatus:
     "Produk ini sedang dalam pengembangan aktif. Slot pilot berbayar dibuka terbatas untuk bisnis yang mau ikut membentuk bentuk akhirnya.",

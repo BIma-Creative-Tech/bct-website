@@ -40,7 +40,7 @@ Aktifkan hook gitleaks sekali per clone: `git config core.hooksPath .githooks` (
 Situs self-host di VPS platform, **bukan Vercel**. Alurnya:
 
 1. CI (`.github/workflows/ci.yml`) membangun image, memindainya (Trivy HIGH/CRITICAL), menjalankan smoke test kontrak, lalu push ke **`ghcr.io/bima-creative-tech/bct-website`** — `:sha-<12>` untuk `main`, `:X.Y.Z` untuk tag `vX.Y.Z` (harus sama dengan `package.json` dan tercatat di CHANGELOG). Tidak ada tag `latest`.
-2. Repo infra memprovisikan container + router Traefik:
+2. Repo infra memprovisikan container + router Traefik (perintah dijalankan dari induk clone repo `infra`):
    ```bash
    infra/scripts/provision-web-client.sh bct staging --host bct.staging.bimacreative.tech \
      --image ghcr.io/bima-creative-tech/bct-website:<X.Y.Z>        # usulan host staging
