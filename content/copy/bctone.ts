@@ -10,11 +10,11 @@ import { pembandingBctoneOdoo } from "./pembanding";
  * subdomain erp.bimacreative.tech, trial 3 bulan UMKM dan Bisnis, BCT Insight, BCT Agent
  * sedang dikembangkan).
  *
- * [TANYA-OWNER] Belum ada fakta, sengaja TIDAK ditulis:
- * 1. Ekspor atau pindah data bila klien berhenti berlangganan.
- * 2. SLA dalam angka (uptime, waktu respons).
- * 3. Jumlah klien BCTOne.
- * 4. Lama setup dalam hari.
+ * Jawaban owner 2026-12-28 (G-72): ekspor data = handover saat berhenti berlangganan, diatur di
+ * perjanjian kerja sama; setup ±2 minggu sejak data awal siap; SLA hanya Enterprise (Critical 4 jam
+ * 24/7, High 24 jam, Medium 2 hari kerja, Low 3 hari kerja; jam kerja Senin–Jumat 09.00–17.00 WIB).
+ *
+ * [TANYA-OWNER] Belum ada fakta, sengaja TIDAK ditulis: jumlah klien BCTOne, target uptime.
  */
 
 export const bctone: ProdukCopy = {
@@ -195,6 +195,18 @@ export const bctone: ProdukCopy = {
       {
         tanya: "Apakah ada fitur AI di BCTOne?",
         jawab: "BCT Agent, AI agent di dalam BCTOne, sedang dikembangkan. Kami belum menjanjikan fitur tertentu sampai siap dirilis.",
+      },
+      {
+        tanya: "Berapa lama sampai BCTOne siap dipakai?",
+        jawab: "Sekitar 2 minggu sejak data awal Anda siap (pelanggan, pemasok, produk, dan saldo awal). Makin cepat data itu lengkap, makin cepat tim Anda bisa mulai.",
+      },
+      {
+        tanya: "Bagaimana kalau kami berhenti berlangganan?",
+        jawab: "Data Anda tetap milik Anda. Saat berhenti berlangganan, data kami serahkan lewat proses handover (ekspor data), dan ketentuannya ditulis di perjanjian kerja sama sejak awal berlangganan.",
+      },
+      {
+        tanya: "Berapa SLA penanganan masalah?",
+        jawab: "Untuk tier Enterprise: Critical (sistem tidak bisa dipakai) ditangani maksimal 4 jam, 24/7. High maksimal 24 jam, Medium 2 hari kerja, dan Low 3 hari kerja, dengan jam kerja Senin sampai Jumat pukul 09.00 sampai 17.00 WIB. Rincian dan pengecualiannya ditulis di perjanjian kerja sama. Tier UMKM dan Bisnis mendapat support di jam kerja.",
       },
     ],
   },

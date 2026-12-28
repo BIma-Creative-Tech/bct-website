@@ -25,6 +25,7 @@ Aturan proyek: setiap perubahan kode wajib tercatat di [Unreleased] pada commit 
 
 ### Changed
 
+- G-72 (2026-12-28, jawaban owner): tiga FAQ baru di `/produk/bctone`: lama setup ±2 minggu sejak data awal siap, ekspor data lewat handover saat berhenti berlangganan (diatur di perjanjian kerja sama), dan SLA Enterprise (Critical 4 jam 24/7, High 24 jam, Medium 2 hari kerja, Low 3 hari kerja).
 - G-71 (2026-12-28, jawaban owner): FAQ trial di `/produk/bctone` menyebut bahwa setelah trial 3 bulan klien lanjut berlangganan dan data selama trial tetap aman.
 
 - G-70 (2026-12-28, permintaan owner): Bima Insight menjadi BCT Insight (nama, rute `/produk/bct-insight`, redirect 301 dari `/produk/bima-insight`, nilai form `bct-insight`); Odoo ERP menjadi Implementasi Odoo; form kontak + `/api/lead` menerima `bctone`.
