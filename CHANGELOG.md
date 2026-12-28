@@ -25,6 +25,8 @@ Aturan proyek: setiap perubahan kode wajib tercatat di [Unreleased] pada commit 
 
 ### Changed
 
+- G-71 (2026-12-28, jawaban owner): FAQ trial di `/produk/bctone` menyebut bahwa setelah trial 3 bulan klien lanjut berlangganan dan data selama trial tetap aman.
+
 - G-70 (2026-12-28, permintaan owner): Bima Insight menjadi BCT Insight (nama, rute `/produk/bct-insight`, redirect 301 dari `/produk/bima-insight`, nilai form `bct-insight`); Odoo ERP menjadi Implementasi Odoo; form kontak + `/api/lead` menerima `bctone`.
 - G-68 (2026-12-28, permintaan owner): revisi copy. Visi, Misi, dan Why BCT ditulis ulang tanpa jargon dengan makna tetap; pola "…, bukan …" dikurangi jadi satu per halaman; tanda pisah di copy dihapus; judul FAQ/untuk siapa/masalah tidak lagi sama antarhalaman; strategi internal (diskon kerabat, kelas premium, prinsip internal) diganti bahasa klien; klaim satu proyek dalam satu waktu diganti penanggung jawab teknis tetap + AI agent; nama di copy Bima Creative Tech; Odoo Care = support teknis dan fungsional, hosting opsional.
 - G-65 (2026-12-27): perbaikan pindah menu yang mendarat di section kedua. Hero tidak lagi keluar 0,2px dari layar pada skala Windows 125%, dan pindah rute langsung ke puncak halaman tanpa animasi gulir.
