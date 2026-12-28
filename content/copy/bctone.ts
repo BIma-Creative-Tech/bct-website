@@ -185,8 +185,8 @@ export const bctone: ProdukCopy = {
       },
       {
         tanya: "Bagaimana trial 3 bulan berjalan?",
-        jawab: "Trial 3 bulan tersedia untuk tier UMKM dan Bisnis. Untuk memulainya, hubungi kami lewat WhatsApp.",
-        // [TANYA-OWNER] Syarat setelah trial berakhir (lanjut berlangganan atau data dihapus) belum ada, jadi tidak ditulis.
+        // Jawaban owner 2026-12-28 (G-71): setelah trial lanjut berlangganan, data tetap aman.
+        jawab: "Trial 3 bulan tersedia untuk tier UMKM dan Bisnis. Untuk memulainya, hubungi kami lewat WhatsApp. Setelah trial selesai, Anda tinggal lanjut berlangganan dan semua data yang sudah tercatat selama trial tetap aman.",
       },
       {
         tanya: "Apa itu BCT Insight di dalam paket?",
